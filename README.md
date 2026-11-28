@@ -179,6 +179,12 @@ sentence, with no em dash and no AI filler. It sets the layout too: bullets in
 place of paragraphs, each led by its point in bold, and no block past three
 lines.
 
+**`lyrics`** writes song lyrics in any language and genre. It plans an
+intricate plot with a twist planted in the first verse, keeps one metre per
+part and perfect rhymes, and uses only phrases native speakers say. It then
+checks every line for language, rhyme, rhythm and plot, pass after pass,
+until a pass is clean.
+
 **`review`** reads a PR, a branch or a diff. It says what the change solves,
 draws the user flow and what each file does, and gives the order to read the
 files in. The lenses run in parallel subagents through `reviewer`. Then comes

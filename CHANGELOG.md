@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **lyrics** a new skill writes song lyrics with an intricate plot and a twist, one metre per part, perfect rhymes that hold in British and American English, and only real native phrases. It checks every line for language, rhyme, rhythm and plot in passes until one is clean, and rolls back a fix that makes the song worse. `install.sh` links it into every agent on the machine.
+
 - **Play notes from CI** `play-release` passes `whatsNewDirectory` in its CI upload, so a production release no longer goes out with empty notes.
 - **No global Gradle stop** an agent ran `./gradlew --stop` before a worktree removal, and it killed a lumiere-player Release on the CI runner of the same PC, since every checkout of one Gradle version shares its daemons. `git-worktrees` and `hung-process` now build with `--no-daemon`, end only the processes whose command line holds the worktree path, and ban `gradlew --stop` and a kill of a Gradle or Kotlin daemon.
 
