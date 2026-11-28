@@ -1,0 +1,43 @@
+# Lyrics
+
+## What it does for the person
+
+The person asks for song lyrics on a subject. The agent plans an intricate
+plot with a twist, writes the song in a set metre with perfect rhymes and
+phrases native speakers use, then checks every line in passes until a full
+pass finds no defect. Any agent on the machine gets the skill, since
+`install.sh` links each skill into every agent's skills folder.
+
+## User flows
+
+1. The person asks for lyrics: a subject, a genre, a title, bans such as no
+   death or violence.
+2. The agent loads `lyrics`, fills the gaps with defaults and may swap the
+   subject for a better fit.
+3. It plans the plot: a turn set up in the first verse and paid off by the
+   end, built from real facts of the subject.
+4. It writes the parts in one metre per part, with perfect rhymes.
+5. It checks language, rhyme, rhythm and plot on every line, fixes each
+   defect and starts the pass again, until a pass is clean.
+6. It answers with the subject pick and the turn, the lyrics, and a short log
+   of what each pass fixed.
+
+## How it works: modules, files, data
+
+- **`skills/lyrics/SKILL.md`** the steps: brief, plot, form, language, the
+  check loop, the answer.
+- **No script** the checks need an ear for the language, so the agent runs
+  them. songfactory's lyrics tile runs the same loop through Claude.
+
+## Changes
+
+### 2026-11-29 First version
+
+- **Why** the person had an agent write "Megaherz", a melodic death metal song
+  about Tesla, and check it in passes until the English, the rhymes, the metre
+  and the plot held. The person wants the same rules each time they ask for
+  lyrics, in any agent.
+- **Rules** taken from that session: real phrases only, correct articles and
+  prepositions, rhymes that hold in British and American speech, no accidental
+  repeats, a twist planted early, every line checked on every pass, a worse
+  fix rolled back.
