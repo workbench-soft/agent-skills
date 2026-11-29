@@ -26,6 +26,7 @@ pass finds no defect. Any agent on the machine gets the skill, since
 
 - **`skills/lyrics/SKILL.md`** the steps: brief, plot, form, language, the
   check loop, the answer.
+- **`skills/lyrics/references/languages.md`** verse rules for each language.
 - **No script** the checks need an ear for the language, so the agent runs
   them. songfactory's lyrics tile runs the same loop through Claude.
 
@@ -41,3 +42,14 @@ pass finds no defect. Any agent on the machine gets the skill, since
   prepositions, rhymes that hold in British and American speech, no accidental
   repeats, a twist planted early, every line checked on every pass, a worse
   fix rolled back.
+
+### 2026-11-29 Every language
+
+- **Why** the person writes lyrics in French and other languages too, and
+  wants each one as exact as the English rules make an English song.
+- **Rules** `references/languages.md` holds verse rules for English, French,
+  Russian, German, Spanish, Italian and Portuguese: how to count, what
+  rhymes, and the grammar to check, such as French elision and agreement.
+  Any other language gets a section that asks for its own poets' tradition.
+- **SKILL.md** the form, language and check loop rules now speak of the
+  lyric's language, with English as one case of it.
