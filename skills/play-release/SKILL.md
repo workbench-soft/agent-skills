@@ -135,8 +135,8 @@ MUST be uploaded by hand, since the Play API can't create an app.
 `TODO.md` at the target repo root MUST hold only the tasks the agent tried and couldn't
 finish, such as a login or a payment. Per "Only a change" of the workflow
 rules, each line MUST ask for a change. A check, a test or a wait with no
-action MUST NOT go in. The agent MUST touch only the `## play-release`
-section, adding or updating it.
+action MUST NOT go in. Each line MUST sit under its category of "Work left
+undone" and end with `[play-release]`. The agent MUST touch only those lines.
 
 - **One task per line** each line MUST hold a checkbox, the task, the place,
   what stopped the agent in brackets, such as `(login)`, and a date for a
@@ -148,13 +148,13 @@ section, adding or updating it.
 - **Secrets** keystore passwords and the service account JSON MUST be left
   out.
 
-The section SHOULD read like this:
+The lines SHOULD read like this:
 
 ```markdown
-## play-release
+## Setup
 
-- [ ] Back up the upload key from `%USERPROFILE%\.android-keys\<repo-name>` to a password manager (secret)
-- [ ] Open the tester link on an Android phone and accept: <link> (login)
+- [ ] Back up the upload key from `%USERPROFILE%\.android-keys\<repo-name>` to a password manager (secret) [play-release]
+- [ ] Open the tester link on an Android phone and accept: <link> (login) [play-release]
 ```
 
 The agent MUST commit it together with the README record.

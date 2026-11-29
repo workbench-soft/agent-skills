@@ -139,23 +139,21 @@ through each dashboard again.
 `TODO.md` at the target repo root MUST hold only the tasks the agent tried and couldn't
 finish, such as a login or a payment. Per "Only a change" of the workflow
 rules, each line MUST ask for a change. A check, a test or a wait with no
-action MUST NOT go in. The agent MUST touch only the `## seo-setup` section,
-adding or updating it.
+action MUST NOT go in. Each line MUST sit under its category of "Work left
+undone" and end with `[seo-setup]`. The agent MUST touch only those lines.
 
 - **One task per line** each line MUST hold a checkbox, the task, the place,
   what stopped the agent in brackets, such as `(login)`, and a date for a
   wait. A task the person runs MUST hold the one line that runs its script.
 - **Done tasks** MUST come off once the user says so or the dashboard shows it.
-- **No tasks left** the section MUST be removed.
 - **Secrets** passwords and tokens MUST be left out.
 
-The section SHOULD read like this:
+The lines SHOULD read like this:
 
 ```markdown
-## seo-setup
+## Setup
 
-- [ ] Read Pages in Search Console on <date>: https://search.google.com/search-console (wait)
-- [ ] Add the TXT record `google-site-verification=...` at the DNS host, its login failed (login)
+- [ ] Add the TXT record `google-site-verification=...` at the DNS host, its login failed (login) [seo-setup]
 ```
 
 The agent MUST commit it together with the README record.

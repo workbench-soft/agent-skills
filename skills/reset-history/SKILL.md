@@ -188,8 +188,9 @@ The count SHOULD come back 1, plus any branch the user kept.
 
 ## 10. Leftovers
 
-The agent MUST write these to `TODO.md` under `## reset-history`, then ship
-`TODO.md` the way the repo ships a change:
+The agent MUST write these to `TODO.md`, each under its category of "Work
+left undone" and ending with `[reset-history]`, then ship `TODO.md` the way
+the repo ships a change:
 
 - **Other clones** each one MUST run `git fetch` then
   `git reset --hard origin/<default>`. A push from an old clone brings the

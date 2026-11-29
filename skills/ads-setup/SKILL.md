@@ -168,24 +168,26 @@ in each page in the browser.
 `TODO.md` at the target repo root MUST hold only the tasks the agent tried and couldn't
 finish, such as a login or a payment. Per "Only a change" of the workflow
 rules, each line MUST ask for a change. A check, a test or a wait with no
-action MUST NOT go in. The agent MUST touch only the `## ads-setup` section,
-adding or updating it.
+action MUST NOT go in. Each line MUST sit under its category of "Work left
+undone" and end with `[ads-setup]`. The agent MUST touch only those lines.
 
 - **One task per line** each line MUST hold a checkbox, the task, the place,
   what stopped the agent in brackets, such as `(login)`, and a date for a
   wait. A task the person runs MUST hold the one line that runs its script.
 - **Done tasks** they MUST come off once the user says so or the dashboard
   shows it.
-- **No tasks left** the section MUST be removed.
 - **Secrets** passwords, bank details and tax IDs MUST be left out.
 
-The section SHOULD read like this:
+The lines SHOULD read like this:
 
 ```markdown
-## ads-setup
+## Code
 
-- [ ] Fill in the tax form in AdSense, Payments: https://adsense.google.com (secret)
-- [ ] Run `ads-setup` again when the approval email comes, review sent <date> (wait)
+- [ ] Add the AdSense site code to the layout once Google approves the site (wait) [ads-setup]
+
+## Setup
+
+- [ ] Fill in the tax form in AdSense, Payments: https://adsense.google.com (secret) [ads-setup]
 ```
 
 The agent MUST commit it together with the README record.

@@ -342,8 +342,17 @@ Steps the agent left unfinished and steps that need a person MUST go in
   brackets: `(login)`, `(CAPTCHA)`, `(secret)`, `(payment)`, `(admin)`,
   `(denied)`, `(wait)`. Passwords, tokens and private emails MUST stay out.
   A decision MUST go through "Decisions for the person" instead.
-- **Own section** tasks MUST sit under a heading named for the work: the
-  skill, the ticket or the branch. The agent MUST edit only that section.
+- **Categories** each line MUST sit under one of these headings, in this
+  order. A heading with no lines MUST go.
+  - `## Code`: a change to code, config or CI in the repo, one an agent can
+    make.
+  - `## Setup`: a step in a console, store, account, DNS or secret manager,
+    such as a login, a key or a payment.
+  - `## Other`: the rest, such as a legal review, a text to write or a person
+    to contact.
+- **Own lines** each line MUST end with the work it came from in square
+  brackets: the skill, the ticket or the branch, such as `[play-release]`.
+  The agent MUST edit only the lines with its own tag.
 - **Denied** a call the permission check denies MUST NOT get retried in
   another form. Its step MUST go in the person's script and `TODO.md`.
 - **Done tasks** MUST come out once the person says so or the agent sees them
@@ -355,7 +364,8 @@ The agent MUST also keep to these:
   or another device MUST NOT go in `TODO.md`. The merged PR MUST carry the
   `untested` label instead, so a later batch test finds it.
 - **Clean on touch** an agent that opens `TODO.md` MUST delete each line that
-  breaks "Only a change", in the same change, even one it didn't write.
+  breaks "Only a change", and move each line to its category, in the same
+  change, even one it didn't write.
 - **Worktrees** a merged worktree and its branches MUST go through
   `remove-merged.sh` of `git-worktrees`. The install allows it and the git
   cleanup commands, so the agent MUST remove them itself and MUST NOT leave

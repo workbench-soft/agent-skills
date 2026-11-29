@@ -142,8 +142,9 @@ table:
 | share-list  | skipped | the share sheet sends to other people |
 | delete-task | skipped | deletes data                          |
 
-- **Bugs** each failure MUST go in `TODO.md` under `## E2E walk <date>`: the
-  flow, the version, what it showed and what it ought to show.
+- **Bugs** each failure MUST go in `TODO.md` under `## Code`, ending with
+  `[e2e-walk <date>]`: the flow, the version, what it showed and what it
+  ought to show.
 - **Screenshots** the agent MUST send the screenshot of each failure to the
   person.
 - **Rows made** the report MUST list each `E2E` row the walk created, so the

@@ -37,8 +37,8 @@ agent.
   note and a showcase with no question MUST go.
 - **Prefer** a thread under 30 comments SHOULD win, since a new comment there
   gets read.
-- **Done already** a thread already listed as posted in `TODO.md` MUST be
-  skipped.
+- **Done already** a thread already listed in `docs/reddit-comments.md` MUST
+  be skipped.
 
 ## 3. Read before writing
 
@@ -96,9 +96,10 @@ mise x -- uv run --with playwright python <skill-dir>/scripts/prefill.py reddit-
 ## 7. Record
 
 After the run, the agent MUST read the statuses in the queue file. Each
-`posted` thread MUST get a done line in `TODO.md`, under a heading for this
-work, with the date and the link. Threads with `error` MUST go there as open
-tasks with the error.
+`posted` thread MUST get a line in `docs/reddit-comments.md`, with the date
+and the link, since `TODO.md` holds only open tasks. A thread with `error`
+MUST go in `TODO.md` under `## Other` as an open task with the error, ending
+with `[reddit-comments]`.
 
 ## Report back
 
