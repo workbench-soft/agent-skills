@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **lyrics in every language** `lyrics` gets verse rules for French, Russian, German, Spanish, Italian and Portuguese besides English: how to count syllables, what rhymes, and the grammar to check, such as French elision and agreement. Any other language follows the tradition of its own poets.
 - **lyrics** a new skill writes song lyrics with an intricate plot and a twist, one metre per part, perfect rhymes that hold in British and American English, and only real native phrases. It checks every line for language, rhyme, rhythm and plot in passes until one is clean, and rolls back a fix that makes the song worse. `install.sh` links it into every agent on the machine.
 
 - **Play notes from CI** `play-release` passes `whatsNewDirectory` in its CI upload, so a production release no longer goes out with empty notes.
