@@ -21,6 +21,22 @@ None written down yet.
 
 ## Changes
 
+### 2026-11-30 TODO.md holds only changes
+
+- **Why** the owner found `TODO.md` files full of tests on a device, checks
+  of a run, waits with no action, status notes and ideas. None of them asks
+  for a change.
+- **Changes** "Work left undone" of `workflow.instructions.md` gets Only a
+  change and Clean on touch, and No phone checks now covers a browser and any
+  other device. The `TODO.md` write hook says the same.
+- **Skills** `app-audit` keeps its Leave rows in the PR description, and no
+  longer puts device tests or CI notes in `TODO.md`. `play-release`,
+  `seo-setup`, `ads-setup`, `marketing`, `launch` and `store-media` drop
+  checks, waits with no action and next-run dates from their TODO sections.
+- **Steps** the rule and the skills first, then each repo's `TODO.md` cleaned
+  in its own change.
+- **Docs** the README "Workflow rules" line and `CHANGELOG.md`.
+
 ### 2026-11-25 Questions wait for the end of the work
 
 - **Why** the owner found sessions stopped halfway on a question and waited
