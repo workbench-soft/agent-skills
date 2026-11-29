@@ -1,6 +1,6 @@
 ---
 name: lyrics
-description: 'Use before writing, editing or checking song lyrics or a poem to be sung, in any language and genre: "write lyrics", "write a song about", "fix these lyrics", "напиши текст песни", "сочини песню", "проверь текст песни". Plans an intricate plot with a twist, writes in a set metre with perfect rhymes and real native phrases, then checks language, rhyme, rhythm and plot on every line in passes until a full pass is clean.'
+description: 'Use before writing, editing or checking song lyrics or a poem to be sung, in any language and genre: "write lyrics", "write a song about", "fix these lyrics", "напиши текст песни", "сочини песню", "проверь текст песни". Plans an intricate plot with a twist, writes in a set metre with perfect rhymes and real native phrases, then checks language, rhyme, rhythm and plot on every line in passes until a full pass is clean. Writes the text only; audio goes to suno-song.'
 ---
 
 # Write song lyrics
@@ -8,6 +8,15 @@ description: 'Use before writing, editing or checking song lyrics or a poem to b
 The agent MUST load `writing-style` for the answer around the lyrics. Inside
 the lyrics the metre sets the line length, so the sentence and comma caps of
 `writing-style` MAY break there. Its dash ban MUST still hold.
+
+## Scope
+
+- **Text only** the skill MUST end with the lyrics in the answer. The agent
+  MUST NOT open Suno, start songfactory or make audio as part of this skill.
+- **Audio** a request for the track itself, such as "make the song on Suno"
+  or "generate the audio", MUST go to the `suno-song` skill once the lyrics
+  are done. A plain "make me a song" MUST mean lyrics only, unless the person
+  asks for audio.
 
 ## 1. Brief
 
@@ -116,3 +125,9 @@ The agent MUST check the lyric in passes until a full pass finds no defect:
   one bullet per kind of fix.
 - **Facts** a plot built on real events SHOULD end with a short list of the
   facts it uses.
+- **Suno style line** the answer SHOULD end with one suggested Suno style
+  line, genre, voice, tempo and mood, so `suno-song` can take it:
+
+```text
+Style: melodic death metal, growled verses, clean bridge, 140 bpm, dark and urgent
+```

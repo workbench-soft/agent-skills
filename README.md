@@ -183,7 +183,8 @@ lines.
 intricate plot with a twist planted in the first verse, keeps one metre per
 part and perfect rhymes, and uses only phrases native speakers say. It then
 checks every line for language, rhyme, rhythm and plot, pass after pass,
-until a pass is clean.
+until a pass is clean. It stops at the text and ends with a suggested Suno
+style line. The audio is the job of `suno-song`.
 
 **`review`** reads a PR, a branch or a diff. It says what the change solves,
 draws the user flow and what each file does, and gives the order to read the
