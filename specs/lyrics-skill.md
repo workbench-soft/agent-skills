@@ -19,8 +19,9 @@ pass finds no defect. Any agent on the machine gets the skill, since
 4. It writes the parts in one metre per part, with perfect rhymes.
 5. It checks language, rhyme, rhythm and plot on every line, fixes each
    defect and starts the pass again, until a pass is clean.
-6. It answers with the subject pick and the turn, the lyrics, and a short log
-   of what each pass fixed.
+6. It answers with the subject pick and the turn, the lyrics, a short log
+   of what each pass fixed, and a suggested Suno style line.
+7. It stops there. A request for the audio goes to `suno-song`.
 
 ## How it works: modules, files, data
 
@@ -53,3 +54,13 @@ pass finds no defect. Any agent on the machine gets the skill, since
   Any other language gets a section that asks for its own poets' tradition.
 - **SKILL.md** the form, language and check loop rules now speak of the
   lyric's language, with English as one case of it.
+
+### 2026-11-29 Text only
+
+- **Why** the person asked "make me a song using a skill", and the agent
+  wrote the lyric, then made the track on Suno unasked. The person wants
+  `lyrics` to write and output the text, and a separate skill for Suno.
+- **Rules** a new Scope section ends the skill at the lyrics and bans Suno
+  and audio inside it. A request for the track goes to `suno-song`, and a
+  plain "make me a song" means lyrics only. The answer ends with one
+  suggested Suno style line for `suno-song` to take.
