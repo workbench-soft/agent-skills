@@ -201,10 +201,11 @@ The agent MUST load the `create-pr` skill and run it in create mode.
 
 ## 9. Write TODO.md
 
-At the root of the branch, the agent MUST add an `## app-audit` section to
-`TODO.md`, or replace the existing one. It MUST commit it before the PR opens,
-and again each time step 8 adds lines. Per "Only a change" of the workflow
-rules, the section MUST hold only the tasks only a person can do that
+At the root of the branch, the agent MUST add its lines to `TODO.md`, each
+under its category of "Work left undone" and ending with `[app-audit]`, and
+replace the lines an earlier run left. It MUST commit them before the PR
+opens, and again each time step 8 adds lines. Per "Only a change" of the
+workflow rules, they MUST hold only the tasks only a person can do that
 change something: set a secret, settle a product question that leads to a
 change.
 
@@ -213,12 +214,16 @@ change.
 - **No checks** a test on a device, a look at a build and a note on what only
   CI verified MUST NOT go in `TODO.md`.
 
-The section SHOULD read like this:
+The lines SHOULD read like this:
 
 ```markdown
-## app-audit
+## Setup
 
-- [ ] Decide on dark mode: the panels need restyling, see PR #2
+- [ ] Set the `SENTRY_DSN` secret in the repo, the crash reports need it (secret) [app-audit]
+
+## Other
+
+- [ ] Decide on dark mode: the panels need restyling, see PR #2 [app-audit]
 ```
 
 ## 10. Report back

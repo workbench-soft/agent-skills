@@ -239,21 +239,24 @@ MUST read [references/money.md](references/money.md).
 `TODO.md` at the target repo root MUST hold each task this run leaves for the
 user. Per "Only a change" of the workflow rules, each line MUST ask for a
 change. A check, a reply to look at and a date for the next run MUST NOT go
-in. The agent MUST touch only the `## marketing` section, adding or updating
-it.
+in. Each line MUST sit under its category of "Work left undone" and end with
+`[marketing]`. The agent MUST touch only those lines.
 
 - **One task per line** each line MUST hold a checkbox, the task, the place,
   and the date.
 - **Done tasks** SHOULD come off once the user says so or the site shows it.
 - **Secrets** passwords and private emails MUST be left out.
 
-The section SHOULD look like this:
+The lines SHOULD look like this:
 
 ```markdown
-## marketing
+## Setup
 
-- [ ] Click the confirm link in the email from reddit.com
-- [ ] Answer new comments on the r/australia post: <link>
+- [ ] Click the confirm link in the email from reddit.com [marketing]
+
+## Other
+
+- [ ] Answer new comments on the r/australia post: <link> [marketing]
 ```
 
 The agent MUST commit it together with the plan file.

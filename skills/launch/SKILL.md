@@ -94,21 +94,21 @@ repo's README record, along with its start date:
 
 ## 6. Write TODO.md
 
-In `TODO.md` at the target repo root, each skill keeps its own section. The
-remaining tasks MUST go under `## launch`:
+In `TODO.md` at the target repo root, each skill tags its own lines. The
+remaining tasks MUST go under their category of "Work left undone", each
+ending with `[launch]`:
 
 - **Steps** each step from step 5 that changes something MUST be there, with
   its date. A wait with no action and the date of the next `launch` run MUST
   NOT be there, per "Only a change" of the workflow rules.
-- **One place** a task listed in a skill's section MUST be left out of this
-  one.
+- **One place** a task another skill already tagged MUST be left out.
 
-The section SHOULD read like this:
+The lines SHOULD read like this:
 
 ```markdown
-## launch
+## Setup
 
-- [ ] Add the AdSense site code to the layout once Google approves the site (wait)
+- [ ] Link the app to its Play listing in AdMob once it is live (wait) [launch]
 ```
 
 ## 7. Report back

@@ -248,8 +248,9 @@ the final answer: a lockfile, a licence, generated code, a kept name.
 
 ## 12. Reset the history
 
-1. The agent MUST write the tasks left for a person to `TODO.md` under
-   `## rewrite-repo`: outside users to tell, old aliases to remove later, a
+1. The agent MUST write the tasks left for a person to `TODO.md`, each under
+   its category of "Work left undone" and ending with `[rewrite-repo]`:
+   outside users to tell, old aliases to remove later, a
    check that was already failing. It MUST commit it, so it lands in the
    initial commit.
 2. The agent MUST run the `reset-history` skill on the default branch. The
