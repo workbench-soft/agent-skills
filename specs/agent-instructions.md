@@ -21,6 +21,22 @@ None written down yet.
 
 ## Changes
 
+### 2026-11-30 TODO.md sorted into Code, Setup and Other
+
+- **Why** the owner wants to see at a glance which tasks are code an agent
+  can do and which are console or account steps for the owner.
+- **Changes** "Work left undone" of `workflow.instructions.md` swaps Own
+  section for Categories and Own lines: `## Code`, `## Setup`, `## Other`,
+  and a `[skill]` tag at the end of each line. Clean on touch also moves old
+  lines to their heading. The `TODO.md` write hook says the same.
+- **Skills** `ads-setup`, `seo-setup`, `play-release`, `marketing`,
+  `launch`, `store-media`, `app-audit`, `e2e-walk`, `reset-history` and
+  `rewrite-repo` tag their lines in place of their own section.
+  `reddit-comments` keeps posted threads in `docs/reddit-comments.md`.
+- **Steps** the rule and the skills first, then each repo's `TODO.md` sorted
+  in its own change, with the lines that are only a check taken out.
+- **Docs** the README "Workflow rules" line and `CHANGELOG.md`.
+
 ### 2026-11-30 TODO.md holds only changes
 
 - **Why** the owner found `TODO.md` files full of tests on a device, checks
