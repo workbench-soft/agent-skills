@@ -120,8 +120,9 @@ place below that applies:
 ## 7. Write TODO.md
 
 `TODO.md` at the repo root MUST get a section named `store-media <date>` with
-each step left: a review to wait for, an AdMob link after launch, a release
-that carries the new launcher icon.
+each step left that changes something: an AdMob link after launch, a release
+that carries the new launcher icon. A review to wait for MUST NOT go in, per
+"Only a change" of the workflow rules.
 
 ## 8. Report back
 

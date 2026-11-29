@@ -105,6 +105,8 @@ hooks and tables stay:
 - **TODO.md last** each Claude Code write to a `TODO.md` reminds the agent to
   finish the task with its tools first, and to name what stopped it. A step
   left for you goes in one script, and the line holds the command that runs it.
+  A line stays only if it asks for a change. Tests, checks, waits and notes
+  come out, and so does an old line like that.
 - **Cleanup rules** agents remove a merged worktree and its branches without
   a prompt. `~/.claude/settings.json` gets allow rules for
   `remove-merged.sh`, `git worktree remove`, `git branch -D` and
