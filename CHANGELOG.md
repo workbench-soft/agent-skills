@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **lyrics without stacked words** a chorus opened with "Kinetic, kinetic" twice over. `lyrics` now bans a word repeated as filler inside a line or a part, the title included, and lets the title sound once per chorus.
 - **lyrics stops at the text** an agent asked to "make me a song" wrote the lyric, then made the track on Suno unasked. `lyrics` now ends with the lyrics and a suggested Suno style line. A request for the audio goes to `suno-song`.
 - **lyrics in every language** `lyrics` gets verse rules for French, Russian, German, Spanish, Italian and Portuguese besides English: how to count syllables, what rhymes, and the grammar to check, such as French elision and agreement. Any other language follows the tradition of its own poets.
 - **lyrics** a new skill writes song lyrics with an intricate plot and a twist, one metre per part, perfect rhymes that hold in British and American English, and only real native phrases. It checks every line for language, rhyme, rhythm and plot in passes until one is clean, and rolls back a fix that makes the song worse. `install.sh` links it into every agent on the machine.

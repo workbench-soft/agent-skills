@@ -181,7 +181,8 @@ lines.
 
 **`lyrics`** writes song lyrics in any language and genre. It plans an
 intricate plot with a twist planted in the first verse, keeps one metre per
-part and perfect rhymes, and uses only phrases native speakers say. It then
+part and perfect rhymes, and uses only phrases native speakers say. A word,
+the title included, doesn't repeat as filler, as in "Kinetic, kinetic". It then
 checks every line for language, rhyme, rhythm and plot, pass after pass,
 until a pass is clean. It stops at the text and ends with a suggested Suno
 style line. The audio is the job of `suno-song`.

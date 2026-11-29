@@ -85,6 +85,9 @@ he made the sky do strange and brilliant things.
   rhyme, such as "a tower tall", MUST be rewritten.
 - **Repeats** a content word SHOULD NOT come back by accident in nearby lines.
   The chorus and a deliberate echo MAY repeat.
+- **No stacked words** a word MUST NOT repeat as filler inside a line or a
+  part, the title included: "Kinetic, kinetic" MUST go. The title MAY sound
+  once per chorus, and the lines around it MUST carry new words.
 
 Each Bad phrase below MUST become its Good twin:
 
