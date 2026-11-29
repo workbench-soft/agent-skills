@@ -137,8 +137,10 @@ through each dashboard again.
 ## 8. Write TODO.md
 
 `TODO.md` at the target repo root MUST hold only the tasks the agent tried and couldn't
-finish, such as a login, a payment or a wait. The agent MUST touch only the `## seo-setup` section, adding or updating
-it.
+finish, such as a login or a payment. Per "Only a change" of the workflow
+rules, each line MUST ask for a change. A check, a test or a wait with no
+action MUST NOT go in. The agent MUST touch only the `## seo-setup` section,
+adding or updating it.
 
 - **One task per line** each line MUST hold a checkbox, the task, the place,
   what stopped the agent in brackets, such as `(login)`, and a date for a

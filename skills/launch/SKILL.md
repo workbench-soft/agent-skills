@@ -97,8 +97,9 @@ repo's README record, along with its start date:
 In `TODO.md` at the target repo root, each skill keeps its own section. The
 remaining tasks MUST go under `## launch`:
 
-- **Waits** each wait from step 5 MUST be there, with the date to look.
-- **Next run** the date for the next `launch` run MUST be there.
+- **Steps** each step from step 5 that changes something MUST be there, with
+  its date. A wait with no action and the date of the next `launch` run MUST
+  NOT be there, per "Only a change" of the workflow rules.
 - **One place** a task listed in a skill's section MUST be left out of this
   one.
 
@@ -107,7 +108,7 @@ The section SHOULD read like this:
 ```markdown
 ## launch
 
-- [ ] Run `launch` again on <date>: AdSense review, Search Console data
+- [ ] Add the AdSense site code to the layout once Google approves the site (wait)
 ```
 
 ## 7. Report back

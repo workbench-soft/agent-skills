@@ -331,6 +331,12 @@ Steps the agent left unfinished and steps that need a person MUST go in
 
 - **Last resort** a task MUST go in `TODO.md` only after the agent tried it
   with each tool it has. A task its tools can finish MUST get done instead.
+- **Only a change** each line MUST ask for a change: code or config to edit,
+  an account or console step, a login, a secret, a payment, a bug to fix.
+  A line that only observes MUST NOT go in. That covers a test, a check, a
+  look at a run or a screenshot, a wait with no action, a note on what was
+  done or found, and an idea or a nice-to-have with no concrete change. A bug
+  a test found MUST go in as the bug, with no "test it on the device" around it.
 - **Format** `TODO.md` MUST be in English, with one checkbox task per line:
   the task, the place, a date when it matters, and what stopped the agent in
   brackets: `(login)`, `(CAPTCHA)`, `(secret)`, `(payment)`, `(admin)`,
@@ -345,9 +351,11 @@ Steps the agent left unfinished and steps that need a person MUST go in
 
 The agent MUST also keep to these:
 
-- **No phone checks** a check on the phone, the emulator or TalkBack MUST NOT
-  go in `TODO.md`. The merged PR MUST carry the `untested` label instead, so
-  a later batch test finds it.
+- **No phone checks** a check on the phone, the emulator, TalkBack, a browser
+  or another device MUST NOT go in `TODO.md`. The merged PR MUST carry the
+  `untested` label instead, so a later batch test finds it.
+- **Clean on touch** an agent that opens `TODO.md` MUST delete each line that
+  breaks "Only a change", in the same change, even one it didn't write.
 - **Worktrees** a merged worktree and its branches MUST go through
   `remove-merged.sh` of `git-worktrees`. The install allows it and the git
   cleanup commands, so the agent MUST remove them itself and MUST NOT leave

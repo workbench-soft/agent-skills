@@ -21,8 +21,8 @@ The agent MUST read these first:
 
 - The README, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and
   `.github/copilot-instructions.md` MUST be read.
-- The `## app-audit` section of `TODO.md` holds what the previous run left and
-  the reason. Those items MUST NOT return as findings.
+- The description of the previous audit PR (`audit-<date>`) holds the Leave
+  rows and their reasons. Those items MUST NOT return as findings.
 - `git log --oneline -20` MUST be read to learn how commits look. Some repos
   want them written as release notes.
 - The manifests, the CI workflows and the commands that run the checks MUST be
@@ -46,7 +46,7 @@ it SHOULD stay within 15 lines:
 **Checks** `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
 **Ships** <how a change reaches users: deploy on push to main, release per push, store upload>
 **Biggest files** <the five largest source files>
-**Skip** <the items TODO.md says the last audit left>
+**Skip** <the Leave rows of the last audit PR>
 ```
 
 ## 2. Pick the lenses
@@ -92,7 +92,7 @@ The agent MUST start the lens agents with steps 4 and 5 of the `reviewer`
 core: the strongest model, one subagent per lens in its own worktree, all at
 once, with the fix mode frame of its brief file.
 
-- **Skip list** the brief MUST carry the Leave items of `TODO.md`.
+- **Skip list** the brief MUST carry the Leave rows of the last audit PR.
 - **No stash** the brief MUST keep the line that bans `git stash`, since the
   lens worktrees share one stash.
 - **Triage** the brief MUST point at the absolute path of
@@ -161,8 +161,8 @@ Once the last fix is in, [references/verify.md](references/verify.md) MUST be
 read.
 
 Verifying MUST take the checks, a production build, and a click through every
-changed flow in the running app. A part that can't run here MUST go in TODO.md
-as a line.
+changed flow in the running app. A part that can't run here MUST go in the
+report as unverified, and MUST NOT go in `TODO.md`.
 
 ## 7. Have a fresh reviewer read the branch
 
@@ -203,23 +203,22 @@ The agent MUST load the `create-pr` skill and run it in create mode.
 
 At the root of the branch, the agent MUST add an `## app-audit` section to
 `TODO.md`, or replace the existing one. It MUST commit it before the PR opens,
-and again each time step 8 adds lines. The section MUST hold:
+and again each time step 8 adds lines. Per "Only a change" of the workflow
+rules, the section MUST hold only the tasks only a person can do that
+change something: set a secret, settle a product question that leads to a
+change.
 
-- **Left** every Leave finding and its reason MUST be there, so the next run
-  skips it.
-- **Yours** the tasks only a person can do MUST be there: test on a device,
-  settle a product question, set a secret.
-- **Check** whatever only CI verified MUST be there, such as a native build
-  without an SDK here.
+- **Leave rows** a Leave finding and its reason MUST go in the PR description,
+  so the next run skips it. It MUST NOT go in `TODO.md`.
+- **No checks** a test on a device, a look at a build and a note on what only
+  CI verified MUST NOT go in `TODO.md`.
 
 The section SHOULD read like this:
 
 ```markdown
 ## app-audit
 
-- [ ] Test the back button and the voice warnings on a phone, on a drive (PR #2)
 - [ ] Decide on dark mode: the panels need restyling, see PR #2
-- Left: Next.js to Vite, saves 55 KB gzip, costs rewriting routes and metadata
 ```
 
 ## 10. Report back

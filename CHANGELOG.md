@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **TODO.md holds only changes** agents filled `TODO.md` with device tests, run checks, waits and notes that ask for no change. The workflow rules now keep only lines that ask for a change, and an agent that opens the file deletes the rest. The `TODO.md` write hook says so, and `app-audit`, `play-release`, `seo-setup`, `ads-setup`, `marketing`, `launch` and `store-media` stop writing such lines.
 - **lyrics without stacked words** a chorus opened with "Kinetic, kinetic" twice over. `lyrics` now bans a word repeated as filler inside a line or a part, the title included, and lets the title sound once per chorus.
 - **lyrics stops at the text** an agent asked to "make me a song" wrote the lyric, then made the track on Suno unasked. `lyrics` now ends with the lyrics and a suggested Suno style line. A request for the audio goes to `suno-song`.
 - **lyrics in every language** `lyrics` gets verse rules for French, Russian, German, Spanish, Italian and Portuguese besides English: how to count syllables, what rhymes, and the grammar to check, such as French elision and agreement. Any other language follows the tradition of its own poets.
