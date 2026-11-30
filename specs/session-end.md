@@ -350,3 +350,21 @@
   install dialog, so the build runs only when `xcode-select -p` passes. A
   failed build leaves a `.failed` file and gets no second try, and only a
   Zoom call is seen then.
+
+### 2026-11-30 no voice while other audio plays
+
+- **Why** the voice talks over a song, a film or a Teams or Meet meeting
+  with the microphone off, since only a held microphone kept it quiet.
+- **Playing** while another app plays sound, the hook plays only the cue.
+  The check runs inside the speech lock, right before the sound, so one
+  hook's voice doesn't mute the next one in line.
+- **Windows** `playing.cs` reads the Core Audio session meters of each
+  active output device over about 600 ms. A session counts when its peak
+  passes -66 dB in 2 of 4 samples. The system sounds session and the
+  hook's own processes don't count, so a notification ding passes.
+- **Mac** `mic.swift output` exits 0 while another process plays: on
+  macOS 14.2 it asks each audio process, before that the default output
+  device.
+- **Override** `TURN_VOICE_PLAYING=1` or `0` forces the state, for the tests
+  and for a sound the check misses.
+- **Docs** `docs/features.md`, `CHANGELOG.md`.
