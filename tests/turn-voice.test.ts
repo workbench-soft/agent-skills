@@ -51,6 +51,7 @@ test("the hook plays the cue then the voice, once per event", () => {
     TURN_VOICE_PLAYER: process.execPath,
     TURN_VOICE_DONE: "done.aiff",
     TURN_VOICE_MEETING: "0",
+    TURN_VOICE_PLAYING: "0",
     TTS_ARGS: join(tmp, "tts-args"),
   };
   const event = JSON.stringify({
@@ -78,6 +79,10 @@ test("the hook plays the cue then the voice, once per event", () => {
   run(event.replace('"s1"', '"s2"'), 2, { TURN_VOICE_MEETING: "1" });
   const call = readFileSync(join(tmp, "log"), "utf8").slice(log.length);
   assert.match(call, /on a call, cue only\n.*play done\.aiff\n?$/);
+  // Over a song or a film only the cue plays too.
+  run(event.replace('"s1"', '"s3"'), 3, { TURN_VOICE_PLAYING: "1" });
+  const song = readFileSync(join(tmp, "log"), "utf8").slice(log.length + call.length);
+  assert.match(song, /audio playing, cue only\n.*play done\.aiff\n?$/);
 });
 
 test("the installer adds the hooks once and keeps the person's", () => {

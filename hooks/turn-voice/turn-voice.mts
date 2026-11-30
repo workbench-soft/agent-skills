@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
-import { onCall } from "./call.mts";
+import { audioPlaying, onCall } from "./call.mts";
 import { type Clip, clip, fetchAll } from "./fetch.mts";
 import { cueWav, trim } from "./sound.mts";
 import { agentName, cyrillic, fromMarker, lead, runs, taskTitle, type Outcome } from "./voice.mts";
@@ -115,6 +115,11 @@ function play(outcome: Outcome, clip: string | undefined): void {
     } catch {}
   }
   try {
+    // Checked in the lock, so a voice ahead in line doesn't count as other audio.
+    if (clip && audioPlaying(cache)) {
+      log("audio playing, cue only");
+      clip = undefined;
+    }
     let cue = process.env.TURN_VOICE_DONE ?? "/System/Library/Sounds/Glass.aiff";
     if (outcome !== "done" && outcome !== "archived") {
       cue = join(cache, `cue-${outcome}.wav`);

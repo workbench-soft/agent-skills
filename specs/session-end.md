@@ -367,4 +367,4 @@
   device.
 - **Override** `TURN_VOICE_PLAYING=1` or `0` forces the state, for the tests
   and for a sound the check misses.
-- **Docs** `docs/features.md`, `CHANGELOG.md`.
+- **Docs** `docs/features.md`, `docs/architecture.md`, `CHANGELOG.md`.

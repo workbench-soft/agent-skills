@@ -156,7 +156,7 @@ if (Test-Path $exe) {
   try { Remove-Item $exe -Force -ErrorAction Stop }
   catch { Rename-Item $exe ("turn-voice.old" + (Get-Random) + ".exe") }
 }
-& $csc /nologo /target:winexe /codepage:65001 "/out:$exe" (Join-Path $PSScriptRoot "turn-voice.cs") (Join-Path $PSScriptRoot "sound.cs") (Join-Path $PSScriptRoot "call.cs") (Join-Path $PSScriptRoot "fetch.cs")
+& $csc /nologo /target:winexe /codepage:65001 "/out:$exe" (Join-Path $PSScriptRoot "turn-voice.cs") (Join-Path $PSScriptRoot "sound.cs") (Join-Path $PSScriptRoot "call.cs") (Join-Path $PSScriptRoot "playing.cs") (Join-Path $PSScriptRoot "fetch.cs")
 if ($LASTEXITCODE -ne 0) { throw "turn-voice: csc failed with exit code $LASTEXITCODE" }
 # The exe runs it with the Python of edge-tts, to fetch a phrase in one process.
 Copy-Item (Join-Path $PSScriptRoot "fetch.py") $fetch -Force
