@@ -1,4 +1,4 @@
-// The Mac twin of call.cs: a call holds the microphone, so the voice stays quiet.
+// The Mac twin of call.cs and playing.cs: on a call or over other sound the voice stays quiet.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -38,4 +38,13 @@ export function onCall(cache: string): boolean {
   const helper = micHelper(cache);
   if (helper) return spawnSync(helper, [], { timeout: 5000 }).status === 0;
   return spawnSync("pgrep", ["-x", "CptHost"], { stdio: "ignore" }).status === 0;
+}
+
+// TURN_VOICE_PLAYING=1 or 0 forces the state, for the tests and for a sound the check misses.
+export function audioPlaying(cache: string): boolean {
+  const force = process.env.TURN_VOICE_PLAYING;
+  if (force === "1" || force === "0") return force === "1";
+  if (process.platform !== "darwin") return false;
+  const helper = micHelper(cache);
+  return !!helper && spawnSync(helper, ["output"], { timeout: 5000 }).status === 0;
 }

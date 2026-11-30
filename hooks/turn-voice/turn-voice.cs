@@ -80,7 +80,11 @@ static partial class TurnVoice {
         using (var turn = new Mutex(false, @"Local\turn-voice")) {
             bool owned = false;
             try { owned = turn.WaitOne(90000); } catch (AbandonedMutexException) { owned = true; }
-            try { PlayTurn(outcome, clip); } finally { if (owned) turn.ReleaseMutex(); }
+            try {
+                // Checked in the lock, so a voice ahead in line doesn't count as other audio.
+                if (clip != null && AudioPlaying()) { Log("audio playing, cue only"); clip = null; }
+                PlayTurn(outcome, clip);
+            } finally { if (owned) turn.ReleaseMutex(); }
         }
     }
 

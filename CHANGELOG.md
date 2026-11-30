@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **turn-voice stays quiet over other sound** the voice talked over songs, films and meetings with the microphone off. While another app plays sound, the hook now plays only the cue. Windows reads the Core Audio session meters, a Mac asks Core Audio which processes play, and `TURN_VOICE_PLAYING=1` or `0` forces it.
+
 - **TODO.md in three headings** each `TODO.md` line now sits under `## Code`, `## Setup` or `## Other` and ends with the skill it came from, such as `[play-release]`. Code an agent can do and console steps for the owner no longer mix. The skills that wrote their own `## <skill>` section tag their lines instead, and `reddit-comments` keeps posted threads in `docs/reddit-comments.md`.
 - **TODO.md holds only changes** agents filled `TODO.md` with device tests, run checks, waits and notes that ask for no change. The workflow rules now keep only lines that ask for a change, and an agent that opens the file deletes the rest. The `TODO.md` write hook says so, and `app-audit`, `play-release`, `seo-setup`, `ads-setup`, `marketing`, `launch` and `store-media` stop writing such lines.
 - **lyrics without stacked words** a chorus opened with "Kinetic, kinetic" twice over. `lyrics` now bans a word repeated as filler inside a line or a part, the title included, and lets the title sound once per chorus.

@@ -69,7 +69,7 @@ flowchart LR
 
 ### Turn end voice: a C# hook built on the machine
 
-- **Picked** `hooks/turn-voice/turn-voice.cs` and `sound.cs`, which `install.ps1` builds with the `csc.exe` that ships with Windows. It wires the exe into `~/.claude/settings.json`, `~/.codex/hooks.json` and `~/.kimi-code/config.toml`. `sound.cs` joins the cue and the voice into one `PlaySound` call, so the first word comes through whole. `call.cs` keeps the voice quiet while an app holds the microphone, and `fetch.cs` gets a phrase's clips through `fetch.py` in one Python process.
+- **Picked** `hooks/turn-voice/turn-voice.cs` and `sound.cs`, which `install.ps1` builds with the `csc.exe` that ships with Windows. It wires the exe into `~/.claude/settings.json`, `~/.codex/hooks.json` and `~/.kimi-code/config.toml`. `sound.cs` joins the cue and the voice into one `PlaySound` call, so the first word comes through whole. `call.cs` keeps the voice quiet while an app holds the microphone, `playing.cs` while another app plays sound, and `fetch.cs` gets a phrase's clips through `fetch.py` in one Python process.
 - **Why** `csc.exe` is already on each Windows PC, so the hook needs no SDK or download to build.
 - **Trade-off** the hook runs on Windows only, and it is C#, which the org stack keeps out of new code.
 - **Rejected** the agent playing a sound itself: the agent skipped it, so the person heard no sound.
