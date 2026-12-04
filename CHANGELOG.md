@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **voice-test accessibility** the page now keeps keyboard navigation working and names the voice checkboxes. Expanded voices stay above the playback controls without covering them. Chromium checks cover both themes and the playback states with the shared accessibility matcher. The progress mod still needs an audit through its real platform renderer.
+
 - **turn-voice stays quiet over other sound** the voice talked over songs, films and meetings with the microphone off. While another app plays sound, the hook now plays only the cue. Windows reads the Core Audio session meters, a Mac asks Core Audio which processes play, and `TURN_VOICE_PLAYING=1` or `0` forces it.
 
 - **TODO.md in three headings** each `TODO.md` line now sits under `## Code`, `## Setup` or `## Other` and ends with the skill it came from, such as `[play-release]`. Code an agent can do and console steps for the owner no longer mix. The skills that wrote their own `## <skill>` section tag their lines instead, and `reddit-comments` keeps posted threads in `docs/reddit-comments.md`.

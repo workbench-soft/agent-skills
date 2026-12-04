@@ -6,6 +6,7 @@ npm.package_manager = "npm"
 [tools]
 actionlint = "1.7.12"
 node = "24.22.2"
+pnpm = "11.22.0"
 "npm:markdownlint-cli2" = "0.24.0"
 "npm:oxfmt" = "0.75.0"
 "npm:oxlint" = "1.90.0"
@@ -16,6 +17,7 @@ shfmt = "3.14.1"
 
 [tasks.lint]
 description = "Lint and format check the scripts, the skills and the docs"
+depends = ["install"]
 run = [
   "actionlint",
   "markdownlint-cli2",
@@ -26,18 +28,25 @@ run = [
   "oxlint --deny-warnings",
   "oxfmt --check",
   "node scripts/keyword-check.mts AGENTS.md writing-style.instructions.md skills/*/SKILL.md skills/*/references/*.md .agents/skills/*/SKILL.md",
+  "pnpm typecheck:accessibility",
 ]
 
 [tasks.test]
 description = "Check the skills, run the unit tests, install and uninstall in a temp home"
+depends = ["install"]
 run = [
   "python scripts/check-skills.py",
   "python scripts/check-prose-budget.py",
   "python -m unittest discover -s tests",
   "python -B -m unittest discover -s skills/icon-styles/scripts",
   "node --test tests/*.test.ts skills/voice-test/ui/server.test.ts",
+  "pnpm test:accessibility",
   "sh scripts/install-in-temp-home.sh",
 ]
+
+[tasks.install]
+description = "Install the locked development tools"
+run = "pnpm install --frozen-lockfile"
 
 [tasks.format]
 description = "Format the scripts, the skills and the docs"

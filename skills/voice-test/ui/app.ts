@@ -128,7 +128,7 @@ async function refresh(): Promise<void> {
   // Two quick clicks start two lists, and the older one can finish last.
   if (ticket !== listing) return;
   voices = list;
-  renderVoices();
+  await renderVoices();
 }
 
 function picked(): Voice[] {
@@ -142,10 +142,12 @@ function matches(voice: Voice): boolean {
 
 // A wa-tree with a branch per group. Its checkboxes tick a whole group, and a
 // group with part of its voices on shows a half tick.
-function renderVoices(): void {
+async function renderVoices(): Promise<void> {
   const tree = document.createElement("wa-tree");
   tree.setAttribute("selection", "multiple");
+  tree.setAttribute("aria-labelledby", "voices-label");
   const groups = new Map<string, HTMLElement>();
+  const labels = new Map<HTMLElement, string>();
   for (const voice of voices.filter(matches)) {
     let group = groups.get(voice.heading);
     if (!group) {
@@ -155,6 +157,7 @@ function renderVoices(): void {
       title.className = "group";
       title.textContent = voice.heading;
       group.append(title);
+      labels.set(group, voice.heading);
       groups.set(voice.heading, group);
       tree.append(group);
     }
@@ -164,6 +167,7 @@ function renderVoices(): void {
     const id = document.createElement("small");
     id.textContent = voice.id;
     item.append(voice.name, id);
+    labels.set(item, `${voice.name}, ${voice.id}`);
     group.append(item);
   }
   for (const group of groups.values()) {
@@ -183,7 +187,34 @@ function renderVoices(): void {
     summary();
   });
   $("voices-list").replaceChildren(tree);
+  await labelTreeCheckboxes(tree, labels);
   summary();
+}
+
+async function labelTreeCheckboxes(
+  tree: HTMLElement,
+  labels: Map<HTMLElement, string>,
+): Promise<void> {
+  if (labels.size === 0) return;
+  // Web Awesome 3.14 exposes the checkbox part but does not carry the visible
+  // tree-item label into it. Its public title property names the native input.
+  // Wait for the tree to make its items selectable, then for those controls.
+  await Promise.all(
+    ["wa-tree", "wa-tree-item", "wa-checkbox"].map((name) => customElements.whenDefined(name)),
+  );
+  const updated = (node: HTMLElement) =>
+    (node as HTMLElement & { updateComplete: Promise<boolean> }).updateComplete;
+  await updated(tree);
+  // The tree sets selectable after an item's first update; that schedules its checkbox update.
+  await Promise.all([...labels.keys()].map(updated));
+  await Promise.all([...labels.keys()].map(updated));
+  if (!tree.isConnected) return;
+  for (const [item, label] of labels) {
+    const checkbox = item.shadowRoot?.querySelector<HTMLElement>('[part~="checkbox"]');
+    if (!checkbox) throw new Error("The voice tree checkbox did not render");
+    checkbox.title = label;
+    await updated(checkbox);
+  }
 }
 
 function summary(): void {
@@ -193,19 +224,22 @@ function summary(): void {
   $<HTMLButtonElement>("play").disabled = playing || count === 0;
 }
 
-function setAll(on: boolean): void {
+async function setAll(on: boolean): Promise<void> {
   for (const v of voices.filter(matches)) {
     if (on) off.delete(v.id);
     else off.add(v.id);
   }
   save();
-  renderVoices();
+  await renderVoices();
 }
 
 function openPanel(open: boolean): void {
-  $("voices-panel").hidden = !open;
+  const panel = $("voices-panel");
+  const restoreFocus = !open && panel.contains(document.activeElement);
+  panel.hidden = !open;
   $("voices-button").setAttribute("aria-expanded", String(open));
   if (open) $("voices-search").focus();
+  else if (restoreFocus) $("voices-button").focus();
 }
 
 function note(text: string, kind = "note"): void {
@@ -266,14 +300,16 @@ function listen(): void {
 
 $("voices-button").onclick = (e) => {
   e.stopPropagation();
-  openPanel($("voices-panel").hidden);
+  openPanel(Boolean($("voices-panel").hidden));
 };
 $("voices-panel").onclick = (e) => e.stopPropagation();
 document.onclick = () => openPanel(false);
-document.onkeydown = (e) => e.key === "Escape" && openPanel(false);
-$("voices-search").oninput = renderVoices;
-$("voices-all").onclick = () => setAll(true);
-$("voices-none").onclick = () => setAll(false);
+document.onkeydown = (e) => {
+  if (e.key === "Escape") openPanel(false);
+};
+$("voices-search").oninput = () => void renderVoices();
+$("voices-all").onclick = () => void setAll(true);
+$("voices-none").onclick = () => void setAll(false);
 $<HTMLSelectElement>("lang").onchange = (e) => {
   settings.lang = (e.target as HTMLSelectElement).value;
   refresh();

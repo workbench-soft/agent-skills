@@ -1,0 +1,67 @@
+# Frontend accessibility
+
+## One-pager
+
+- **Problem** the voice picker has no rendered accessibility check. Its server tests exercise request handling.
+- **Web checks** audit the actual voice page in Chromium with the released Workspace matcher. Cover both system themes and the page's interactive states.
+- **Coverage** discover frontend test directories in CI. Require an independent awaited `is accessible` test in each rendered suite.
+- **Platform limit** the progress mod uses Claude Code's terminal and desktop renderer. Its drawn test tree does not prove visual contrast or operating-system accessibility.
+- **Acceptance** publish the web checks after required tests pass. Keep the custom renderer outstanding until a real platform audit runs.
+
+## What it does for the person
+
+The voice picker retains readable controls and usable names as its filters or playback state change. Accessibility failures stop CI before the page reaches the shared skill installation.
+
+## User flows
+
+1. Open the real voice-test page in the light or dark system theme.
+2. Wait for its voice list and Web Awesome components to finish loading.
+3. Change filters and pitch. Open the voice tree and select voices.
+4. Exercise populated, empty, loading completion, playback, stopped and error states.
+5. Run the shared accessibility assertion after each relevant state settles.
+
+## How it works: modules, files, data
+
+- **Page** `skills/voice-test/ui/index.html` and `app.ts` remain the production interface. Tests stub voice and playback service responses without replacing its markup or styles.
+- **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each rendered suite has its own asynchronous `is accessible` test.
+- **Dependencies** commit the official `accessibility-checks-v0.1.4` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
+- **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
+- **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
+
+The browser tests use the page's pinned Web Awesome release. When CI serves those files locally, their bytes come from that same installed package version. The test uses the full component implementation and actual CSS.
+
+The matcher uses the shared package's opt-in pinned scanner source. Its corrected stylesheet base resolves Web Awesome's nested cross-origin CSS. All scanner rules stay enabled and incomplete contrast measurements fail.
+
+The voice page keeps its expanded options in the document flow. Playback controls stay visible below the tree. The page also names the native checkboxes through Web Awesome's exposed checkbox part and public title property. Component updates finish before the page reports the voice list ready.
+
+The key handler handles Escape without canceling other keys. The browser checks exercise Tab and the pitch arrow keys. Escape closes the options and returns focus to the opener. Playback events retain a real list within the named log.
+
+No scanner rule is disabled. An unresolved contrast result fails the web audit. Fix the page or the fixture before accepting the result.
+
+## Custom renderer
+
+`mods/progress/tests/progress.test.tsx` mounts authored text through `claude-code/testing`. Preserve its existing behavior checks. Add an independent accessibility check only through a supported renderer audit that inspects the actual rendered interface.
+
+Claude Code's official test documentation states that `drawn()` and `find()` validate an element tree without checking its painted layout. Those results cannot stand in for a desktop or terminal accessibility audit. Record the platform and runtime when that validation becomes available.
+
+## Limits and acceptance
+
+- Browser evidence covers the web voice picker. It does not cover Claude Code's terminal or desktop rendering.
+- Readiness comes from loaded data, upgraded components, and settled DOM, fonts and animations. Timeouts remain failures.
+- Keep setup and interaction behavior in the existing tests. The dedicated audit builds its own fixture.
+- Required lint, formatting, skill checks, tests, frozen installation and CI must pass before merge.
+- The repository remains partly outstanding while a required renderer platform has no real audit result.
+
+## Changes
+
+### 2026-12-04 Add rendered frontend accessibility checks
+
+- **Why** continue the organization-wide rollout with an authored-interface baseline.
+- **Changes** add browser fixtures, directory gates and pinned development tooling. Fix any real page violations the scans find.
+- **Steps** commit this spec first, install the verified shared release, implement and validate the checks, then merge through a green PR.
+- **Docs** update `docs/features.md` and `CHANGELOG.md` with the delivered checks and platform limits.
+
+## Sources
+
+- [Workspace rollout requirements](https://github.com/workbench-soft/workspace/blob/d4876b25427a8c7a7cf84105bd8d3f94108857a9/specs/frontend-accessibility.md).
+- [Claude Code mod test boundaries](https://code.claude.com/docs/en/plugins/mods/test#test-a-drawing).

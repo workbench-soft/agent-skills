@@ -1,0 +1,20 @@
+{
+  "name": "agent-skills-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck:accessibility": "tsc -p tsconfig.a11y.json",
+    "test:accessibility": "wbs-a11y check dom skills/voice-test/ui && wbs-a11y check browser a11y && node a11y/prepare-browser.ts && vitest run -c vitest.a11y.config.ts"
+  },
+  "devDependencies": {
+    "@awesome.me/webawesome": "3.14.0",
+    "@axe-core/playwright": "4.14.1",
+    "@types/node": "24.19.4",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz",
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@11.22.0"
+}

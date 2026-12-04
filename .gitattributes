@@ -5,3 +5,4 @@
 # cmd.exe misreads a batch file with LF ends.
 *.cmd text eol=crlf
 .githooks/* text eol=lf
+vendor/*.tgz -text
