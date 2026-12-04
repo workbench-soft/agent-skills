@@ -26,6 +26,18 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-05 Ship rewrites through verified PRs and preserve history
+
+- **Why** the active skill bypassed PR checks and treated a rewrite request
+  as permission to erase history. That could publish broken code and remove
+  the evidence needed to diagnose it.
+- **Changes** `rewrite-repo` follows `ship-change` in an isolated worktree.
+  It keeps all applicable checks and required reviews. Existing failures
+  remain blockers until fixed; baseline results do not waive them.
+- **History** the rewrite keeps its commits. Only a separate explicit request
+  can start `reset-history`, with that skill's backup and approval steps.
+- **Docs** README and feature docs describe checked PRs and preserved history.
+
 ### 2025-10-28 A skill that rewrites a whole repo so it reads new and works the same
 
 #### Why

@@ -18,8 +18,8 @@ importers:
         specifier: 24.19.4
         version: 24.19.4
       '@workbench-soft/accessibility-checks':
-        specifier: file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz
-        version: file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz
+        specifier: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz
+        version: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
@@ -365,9 +365,9 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz':
-    resolution: {integrity: sha512-q5blckS+/CO57D4u32SeMjjMSi8tCV7ndfDFJD0NJR2nOO6pX8/wEHN7j9NwUjGuKgBi8CmctvMLNQ8T5LXHwQ==, tarball: file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz}
-    version: 0.1.4
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz':
+    resolution: {integrity: sha512-P/GKyQUDTjNZU0u+RzFb8iygJmM3un9pAQI1uI9eVUekIXzJ3WoIBNGap1BebIcYe6pgSaLUI1G7CC/TA3ORsg==, tarball: file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz}
+    version: 0.1.7
     hasBin: true
 
   assertion-error@2.0.1:
@@ -957,7 +957,7 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz':
+  '@workbench-soft/accessibility-checks@file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz':
     dependencies:
       typescript: 6.0.3
 

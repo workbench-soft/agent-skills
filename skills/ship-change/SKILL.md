@@ -1,113 +1,107 @@
 ---
 name: ship-change
-description: 'Use in a git repo once a change is planned, right after specs, and again at commit, merge and cleanup. Also on "ship it", "open the PR", "merge it", "залей", "смёржи". Checks for overlapping sessions and local edits, then commits straight to clean main or uses a worktree, branch and PR. Also the changelog entry and safety bans.'
+description: 'Use in a git repo once a change is planned, after specs, and again at commit, merge and cleanup. Also on "ship it", "open the PR", "merge it", "залей", "смёржи". Claims files, isolates edits, opens a PR, verifies current-head checks and required reviews, then merges and verifies main and the release.'
 ---
 
 # Ship every change
 
-Each change to a git repo MUST ship this way, unless the repo's rules say
-otherwise. The agent MUST do each step without waiting to be asked.
+Every change MUST use a branch and PR. The agent MUST carry it through checks,
+merge and release without waiting to be asked. A clean checkout MUST NOT
+permit a direct push to the default branch.
 
-## Steps
+## Prepare the PR
 
-1. **Queue** the agent MUST claim every file it plans to change through
-   `feature-queue`, then check `git status` and overlapping claims.
-2. **Main path** when the checkout is on `main`, has no local changes, no
-   claim overlaps and direct push is allowed, the agent MUST fast forward it
-   to `origin/main`, then edit and stage only claimed files. A failed fast
-   forward MUST use the isolated path.
-3. **Overlap** when a claim overlaps, the agent MUST wait for its owner, then
-   repeat steps 1 and 2. Dirty or protected checkouts MUST use a fresh worktree
-   off the latest default branch through `git-worktrees`.
-4. **Changelog** each change MUST add an entry in the repo's own way: a
-   changeset, a line under `## Unreleased`, a commit message a release tool
-   reads. A repo without one MUST get `CHANGELOG.md` with `## Unreleased`.
-5. **Worktree setup** the agent MUST install its own dependencies and use a
-   free port. It MUST NOT start a Release, build an APK or touch the phone,
-   apart from the launch check of "Risky builds" below.
-   An APK it builds SHOULD carry the release key, so it installs over the
-   release and keeps the app's data.
-6. **Commit to Main** on the Main path, the agent MUST commit its changes and
-   push `main` directly. If the remote advances, the agent MUST integrate its
-   unpublished commits and retry without force. If branch rules reject the
-   push, the agent MUST use the PR path.
-7. **PR path** on the isolated path, the agent MUST push the spec commit and
-   open a draft PR with the `untested` label, then commit and push the code.
-   Before `gh pr ready`, the agent MUST rewrite the body through `create-pr`,
-   with its Step by step list of the whole work. The agent MUST run `gh pr ready` and merge at once with the repo's merge
-   method. A conflict MUST be fixed by merging the latest default branch.
-8. **Deploy** once the change is on `main`, a repo with a `deploy` mise task
-   MUST go live from this machine at once, through "Deploy from this machine"
-   below. The agent MUST NOT wait for CI to deploy it.
-9. **Clean up** after either path, the agent MUST delete its claim. On the PR
-   path, it MUST also remove the worktree and branch through `git-worktrees`.
+1. **Queue** the agent MUST claim planned files through `feature-queue` and
+   check local edits. Overlapping claims MUST wait for their owner.
+2. **Isolate** the agent MUST use `git-worktrees` from the latest default
+   branch. Another session's edits MUST stay untouched.
+3. **Record** the change MUST follow the repo's spec and changelog rules.
+   Missing changelogs MUST get `CHANGELOG.md` with `## Unreleased`.
+   Feature changes MUST update their docs in the same PR.
+4. **Validate** the agent MUST install pinned dependencies and run the repo's
+   applicable lint, tests and builds. Remote edits MUST get the validation
+   local hooks normally enforce. CI MAY supply checks this machine cannot run.
+5. **Publish** the agent MUST open a draft PR after the first commit and push
+   later commits to it. Before marking it ready, the agent MUST update its
+   description through `create-pr` with the changes and validation evidence.
 
-The agent MUST create the label once per repo and use it for PR path changes:
+## Verify the current head
+
+The agent MUST find applicable checks from the repo's workflows and branch
+rules. An empty checks list MUST NOT count as success. Missing PR triggers
+MUST be repaired so changes get checked before merging.
+
+- **Exact revision** every applicable check MUST pass for the PR's current
+  head SHA. A passing run on an earlier commit MUST NOT count.
+- **Blockers** failed, pending, cancelled or missing checks MUST block the
+  merge. A skipped job MAY count only when its documented scope excludes the
+  change. An unexpected skip MUST be investigated.
+- **Reviews** required approvals and unresolved blocking reviews MUST stay
+  enforced. The agent MUST keep the PR and worktree while they are pending.
+- **Honest checks** the agent MUST fix failures without disabling gates or
+  replacing their results with success. A test repair MUST preserve the
+  behavior it protects and prove the original failure is caught.
+- **Updates** a new commit or conflict resolution MUST get fresh checks.
+  The agent MUST inspect the latest head again immediately before merging.
+
+## Merge and verify delivery
+
+1. **Merge** the agent MUST use the repo's merge method with an expected head
+   SHA. A changed head MUST stop the merge and return to validation.
+   Force pushes, `--no-verify` and `gh pr merge --admin` MUST NOT be used.
+2. **Main** the agent MUST identify the merged revision and wait for its
+   applicable main checks. Documented concurrency MAY cancel that run for a
+   newer main revision. The replacement MUST contain the merged change and
+   pass its applicable checks and delivery verification. A genuine failure
+   MUST be diagnosed and fixed; unrelated later green checks MUST NOT count.
+3. **Release** the agent MUST wait for the release or deployment that includes
+   the change. It MUST inspect the actual artifact or live app and its smoke
+   check. A legitimate docs-only release skip MAY be reported with its reason.
+4. **Failure** a failed main check or release MUST stay active work. The agent
+   MUST repair it through another checked PR and verify delivery again.
+5. **Cleanup** after verification, the agent MUST remove its worktree and
+   branches through `git-worktrees` and release any remaining queue claim.
+   The final report MUST link the PR and
+   checks and state any remaining blocker without claiming completion.
+
+The agent MAY use this guarded merge after verifying all checks and reviews:
 
 ```bash
-GH_PAGER=cat gh label create untested --color FBCA04 --force
-GH_PAGER=cat gh pr create --draft --label untested --title "<title>" --body-file <file>
-GH_PAGER=cat gh pr ready
-GH_PAGER=cat gh pr merge --squash --delete-branch
+set -eu
+pr_head=$(GH_PAGER=cat gh pr view "$pr" --json headRefOid --jq .headRefOid)
+GH_PAGER=cat gh pr checks "$pr" --watch
+GH_PAGER=cat gh pr merge "$pr" --squash --match-head-commit "$pr_head"
 ```
 
 ## Deploy from this machine
 
-The agent MUST run the deploy from a checkout whose `HEAD` is the fresh
-`origin/main`: the main checkout after a fast forward, or on the PR path its
-worktree after `git checkout --detach origin/main`, before cleanup.
+A repo with CI deployment MUST use that deployment and verify its result.
+The agent MUST NOT start a competing deployment while CI owns it.
+An authorized local deployment MUST wait for successful checks of the
+revision it deploys.
 
-```bash
-git fetch -q origin && git checkout -q --detach origin/main
-CI=1 mise run deploy
-```
+- **Revision** the agent MUST fetch the latest default branch and deploy its
+  verified revision from a clean checkout. A newer unverified revision MUST
+  return to validation. An older build MUST NOT replace a newer deployment.
+- **Tokens** a task that needs a secret MUST use the secret manager's run
+  wrapper. Tokens MUST NOT appear in logs or the final answer.
+- **Task** the agent MUST use the repo's deployment task and collect its
+  result. It MUST load the live app and verify the delivered revision.
+- **Owned CI** Android and Play releases MUST stay with their release
+  workflow. Deployments that restart shared servers or drop live calls MUST
+  follow the repo's authorized release process.
+- **Failure** a failed deployment MUST get a new checked fix. A successful
+  command alone MUST NOT replace verification of the live result.
 
-- **Tokens** a task that needs a token MUST run through the run wrapper of
-  the secret manager, such as
-  `mise x -- bws run --project-id <id> -- mise run deploy`. A push to a
-  GitHub repo SHOULD take `gh auth token`.
-- **Background** the deploy MUST run in the background, and the agent MUST
-  pick its result up before the end of the turn.
-- **Check** the agent MUST load the live page and see the new build, such as
-  the new version or a changed line.
-- **Newest only** the task MUST stop when `HEAD` is behind `origin/main`, so
-  an older commit doesn't put an old build back.
-- **Missing task** a repo whose CI deploys a site with no `deploy` task MUST
-  get one in the agent's next change to that repo. CI MUST then call the same
-  task, so this machine and CI run one script.
-- **Left to CI** an Android or Play release, a deploy that restarts a shared
-  server, and a Worker deploy that drops live calls MUST stay with CI. Such a
-  Worker MUST keep its own task, such as `deploy:signal`.
-- **Failure** a failed deploy MUST get fixed in a new change. CI deploys the
-  same commit later, so the site doesn't stay behind.
+## Native and manual checks
 
-## Rules on the way
-
-- **Safety** the bans in "Ship every change" of the workflow rules MUST hold
-  on both paths.
-- **Reviews** when a required review blocks the merge, the merge and the
-  worktree MUST wait for it. The agent MUST add the PR link to `TODO.md`.
-- **Skills** this order MUST win over a skill that waits for CI or a build
-  before the merge, such as `app-audit`.
-- **rewrite-repo** a run of `rewrite-repo` MUST follow that skill: it works
-  on the default branch with no PR and ends in one fresh commit.
-- **Risky builds** a change to a shrink or build setting, keep rules, native
-  code or a native package MUST build the release APK and pass the repo's
-  launch check, such as `.github/scripts/launch-check.sh`, before the merge.
-  A crash MUST block the merge, since each push to `main` ships.
-- **Launch gate** an app release SHOULD open the new build and stop on a
-  crash before it publishes. A release without that gate SHOULD get it in the
-  agent's next change there.
-
-## After the merge
-
-- **Fast** the merge MUST come first. Site, console and phone steps MUST
-  wait for it, and a gap found later MUST ship as a new small PR.
-- **Sites while CI builds** site and console steps MUST run right after the
-  merge, while CI builds, through `guide-on-site`.
-- **Feature docs** a change that adds, changes or removes a feature MUST
-  update the docs that describe it before the session ends, through the docs
-  skill the person's rules name.
-- **Phone check** a change that needs one MUST get it in this session, on the
-  CI build of the merge, once that build is ready. The batch test of other
-  merged work MUST run in its own session.
+- **Release build** a change to shrink settings, keep rules or native code
+  MUST pass the repo's release build and launch check before merging.
+  Native package changes MUST get the same check. A crash MUST block merging.
+- **Launch gate** an app release SHOULD open its build and stop on a crash
+  before publishing. A missing gate SHOULD be added in a checked PR.
+- **Manual follow-up** optional phone checks MAY follow the verified CI
+  artifact. They MUST NOT replace required browser, emulator or device gates.
+- **Other skills** audit, ticket and rewrite skills MUST follow these gates.
+  A rewrite MUST preserve history unless the person separately requests a
+  history reset with that skill's safeguards.

@@ -48,11 +48,10 @@ The repo rules MUST beat this skill. The agent MUST read whichever exist:
 
 ## 3. Choose the checkout
 
-The agent MUST follow the repo's checkout and shipping rules. When those rules
-allow default branch work and the checkout is clean, with no other session on
-the same files, the agent MAY work there. When another session holds those
-files, the agent MUST wait and check again. A dirty checkout MUST use a new worktree. A protected default
-branch MUST use a worktree through `git-worktrees`.
+The agent MUST claim its files through `feature-queue` and use an isolated
+branch and worktree through `ship-change`. When another session holds those
+files, the agent MUST wait and check again. Existing local edits MUST stay
+untouched.
 
 - **Branch name** a worktree branch MUST hold the ticket key and follow the
   repo's pattern. With no pattern, it SHOULD be `proj-123-short-slug`.
@@ -155,30 +154,30 @@ typecheck, lint and tests for the modules touched. Each failing check MUST be
 fixed before shipping. An unpublished fix MUST join its step's commit. After
 a push, the fix MUST go in a new commit.
 
-A check that is already red on the default branch SHOULD be named in the
-report and left as it is.
+A check already red on the default branch MUST follow the workflow's failure
+process. Its baseline failure MUST NOT waive a required merge check.
 
 ## 8. Ship the change
 
-The agent MUST follow the repo's shipping rules. When those rules choose the
-PR path, the agent MUST load `create-pr` and put the ticket key first in the
-body. On a permitted direct default branch push, the agent MUST commit and
-push without opening a PR.
+The agent MUST follow `ship-change` through a PR. It MUST load `create-pr` and
+put the ticket key first in the body. Current-head checks and required reviews
+MUST pass before merge. Main checks and delivery MUST be verified afterward.
 
 ## 9. Move the ticket to its shipped status
 
 Through the Atlassian MCP server, the agent MUST list the transitions the
 ticket allows right now. The agent MUST choose a status that matches how the
-change shipped: a review status after opening a PR, or a completion status
-after a direct push. With `acli`, it MUST give the target status by name:
+change shipped: a review status while the PR is open, or a completion status
+after the merge and delivery are verified. With `acli`, it MUST give the target
+status by name:
 
 ```bash
 acli jira workitem transition --key PROJ-123 --status "In Review"
 ```
 
-The target MUST be the project's review status: "In Review", "Code Review",
-"Code complete" or something near it. The agent MUST choose it by name from
-the list.
+An open PR MUST use the project's review status, such as "In Review" or
+"Code Review". Verified delivery MUST use its completion status. The agent
+MUST choose an available transition by name from the list.
 
 - **Not offered** when the current status doesn't offer it, the agent MUST
   move the ticket to "In Progress", then try again.
@@ -188,7 +187,7 @@ the list.
 
 ## 10. Report back
 
-1. The report MUST give the PR link and title, or the direct commit hash.
+1. The report MUST give the PR link and title with the verified revision.
 2. It MUST give the ticket key and the status it now has.
 3. It MUST give the worktree path when it used one.
 4. It MUST list the commits, a line each.
@@ -198,10 +197,10 @@ the list.
 
 - **History** a force push or amend MUST NOT happen. A rebase MUST follow
   repo rules and MUST only move unpublished commits.
-- **Default branch** a push to it MUST follow the repo's shipping rules.
+- **Default branch** changes MUST reach it through the checked PR.
 - **Other files** files outside the change MUST stay untouched, staged or
   not.
-- **Ticket timing** the ticket MUST NOT move until the direct push or PR is
-  complete.
-- **Worktree** it MUST stay while the PR waits on review. After the merge,
+- **Ticket timing** a review status MUST wait for an open PR. A completion
+  status MUST wait for the merge and verified delivery.
+- **Worktree** it MUST stay while the PR waits on review. After delivery,
   `git-worktrees` MUST remove its folder and local and remote branches.

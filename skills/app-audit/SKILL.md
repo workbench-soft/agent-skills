@@ -64,9 +64,8 @@ core, installed or fetched.
 
 ## 3. Make the worktrees
 
-The work MUST happen on a new branch and finish as a PR, also in a repo that
-commits straight to its default branch. A batch of fixes gets one review before
-users see it.
+The work MUST happen on a new branch and ship through a checked PR using
+`ship-change`. Required reviews and current-head checks MUST pass before merge.
 
 With the `git-worktrees` skill, the agent MUST create these off the latest
 default branch:

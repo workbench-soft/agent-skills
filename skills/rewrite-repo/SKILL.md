@@ -1,6 +1,6 @@
 ---
 name: rewrite-repo
-description: 'Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: "rewrite the repo", "rename the files and functions", "change the folder structure", "перепиши репозиторий", "измени структуру папок". Records behaviour, plans a new layout and rename map, modernises syntax, rewrites docs and skills in new words. Works straight on the default branch with no PR or spec, overrides other skills, and ends by wiping history into one commit.'
+description: 'Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: "rewrite the repo", "rename the files and functions", "change the folder structure", "перепиши репозиторий", "измени структуру папок". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through a checked PR and preserves history.'
 ---
 
 # Rewrite a repo so it reads new and works the same
@@ -13,17 +13,16 @@ before writing the first line a person reads.
 
 ## How this skill runs
 
-This skill MUST override the conventions of every other skill, the person's
-shipping rules and the repo's. The goal is speed with the same quality.
+This skill MUST follow the person's instructions and the repo's rules.
+The rewrite MUST ship through `ship-change` with all applicable checks.
 
-- **No ceremony** the agent MUST skip the worktree, branches, PR, CI wait,
-  spec and changelog. The `git-worktrees`, `specs` and `create-pr` skills
-  MUST stay unloaded.
-- **Default branch** the agent MUST commit in the user's checkout, straight on
-  the default branch, and push only once, at step 12.
-- **Fast checks** the agent MUST run lint, typecheck and unit tests. A long
-  build, an e2e suite or an emulator SHOULD run once, in step 11, and only
-  when the repo has no faster way to prove the behaviour.
+- **Isolation** the agent MUST claim the files and use an isolated branch and
+  worktree. It MUST record the spec and changelog through `ship-change`.
+- **PR** the agent MUST open a draft PR after its first commit and update it
+  as the rewrite progresses. Required reviews MUST remain enforced.
+- **Checks** the agent MUST run lint, typecheck and unit tests during the
+  rewrite. Applicable builds, browser and native checks MUST pass on the
+  current PR head before merging.
 - **Light on the machine** the agent MUST run at most two subagents at a
   time, and start the next pair once the last one returns. It MUST run one
   heavy command at a time, not two builds or test suites side by side.
@@ -48,8 +47,8 @@ git ls-files | sed 's|/.*||' | sort | uniq -c | sort -rn | head -20
 git ls-files -z | xargs -0 wc -l | sort -n | tail -15
 ```
 
-The checkout MUST be clean and on the default branch, so the final reset
-holds only this work. Otherwise the agent MUST stop and ask. It MUST save the
+The agent MUST use its own clean worktree from the latest default branch.
+Existing edits in another checkout MUST remain untouched. It MUST save the
 start point:
 
 ```bash
@@ -62,8 +61,8 @@ The rewrite is finished once the repo behaves the way it does today. The agent
 MUST capture that first, in the scratchpad and outside the repo:
 
 1. The agent MUST run each check CI runs: lint, typecheck, tests, build, and
-   write down which pass. A check already failing before the rewrite SHOULD
-   be left out of the bar, and the final answer MUST mention it.
+   write down which pass. Existing failures MUST be fixed through the repo's
+   failure workflow. A baseline failure MUST NOT waive a required check.
 2. The agent MUST keep the output of each command the repo provides: CLI
    help, a script run on its sample input, a listing of a build artifact.
 3. The agent MUST write down the public surface: package exports, CLI flags,
@@ -246,18 +245,18 @@ Each line printed is a file that still matches its old self by more than half.
 Every such file SHOULD go through steps 6, 7 and 10 again, or get a reason in
 the final answer: a lockfile, a licence, generated code, a kept name.
 
-## 12. Reset the history
+## 12. Ship and verify
 
 1. The agent MUST write the tasks left for a person to `TODO.md`, each under
    its category of "Work left undone" and ending with `[rewrite-repo]`:
-   outside users to tell, old aliases to remove later, a
-   check that was already failing. It MUST commit it, so it lands in the
-   initial commit.
-2. The agent MUST run the `reset-history` skill on the default branch. The
-   rewrite request is its go ahead, so the agent MUST skip its question in
-   step 5. Its bundle, lease and branch rule steps MUST still run.
-3. The agent MUST report in a few lines: the new commit SHA, the rename map,
-   the kept names, the fixes and the step 11 behaviour check.
+   outside users to tell or old aliases to remove later. It MUST commit them
+   before final PR validation.
+2. The agent MUST follow `ship-change`: wait for current-head checks and
+   required reviews, merge with a SHA guard, then verify main and delivery.
+3. The rewrite MUST preserve history. Only a separate explicit history-reset
+   request MAY invoke `reset-history`. Its backup and approval steps MUST hold.
+4. The agent MUST report the PR and verified revision, the rename map, kept
+   names, fixes and the step 11 behaviour check.
 
 ## A large repo
 

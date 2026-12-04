@@ -10,7 +10,7 @@
     "@awesome.me/webawesome": "3.14.0",
     "@axe-core/playwright": "4.14.1",
     "@types/node": "24.19.4",
-    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.4.tgz",
+    "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz",
     "axe-core": "4.14.1",
     "playwright": "1.65.2",
     "typescript": "7.0.2",

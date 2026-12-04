@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Verified PRs before delivery** every change now uses a branch and PR.
+  Agents wait for applicable checks on its current head and preserve required
+  reviews. They guard the merge SHA and verify main checks and the actual
+  release afterward. Queue, ticket, audit and rewrite rules use the same
+  gates. Rewrites preserve history unless a separate reset is requested.
+
+- **Voice accessibility discovery** the shared 0.1.7 checker preserves reassigned and forwarded render effects while distinguishing local server-data updates and bounding repeated alias traversal. The official archive and source proof are pinned; both Voice themes keep their existing checks.
+
 - **voice-test accessibility** the page now keeps keyboard navigation working and names the voice checkboxes. Expanded voices stay above the playback controls without covering them. Chromium checks cover both themes and the playback states with the shared accessibility matcher. The progress mod still needs an audit through its real platform renderer.
 
 - **turn-voice stays quiet over other sound** the voice talked over songs, films and meetings with the microphone off. While another app plays sound, the hook now plays only the cue. Windows reads the Core Audio session meters, a Mac asks Core Audio which processes play, and `TURN_VOICE_PLAYING=1` or `0` forces it.

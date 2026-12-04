@@ -16,7 +16,7 @@ skill. The agent MUST load the skill in a job's row before that job:
 
 | Job                                                   | Skill           |
 | ----------------------------------------------------- | --------------- |
-| Any change to a git repo: queue, Main, worktree, PR   | `ship-change`   |
+| Any change to a git repo: queue, worktree, checked PR | `ship-change`   |
 | A new or broken MCP server                            | `mcp-setup`     |
 | Any step on a site or a console, Google Play included | `guide-on-site` |
 | A hung command, a busy port, a file lock              | `hung-process`  |
@@ -77,17 +77,21 @@ find and fix those docs unasked.
 
 ## Ship every change
 
-Each change to a git repo MUST ship through the `ship-change` skill, unless the
-repo's rules say otherwise. The skill picks a direct push to clean `main` or
-a worktree and PR. Checks MUST follow the repo's test rules.
+Each change to a git repo MUST ship through `ship-change` in a branch and PR.
+All applicable checks MUST pass on the current PR head before merging.
+Required reviews MUST stay enforced. Local success alone MUST NOT replace CI.
 
 - **Safety** force push, `--no-verify` and `gh pr merge --admin` MUST NOT be
-  used. A push to `main` MUST follow the clean checkout path in `ship-change`.
-- **Shared systems** a test MUST NOT touch a shared or production
-  environment.
-- **Deploy** once a change is on `main`, a repo with a `deploy` mise task
-  MUST go live from this machine at once, through `ship-change`. The agent MUST NOT
-  wait for CI to deploy.
+  used. Direct pushes to the default branch MUST NOT bypass the PR.
+  Tests MUST NOT touch a shared or production environment.
+- **Checks** missing, failed, pending or cancelled checks MUST block merging.
+  A skipped job MUST have a documented scope that excludes the change.
+  A new commit MUST get fresh checks. The merge MUST guard the expected SHA.
+- **Delivery** the agent MUST verify main checks and the release or deployment
+  for the merged change. Local deployments MUST wait for those checks and
+  MUST NOT compete with an active CI deployment.
+  A run cancelled by documented concurrency MAY use verified newer main that
+  contains the change. Failures MUST still be diagnosed and fixed.
 - **Risky builds** a change to a shrink or build setting, keep rules, native
   code or a native package MUST pass a launch check on its release build
   before the merge, since each push to `main` ships.
@@ -133,15 +137,17 @@ that record points at a gone worktree, the app refuses each
   failure MAY go to the person, as a new session opened in that folder from
   the app, through "Steps for the person".
 
-Each change MUST ship fast, in this order:
+Each change MUST ship in this order:
 
-1. **Code first** the agent MUST merge the code as soon as the repo's checks
-   pass on this machine, before any site, console or phone step.
-2. **While it builds** site and console steps, such as Play Console or
-   AdMob, MUST run while CI builds the merged change.
-3. **Phone last** a phone check MUST wait for that build, then run on it.
-4. **Follow up** a gap found later MUST go in a new small PR. A working first
-   version SHOULD ship over a perfect one held back.
+1. **Check** the agent MUST run local checks and wait for applicable PR checks
+   on the current head. Required browser and native checks MUST stay enabled.
+2. **Merge** the agent MUST preserve required reviews and guard the head SHA.
+3. **Deliver** the agent MUST verify main checks and the release result.
+   A site or console step MUST use the verified build when it needs one.
+4. **Exercise** the agent MUST inspect the delivered app or artifact and run
+   its smoke check. A required phone check MUST use that build.
+5. **Repair** a failure found after merging MUST get a new checked PR.
+   The task MUST stay active until delivery succeeds or a real blocker remains.
 
 ## Emails
 
@@ -360,9 +366,9 @@ Steps the agent left unfinished and steps that need a person MUST go in
 
 The agent MUST also keep to these:
 
-- **No phone checks** a check on the phone, the emulator, TalkBack, a browser
-  or another device MUST NOT go in `TODO.md`. The merged PR MUST carry the
-  `untested` label instead, so a later batch test finds it.
+- **Manual checks** optional device checks MUST NOT go in `TODO.md`.
+  A PR awaiting optional checks SHOULD carry the `untested` label for batch
+  testing. Required browser, emulator and device checks MUST pass before merge.
 - **Clean on touch** an agent that opens `TODO.md` MUST delete each line that
   breaks "Only a change", and move each line to its category, in the same
   change, even one it didn't write.
@@ -432,19 +438,19 @@ The person MUST tell a finished session from an unfinished one at a glance.
 The last line of every turn MUST be one of the markers below, on its own line.
 Their emoji MAY appear as the one exception to the emoji ban.
 
-| The turn ends with                        | Last line                                           |
-| ----------------------------------------- | --------------------------------------------------- |
-| work merged, at most a phone test is left | `✅ !!!COMPLETED!!!`                                |
-| agent work done, the person owes a step   | `👤 !!!USER STEPS!!!` and what the script asks for  |
-| work still runs in the background         | `⏳ !!!RUNNING!!!` and what runs                    |
-| all else done, only questions are open    | `❓ !!!QUESTION!!!` and the question in a few words |
-| work left: a failure, a stop              | `⚠️ !!!NOT COMPLETED!!!` and what is left           |
+| The turn ends with                                 | Last line                                           |
+| -------------------------------------------------- | --------------------------------------------------- |
+| work merged, required checks and delivery verified | `✅ !!!COMPLETED!!!`                                |
+| agent work done, the person owes a step            | `👤 !!!USER STEPS!!!` and what the script asks for  |
+| work still runs in the background                  | `⏳ !!!RUNNING!!!` and what runs                    |
+| all else done, only questions are open             | `❓ !!!QUESTION!!!` and the question in a few words |
+| work left: a failure, a stop                       | `⚠️ !!!NOT COMPLETED!!!` and what is left           |
 
 - **Questions** each question to the person MUST go through the agent's
   question tool, such as `AskUserQuestion`. An agent without one MUST ask
   just above the marker.
-- **Completed** once the work is merged, with its tests where it has any, a
-  turn with only a phone check or a manual test left MUST end with `✅`.
+- **Completed** the work MUST be merged with required checks and delivery
+  verified before `✅`. Only optional manual checks MAY remain.
   Cleanup that already sits in `TODO.md`, such as a locked folder or an old
   branch, MUST NOT block `✅` either.
 - **User steps** `👤` MUST stay for a real step the person owes: a login, a
