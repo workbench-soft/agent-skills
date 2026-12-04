@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
+  after previewing its changes. It completes real fixtures for reviewed cases,
+  verifies repeatability and keeps directory coverage and rendered audits in CI.
+
 - **Verified PRs before delivery** every change now uses a branch and PR.
   Agents wait for applicable checks on its current head and preserve required
   reviews. They guard the merge SHA and verify main checks and the actual

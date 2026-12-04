@@ -44,6 +44,14 @@ flowchart LR
   work --> answer["review in the picked language"]
 ```
 
+## Generate accessibility tests
+
+1. The person asks an agent to add accessibility tests or apply the codemod.
+2. `add-a11y-tests` reads the runner setup and previews the frontend directories.
+3. The agent applies supported changes and completes real fixtures for reviewed cases.
+4. The agent runs discovery, generated tests and required browser or native audits.
+5. A second application confirms repeatability before reviewed delivery.
+
 ## Get new skills
 
 Agents changing this repository MUST use the checked PR flow below before
