@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Turn voice** outcome selection for older hosts reads a bounded transcript
+  suffix and preserves Unicode and the final marker. Task-title lookup
+  continues to read the transcript separately.
+
 - **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
   after previewing its changes. It completes real fixtures for reviewed cases,
   verifies repeatability and keeps directory coverage and rendered audits in CI.

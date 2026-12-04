@@ -1,0 +1,30 @@
+import * as fs from "node:fs";
+
+const characters = 65536;
+// A UTF-16 code unit needs at most three UTF-8 bytes. Leave a complete
+// character beyond the cut so a partial leading byte cannot reach the suffix.
+const bytes = 3 * characters + 3;
+
+export function tail(path: unknown, from = '"type":"assistant"'): string {
+  if (typeof path !== "string") return "";
+  let file: number | undefined;
+  try {
+    file = fs.openSync(path, "r");
+    const size = fs.fstatSync(file).size;
+    const buffer = Buffer.allocUnsafe(Math.min(size, bytes));
+    const start = Math.max(0, size - bytes);
+    let used = 0;
+    while (used < buffer.length) {
+      const read = fs.readSync(file, buffer, used, buffer.length - used, start + used);
+      if (!read) break;
+      used += read;
+    }
+    const text = buffer.toString("utf8", 0, used).slice(-characters);
+    const index = text.lastIndexOf(from);
+    return index >= 0 ? text.slice(index) : text;
+  } catch {
+    return "";
+  } finally {
+    if (file !== undefined) fs.closeSync(file);
+  }
+}
