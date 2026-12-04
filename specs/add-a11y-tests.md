@@ -38,7 +38,7 @@ Native interfaces retain the appropriate platform audit.
 ## Boundaries
 
 Use complete authored frontend test directories, including nested and file-level
-suites. Keep processing, server and generated deployment output outside the
+suites. Keep non-UI processing, non-UI server logic and generated deployment output outside the
 rendered-suite requirement. Classifier uncertainty remains a failing review.
 
 Preserve contrast checks, meaningful visible output and resource ownership.
