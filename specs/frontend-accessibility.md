@@ -24,7 +24,7 @@ The voice picker retains readable controls and usable names as its filters or pl
 
 - **Page** `skills/voice-test/ui/index.html` and `app.ts` remain the production interface. Tests stub voice and playback service responses without replacing its markup or styles.
 - **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each rendered suite has its own asynchronous `is accessible` test.
-- **Dependencies** commit the official `accessibility-checks-v0.1.4` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
+- **Dependencies** commit the official `accessibility-checks-v0.1.7` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
 - **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
 - **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
 
@@ -53,6 +53,12 @@ Claude Code's official test documentation states that `drawn()` and `find()` val
 - The repository remains partly outstanding while a required renderer platform has no real audit result.
 
 ## Changes
+
+### 2026-12-04 Retain mutable exports and bound discovery
+
+- **Why** the earlier shared classifier could miss rendered effects introduced by reassigned or forwarded exports and alias writes, and conservatively misread local server-data rebinding. Shared 0.1.7 retains those effects while distinguishing local replacements and bounding repeated alias traversal.
+- **Changes** adopt the verified `accessibility-checks-v0.1.7` archive with its complete source manifest and frozen dependency lock. Preserve both complete frontend directory roots and all independent audits.
+- **Acceptance** rerun discovery, normal repository checks and the complete real Voice matrix on the released bytes. Keep Claude Code renderer acceptance explicitly outstanding.
 
 ### 2026-12-04 Add rendered frontend accessibility checks
 
