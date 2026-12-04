@@ -2,13 +2,15 @@
 
 ## Unreleased
 
+- **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
+  after previewing its changes. It completes real fixtures for reviewed cases,
+  verifies repeatability and keeps directory coverage and rendered audits in CI.
+
 - **Verified PRs before delivery** every change now uses a branch and PR.
   Agents wait for applicable checks on its current head and preserve required
   reviews. They guard the merge SHA and verify main checks and the actual
   release afterward. Queue, ticket, audit and rewrite rules use the same
   gates. Rewrites preserve history unless a separate reset is requested.
-
-- **Voice accessibility discovery** the shared 0.1.7 checker preserves reassigned and forwarded render effects while distinguishing local server-data updates and bounding repeated alias traversal. The official archive and source proof are pinned; both Voice themes keep their existing checks.
 
 - **voice-test accessibility** the page now keeps keyboard navigation working and names the voice checkboxes. Expanded voices stay above the playback controls without covering them. Chromium checks cover both themes and the playback states with the shared accessibility matcher. The progress mod still needs an audit through its real platform renderer.
 

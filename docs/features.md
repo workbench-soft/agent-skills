@@ -1,5 +1,16 @@
 # Features
 
+## Accessibility test generation
+
+- **Skill** `add-a11y-tests`.
+- **What it gives** previews and applies the released accessibility codemod,
+  then completes real fixtures for cases requiring review.
+- **Checks** verifies independent awaited audits, complete directory discovery
+  and an unchanged second application. Browser contrast and native audits retain
+  their own validation requirements.
+
+Spec: [add-a11y-tests](../specs/add-a11y-tests.md).
+
 Skills for a coding agent. Each skill is a folder in `skills/` with a `SKILL.md`. The agent reads it when a request matches the skill's description.
 
 ## Writing style
