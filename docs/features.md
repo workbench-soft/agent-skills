@@ -48,7 +48,7 @@ Spec: [address-comments-and-implement-ticket](../specs/address-comments-and-impl
 
 - **Skill** `implement-ticket`.
 - **What it gives** a Jira ticket goes from plan to merge. The plan lands in `specs/`, each step gets a commit with the ticket key, and the ticket moves to the matching status.
-- **Where** "do PROJ-123". It reads Jira through the Atlassian MCP server or `acli`, and follows the repo's checkout rules: a clean default branch where the repo allows it, otherwise a worktree and a PR.
+- **Where** "do PROJ-123". It reads Jira through the Atlassian MCP server or `acli`. Work MUST use an isolated branch and checked PR.
 
 Spec: [address-comments-and-implement-ticket](../specs/address-comments-and-implement-ticket.md).
 
@@ -135,7 +135,7 @@ Spec: [reset-history-skill](../specs/reset-history-skill.md).
 ## Rewrite a repo
 
 - **What it gives** `rewrite-repo` renames files and functions, moves folders and rewrites the docs, with the same behaviour.
-- **Limits** ends with a single fresh commit in place of the history.
+- **Limits** MUST preserve history and ship through a checked PR. A history reset needs a separate explicit request.
 
 Spec: [rewrite-repo-skill](../specs/rewrite-repo-skill.md).
 
@@ -315,15 +315,15 @@ Spec: [releases](../specs/releases.md).
 
 ## Feature queue
 
-- **What it gives** sessions claim every file they edit. Clean `main` with no overlap and direct push allowed can be used directly; overlapping files wait and recheck.
+- **What it gives** sessions MUST claim every file they edit and use isolated branches and PRs. Overlapping files wait and recheck.
 - **Where** each session runs `feature-queue` before choosing its checkout. The board sits in `~/.agents/queue/<repo>/`, a file per session.
-- **Limits** dirty or protected branches use a worktree and PR. The board sits on one PC, so a cloud session doesn't see it. A file found later needs a second look at the board.
+- **Limits** claims MUST stay until the PR merges or closes. The board sits on one PC, so a cloud session doesn't see it. A file found later needs a second look at the board.
 
 Spec: [feature-queue](../specs/feature-queue.md).
 
 ## Workflow and code rules
 
-- **What it gives** each agent session plans, ships and reports the same way: a spec first, a PR merged at once, each step the agent has a tool for done by the agent, one script for what is left, the time on each message, progress bars and a marker on the last line.
+- **What it gives** every change MUST use a PR with passing checks on its current head and required reviews. Agents verify main checks and actual delivery before reporting completion. Specs, progress reports and one script for remaining user steps keep the work visible.
 - **Where** `workflow.instructions.md` and `code.instructions.md`, which `install.sh` links into `~/.agents/` and the VS Code prompts folder and wires into `CLAUDE.md` and the Codex and Kimi `AGENTS.md`. `ship-change`, `feature-queue` and `mcp-setup` hold the rules of one job each.
 - **Limits** each line loads on every turn, so it costs tokens. A private rules file MAY add lines, and its line wins.
 

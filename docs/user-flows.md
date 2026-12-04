@@ -46,6 +46,9 @@ flowchart LR
 
 ## Get new skills
 
+Agents changing this repository MUST use the checked PR flow below before
+those changes become available to installed agents.
+
 1. The person runs `git pull` in the clone.
 2. The git hook reruns the install with the last language.
 3. A new skill gets its links, and a removed one loses them.
@@ -57,6 +60,22 @@ flowchart LR
   rerun --> add["links for new skills"]
   rerun --> drop["links of removed skills go"]
 ```
+
+## Ship a change
+
+1. The agent MUST claim its files and use an isolated branch and worktree.
+2. It MUST record the change and run local checks before opening or updating
+   its PR. Remote edits get the validation that local hooks normally enforce.
+3. All applicable checks MUST pass on the current PR head. Required reviews
+   stay enforced. Failed, missing, cancelled or pending checks block merging.
+4. The merge MUST guard the expected head SHA. A changed head returns to checks.
+5. The agent MUST verify main checks and the release or deployment for the
+   merged change. It inspects the actual result before reporting completion.
+
+An unexpected skipped check MUST be investigated. A documented unaffected job
+MAY skip. A release failure MUST get another checked PR and fresh verification.
+Documented concurrency MAY replace a cancelled main run with a checked newer
+main revision that contains the change and has verified delivery.
 
 ## Change the language
 

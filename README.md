@@ -153,7 +153,9 @@ rules file of yours MAY add to it, and its line wins.
 
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
-- **Ship** `ship-change` commits to clean `main` or opens a PR and merges it at once.
+- **Ship** `ship-change` MUST use a PR and wait for applicable checks on its
+  current head. It preserves required reviews and guards the merge SHA.
+  Main checks and the release or deployment MUST be verified afterward.
   `feature-queue` lets several sessions share one repo, and a broken build
   gets its own fix session. A new session starts in its repo's main checkout
   with `use_worktree: false` and makes its own worktree, so a stale app
@@ -219,10 +221,9 @@ replies without asking, and updates the PR description when a fix changes
 what the PR does.
 
 **`implement-ticket`** carries a Jira ticket through the repo's checkout and
-shipping rules. It writes the plan to `specs/` first. It works on a clean
-default branch when the repo allows it, otherwise in a new worktree and PR. It
-makes the smallest change, updates the docs, commits each step with the ticket
-key, then moves the ticket to the matching status.
+shipping rules. It MUST write the plan to `specs/` first and use a worktree and
+checked PR. It makes the smallest change and commits each step with the ticket
+key. A completion status MUST wait for the merge and verified delivery.
 
 **`specs`** keeps one spec per feature in `specs/<feature>.md`, written before
 the code. Work on a feature with a spec adds a dated entry to that file, and a
@@ -456,12 +457,14 @@ box. You read it and press Comment.
 **`rewrite-repo`** reworks a repo so each file reads new and the app behaves
 the same. It records the tests and the output first, moves the files into a
 new layout, renames functions after what they do and moves the code to modern
-syntax. At the end it wipes the git history into one commit through
-`reset-history`.
+syntax. It MUST ship through a checked PR and preserve history. A separate
+explicit request MAY start `reset-history` with its backup and approval steps.
 
-**`ship-change`** takes a change from the first edit to `main`. It commits straight
-to a clean `main`, or opens a worktree and a draft PR and merges it once the
-checks pass on your machine. A repo with a `deploy` task goes live at once.
+**`ship-change`** takes a change from the first edit through delivery. It MUST
+use an isolated branch and PR. Applicable checks MUST pass on the latest head
+and required reviews MUST stay enforced. After merging it verifies main checks
+and the real release or deployment. Failed checks MUST get a fix before work
+is called complete.
 
 **`feature-queue`** lets 10 sessions work on one repo without merge
 conflicts. Each session writes the files it plans to edit to a board in

@@ -2,21 +2,20 @@
 
 ## What it does for the person
 
-Sessions claim every file they plan to edit. A clean `main` checkout with no
-overlapping claim and direct push allowed can be edited directly. Overlapping
-files wait and recheck; dirty or protected branches use a worktree and PR.
+Sessions claim every file they plan to edit. Each change uses an isolated
+branch and PR. Overlapping files wait and recheck before editing starts.
 
 ## User flows
 
 1. The person starts a session per feature.
 2. Each session lists every file it plans to edit and writes a claim on the
    board of the repo.
-3. A clean `main` checkout with no overlap, no local edits and direct push
-   allowed can be used directly. Overlapping work waits and rechecks; dirty or
-   protected checkouts use a worktree.
-4. Direct work is committed and pushed to `main`; worktree changes use a PR.
-5. Each session removes its claim after the push or merge. CI releases each
-   push to `main`.
+3. Overlapping work waits and rechecks. Once its files are free, the session
+   makes a worktree from the latest default branch.
+4. It opens a PR and waits for applicable checks on its current head and
+   required reviews before merging.
+5. It removes its claim after the merge or closure. It verifies main checks
+   and the release for the merged revision before reporting completion.
 
 ## How it works: modules, files, data
 
@@ -29,9 +28,8 @@ files wait and recheck; dirty or protected branches use a worktree and PR.
   takes the version on `main` and gets rebuilt.
 - **Release** `templates/release.yml` of `repo-ci` builds beside Checks on
   each push and publishes once they pass. Open PRs hold no release.
-- **Draft PR** worktree changes open a draft PR after the spec commit. Direct
-  changes commit and push to `main` without a PR.
-- **Rules** the `ship` skill and "Ship every change" in
+- **Draft PR** each change opens a draft PR after its first commit.
+- **Rules** the `ship-change` skill and "Ship every change" in
   `workflow.instructions.md` call the skill.
 
 ## Limits
@@ -44,6 +42,17 @@ files wait and recheck; dirty or protected branches use a worktree and PR.
   another session finds it stale.
 
 ## Changes
+
+### 2026-12-05 Keep claims until the PR merges or closes
+
+- **Why** a pushed branch is still active work. Removing its claim allowed
+  another session to edit files while its checks or review were pending.
+- **Changes** each change uses a worktree and PR. Claims remain through checks
+  and review. The agent verifies main and release checks after merging.
+- **History** this replaces the direct-main option below. Old entries remain
+  as a record of earlier decisions.
+- **Docs** `README.md`, `docs/features.md`, `docs/user-flows.md` and
+  `workflow.instructions.md` describe the same checked PR flow.
 
 ### 2026-11-02 Queue the sessions of one app, release once at the end
 

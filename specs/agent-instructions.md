@@ -21,6 +21,27 @@ None written down yet.
 
 ## Changes
 
+### 2026-12-05 Verify every PR before merge and every release after it
+
+- **Why** direct pushes and instructions to merge before CI let broken builds
+  reach `main`. Local checks alone missed browser and native failures.
+- **Before merge** every change uses a branch and PR. The agent waits for
+  every applicable check on the current PR head and preserves required reviews.
+  Missing, pending, failed or cancelled checks block merging. A skipped job
+  counts only when its documented path rules prove it does not apply.
+- **Evidence** remote edits run the checks local hooks normally run. The merge
+  uses an expected head SHA. A changed head or resolved conflict needs fresh
+  checks. Checks cannot be disabled or replaced with success to permit a merge.
+- **After merge** the agent verifies main checks and the release or deployment
+  for the merged revision, then checks the real artifact or live application.
+  A failure stays active work and gets a fix through another verified PR.
+  Documented concurrency may supersede a cancelled main run with a checked
+  descendant that contains the change and has verified delivery.
+- **Scope** `ship-change` and the workflow rules set this order. Feature queue,
+  ticket, audit and rewrite instructions agree. A rewrite preserves history;
+  a history reset needs a separate explicit request. Earlier entries remain
+  as history and do not grant a direct-push or CI-wait exception.
+
 ### 2026-11-30 TODO.md sorted into Code, Setup and Other
 
 - **Why** the owner wants to see at a glance which tasks are code an agent
