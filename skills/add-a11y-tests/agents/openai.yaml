@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add accessibility tests"
+  short_description: "Generate and verify a11y tests with the codemod"
+  default_prompt: "Use $add-a11y-tests to generate and validate accessibility tests in this repository."
