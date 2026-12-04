@@ -1,13 +1,13 @@
 ---
 name: feature-queue
-description: 'Use in a git repo before any change and after it ships. Also on "queue it", "what are the other sessions doing", "поставь в очередь", "кто ещё работает над приложением". Each session claims its files on this PC and waits when claims overlap. Clean main with no overlapping claim and direct push allowed can be edited directly; dirty or protected branches use a worktree and PR.'
+description: 'Use in a git repo before any change and after it ships. Also on "queue it", "what are the other sessions doing", "поставь в очередь", "кто ещё работает над приложением". Each session claims its files on this PC, waits when claims overlap, and uses a worktree and PR. Claims stay until the PR merges or closes.'
 ---
 
 # Feature queue
 
 Sessions on one repo MUST take turns on the files they share. They SHOULD run
-side by side on the rest. Each change MUST use the clean `main` checkout only
-when no claim overlaps its files and the checkout has no local edits.
+side by side on the rest. Each change MUST use a branch and worktree through
+`ship-change` once no claim overlaps its files.
 
 ## 1. Plan the area
 
@@ -34,12 +34,12 @@ The agent MUST delete a stale claim before it compares:
 
 - **Merged** a claim with a `branch` value MUST go when
   `gh pr list --head <branch> --state all` shows its PR merged or closed.
-- **Gone** a `working` claim MUST go when its worktree folder is missing.
+- **Gone** a `working` claim MAY go when its worktree is missing and its
+  session has ended. An open PR MUST keep its claim.
 - **Silent** a `waits for` claim MUST go when its file is older than 30 minutes,
   since a waiting session touches it on each check.
-- **Main** a direct `main` claim MUST be refreshed every 10 minutes and
-  removed as soon as its commit is pushed. A claim older than 30 minutes MAY
-  be removed after the session is confirmed ended.
+- **Legacy** an old `main` claim MAY be removed once its session is confirmed
+  ended. New work MUST use a branch claim and PR.
 
 ## 3. Claim
 
@@ -49,8 +49,8 @@ The agent MUST write its claim before the worktree, in this shape:
 state: working
 since: 2026-11-02 16:55
 session: <session title or link>
-branch: <branch or main>
-worktree: ~/code/memories
+branch: <feature branch>
+worktree: ~/code/memories-feature
 area: src/upload/queue.ts, src/upload/ui/
 ```
 
@@ -80,8 +80,8 @@ while [ -e "$board/<blocker>.md" ]; do touch "$board/<session>.md"; sleep 120; d
 
 ## 5. Open the PR
 
-On the worktree path, the agent MUST open the draft PR right after the spec
-commit, as step 7 of `ship-change` says, so other sessions see the work.
+The agent MUST open a draft PR after the first commit through `ship-change`,
+so other sessions see the work. Checks and review MUST finish before merge.
 
 - **Dropped** work the person drops MUST close its PR.
 
@@ -121,15 +121,12 @@ src/i18n/*.ts merge=union
 
 ## 8. Leave
 
-Right after the commit is pushed or the PR merges, the agent MUST delete its
-claim, then drop stale claims from step 2.
+Once the PR merges or closes, the agent MUST delete its claim and drop stale
+claims from step 2. A branch push MUST NOT release the claim.
 
-- **Release** the agent MUST NOT start Release, build an APK or touch the
-  phone, apart from the launch check of "Risky builds" in `ship-change`. A direct
-  push or the last PR merge releases through CI.
-- **Phone test** when the board is empty and queued PRs remain, the answer
-  MUST tell the person the repo is ready for "test the merged work". Direct
-  pushes already run CI and release.
-- **Old workflow** a repo whose Release holds a runner while it waits for
-  Checks, such as through `wait-for-checks.sh`, SHOULD move to a workflow
-  that starts both at once, in a PR of its own.
+- **Release** the agent MUST verify main checks and the release through
+  `ship-change`. Required builds and launch checks MUST finish before merging.
+- **Phone test** optional batch tests MAY follow the verified CI release.
+  They MUST NOT replace required device checks or release verification.
+- **Cleanup** the agent MUST remove its worktree only after delivery is
+  verified. Another session's checkout or process MUST stay untouched.
