@@ -24,11 +24,17 @@ The voice picker retains readable controls and usable names as its filters or pl
 
 - **Page** `skills/voice-test/ui/index.html` and `app.ts` remain the production interface. Tests stub voice and playback service responses without replacing its markup or styles.
 - **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each rendered suite has its own asynchronous `is accessible` test.
-- **Dependencies** commit the official `accessibility-checks-v0.1.1` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
+- **Dependencies** commit the official `accessibility-checks-v0.1.4` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
 - **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
 - **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
 
 The browser tests use the page's pinned Web Awesome release. When CI serves those files locally, their bytes come from that same installed package version. The test uses the full component implementation and actual CSS.
+
+The matcher uses the shared package's opt-in pinned scanner source. Its corrected stylesheet base resolves Web Awesome's nested cross-origin CSS. All scanner rules stay enabled and incomplete contrast measurements fail.
+
+The voice page keeps its expanded options in the document flow. Playback controls stay visible below the tree. The page also names the native checkboxes through Web Awesome's exposed checkbox part and public title property. Component updates finish before the page reports the voice list ready.
+
+The key handler handles Escape without canceling other keys. The browser checks exercise Tab and the pitch arrow keys. Escape closes the options and returns focus to the opener. Playback events retain a real list within the named log.
 
 No scanner rule is disabled. An unresolved contrast result fails the web audit. Fix the page or the fixture before accepting the result.
 

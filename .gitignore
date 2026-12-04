@@ -1,3 +1,4 @@
 .DS_Store
 skills/*/LANGUAGE.md
 __pycache__/
+node_modules/

@@ -6,6 +6,7 @@
     <title>Voice test</title>
     <link
       rel="stylesheet"
+      crossorigin="anonymous"
       href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/dist-cdn/styles/webawesome.css"
     />
     <script
@@ -23,7 +24,7 @@
         --bg: #f6f7f9;
         --card: #ffffff;
         --text: #16181d;
-        --muted: #6b7280;
+        --muted: #626977;
         --line: #e3e6eb;
         --accent: #4f46e5;
         --accent-soft: #eef0ff;
@@ -135,14 +136,11 @@
         text-align: left;
         border-radius: 10px;
         display: flex;
+        align-items: center;
         justify-content: space-between;
       }
       .panel {
-        position: absolute;
-        z-index: 10;
-        top: calc(100% + 6px);
-        left: 0;
-        right: 0;
+        margin-top: 6px;
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 12px;
@@ -260,15 +258,15 @@
       <h1>Voice test</h1>
       <section class="card">
         <div class="field">
-          <span class="label">Line</span>
-          <div class="segmented" id="line"></div>
+          <span class="label" id="line-label">Line</span>
+          <div class="segmented" id="line" role="group" aria-labelledby="line-label"></div>
         </div>
         <div class="field">
-          <span class="label">Who</span>
-          <div class="chips" id="groups"></div>
+          <span class="label" id="groups-label">Who</span>
+          <div class="chips" id="groups" role="group" aria-labelledby="groups-label"></div>
         </div>
         <div class="field">
-          <span class="label">Languages</span>
+          <label class="label" for="lang">Languages</label>
           <select id="lang">
             <option value="en,ru">English, Russian and multilingual</option>
             <option value="en">English and multilingual</option>
@@ -281,13 +279,27 @@
           <input type="range" id="pitch" min="-50" max="50" step="5" value="0" />
         </div>
         <div class="field">
-          <span class="label">Voices</span>
+          <span class="label" id="voices-label">Voices</span>
           <div class="dropdown">
-            <button id="voices-button" aria-haspopup="listbox" aria-expanded="false">
-              <span id="voices-summary">Loading…</span><span>▾</span>
+            <button
+              id="voices-button"
+              aria-haspopup="tree"
+              aria-expanded="false"
+              aria-controls="voices-panel"
+              aria-labelledby="voices-label voices-summary"
+            >
+              <span id="voices-summary">Loading…</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+                <path d="M2 4h8L6 8z" fill="currentColor" />
+              </svg>
             </button>
             <div class="panel" id="voices-panel" hidden>
-              <input type="search" id="voices-search" placeholder="Search by name or id" />
+              <input
+                type="search"
+                id="voices-search"
+                placeholder="Search by name or id"
+                aria-label="Search by name or id"
+              />
               <div class="bulk">
                 <button id="voices-all">All</button><button id="voices-none">None</button>
               </div>
@@ -298,12 +310,12 @@
         <div class="actions">
           <button id="play">Play</button>
           <button id="stop" disabled>Stop</button>
-          <span id="status"></span>
+          <span id="status" role="status"></span>
         </div>
       </section>
       <section class="card">
-        <div id="now">Pick the voices and press Play.</div>
-        <ul id="log"></ul>
+        <div id="now" role="status">Pick the voices and press Play.</div>
+        <div role="log" aria-label="Playback events"><ul id="log"></ul></div>
       </section>
     </main>
     <script type="module" src="/app.js"></script>
