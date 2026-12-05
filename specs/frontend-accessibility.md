@@ -87,3 +87,7 @@ Confirmation and termination share a five-second deadline, and expired
 attempts remove their close/error listeners. A real regression uses a
 harmless Python descendant that writes a heartbeat and ignores SIGTERM.
 It verifies the child stops without playing audio or touching user files.
+
+### Playback backend test scope
+
+The process-control and process-tree suites live with the Node-only playback backend in `skills/voice-test/backend/`. Both run in `mise run test`, with strict TypeScript checks. They do not render a page. All rendered browser checks remain in `a11y/`; the DOM inventory continues to scan the UI directory.

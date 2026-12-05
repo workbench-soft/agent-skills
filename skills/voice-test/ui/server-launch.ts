@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { win } from "./player-process.ts";
+import { win } from "../backend/player-process.ts";
 export function detach(): void {
   if (process.env.VOICE_TEST_SERVER) return;
   spawn(

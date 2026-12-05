@@ -2,9 +2,9 @@
 import { createServer } from "node:http";
 import { body, file, json, ownPage } from "./server-http.ts";
 import { detach, open } from "./server-launch.ts";
-import { clients, connect, snapshot } from "./player-state.ts";
-import { play, stop } from "./player-control.ts";
-import { voices } from "./player-process.ts";
+import { clients, connect, snapshot } from "../backend/player-state.ts";
+import { play, stop } from "../backend/player-control.ts";
+import { voices } from "../backend/player-process.ts";
 detach();
 let idle: NodeJS.Timeout | undefined;
 function watchIdle(): void {

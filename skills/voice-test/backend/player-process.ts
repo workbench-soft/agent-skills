@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import type { Pick, Voice } from "./types.ts";
-import { isVoices } from "./types.ts";
+import type { Pick, Voice } from "../ui/types.ts";
+import { isVoices } from "../ui/types.ts";
 export const win = process.platform === "win32";
 export const python = win ? "python" : "python3";
 const script = fileURLToPath(new URL("../scripts/voice_test.py", import.meta.url));

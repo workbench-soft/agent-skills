@@ -2,7 +2,7 @@ import type { ChildProcess } from "node:child_process";
 import { stopChild } from "./player-stop.ts";
 import { run, scriptArgs, python } from "./player-process.ts";
 import { send, snapshot, update } from "./player-state.ts";
-import type { Pick, Playback } from "./types.ts";
+import type { Pick, Playback } from "../ui/types.ts";
 let player: ChildProcess | undefined;
 let stopping: Promise<Playback> | undefined;
 export function play(pick: Pick): Playback {

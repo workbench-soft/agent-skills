@@ -39,7 +39,7 @@ run = [
   "python scripts/check-prose-budget.py",
   "python -m unittest discover -s tests",
   "python -B -m unittest discover -s skills/icon-styles/scripts",
-  "node --test tests/*.test.ts skills/voice-test/ui/*.test.ts",
+  "node --test tests/*.test.ts skills/voice-test/ui/*.test.ts skills/voice-test/backend/*.test.ts",
   "pnpm test:accessibility",
   "sh scripts/install-in-temp-home.sh",
 ]
