@@ -1,8 +1,15 @@
 # Install the skills
 
+## One-pager
+
+One checkout supplies local agents with shared skills and instructions. OpenCode
+reads the common skill directory and gets a managed global instructions block.
+Cloud chats need their own supported skill or project setup.
+
 ## What it does for the person
 
-One command links the skills and the writing rules into every agent, on macOS, Linux and Windows.
+One command links skills into supported local agents on macOS, Linux and Windows.
+Claude Code, Codex, Kimi Code and OpenCode get shared instruction entry points.
 
 ## User flows
 
@@ -16,9 +23,27 @@ Each entry below names the files it changed.
 
 ## Limits
 
-None written down yet.
+The installer changes files on the current machine. ChatGPT and Claude account
+skills need installation through their account tools. A local link does not
+configure another machine or a cloud session. Existing user instructions stay.
 
 ## Changes
+
+### 2026-12-05 Discover workspace context across local agents and cloud chats
+
+- **Why** OpenCode could discover shared skills but missed shared instructions.
+  Cloud chats also lacked a clear route to workspace and repository rules.
+- **Changes** the installer adds OpenCode's global instructions block under
+  `XDG_CONFIG_HOME` or the default config directory. OpenCode uses the existing
+  `.agents/skills` links without a second copy. Managed blocks refresh safely.
+- **Instructions** shared code rules require scoped instruction discovery and
+  skill selection by description. Delegated work receives applicable rule paths.
+- **Checks** installation, repeat runs and removal preserve user text. Tests
+  cover an OpenCode-only home, a custom config path, malformed blocks and links.
+- **Docs** README, feature docs and user flows explain local versus account
+  setup. A product map records the verified loading paths and context limits.
+- **Steps** record this plan, add installer support, then add instructions and
+  checks. Publish through the existing PR checks and release flow.
 
 ### 2025-09-16 Writing style, review and create-pr skills with one installer
 
