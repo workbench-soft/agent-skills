@@ -2,3 +2,7 @@
 skills/*/LANGUAGE.md
 __pycache__/
 node_modules/
+# install.sh writes these relink hooks into the hooks folder on each PC.
+.githooks/post-merge
+.githooks/post-checkout
+.githooks/post-rewrite
