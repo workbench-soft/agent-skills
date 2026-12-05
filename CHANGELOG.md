@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Clean checkout** `install.sh` writes its relink hooks into `.githooks/`, the hooks folder of this repo, so each clone showed three untracked files and the workspace pull stopped on them. `.gitignore` now skips `post-merge`, `post-checkout` and `post-rewrite` there.
 - **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
   after previewing its changes. It completes real fixtures for reviewed cases,
   verifies repeatability and keeps directory coverage and rendered audits in CI.
