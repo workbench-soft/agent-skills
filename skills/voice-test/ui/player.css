@@ -1,0 +1,59 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.actions button {
+  padding: 8px 22px;
+  font-weight: 600;
+}
+#play {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+#play:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#stop {
+  color: var(--danger);
+}
+#stop:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#status {
+  color: var(--muted);
+  margin-left: auto;
+}
+#now {
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 26px;
+}
+#log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  max-height: 300px;
+  overflow: auto;
+}
+#log li {
+  display: flex;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+#log li.voice {
+  background: var(--accent-soft);
+}
+#log li.note {
+  color: var(--muted);
+  font-family: inherit;
+}

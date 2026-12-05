@@ -22,6 +22,18 @@ export async function exerciseControls(fixture: Fixture) {
   await audit(fixture, "keyboard focus");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await fixture.ready();
+  expect(
+    await page
+      .getByRole("button", { name: "English", exact: true })
+      .evaluate((node) => node === document.activeElement),
+  ).toBe(true);
+  await page.getByRole("button", { name: "English", exact: true }).press("Space");
+  expect(
+    await page
+      .getByRole("button", { name: "English", exact: true })
+      .evaluate((node) => node === document.activeElement),
+  ).toBe(true);
+  await fixture.ready();
   expect(api.calls.at(-1)?.body.line).toBe("en");
   await page.locator("#lang").selectOption("en");
   await fixture.ready();
@@ -37,15 +49,15 @@ export async function exerciseControls(fixture: Fixture) {
 
   await page.locator("#voices-button").click();
   expect(await page.locator("#voices-panel").isVisible()).toBe(true);
-  await audit(fixture, "expanded voice tree");
-  await page.locator("wa-tree-item[data-id]").first().click();
+  await audit(fixture, "expanded voice choices");
+  await page.locator("input[type=checkbox][data-id]").first().click();
   expect(await page.locator("#voices-summary").textContent()).toBe("1 of 2 voices");
-  await audit(fixture, "partly selected tree");
+  await audit(fixture, "partly selected voices");
   await page.locator("#voices-none").click();
   expect(await page.locator("#play").isDisabled()).toBe(true);
   await audit(fixture, "no selected voices");
   await page.locator("#voices-search").fill("unmatched voice");
-  expect(await page.locator("wa-tree-item").count()).toBe(0);
+  expect(await page.locator("input[type=checkbox][data-id]").count()).toBe(0);
   await audit(fixture, "empty search");
   await page.locator("#voices-search").fill("Ava");
   await page.locator("#voices-all").click();
