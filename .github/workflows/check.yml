@@ -51,11 +51,19 @@ jobs:
           # fires on the next run with the real HOME.
           $src = Join-Path $env:RUNNER_TEMP "ps-src"
           $env:HOME = Join-Path $env:RUNNER_TEMP "ps-home"
+          $env:CODEX_HOME = Join-Path $env:HOME ".codex"
+          $env:XDG_CONFIG_HOME = Join-Path $env:HOME ".config"
           New-Item -ItemType Directory -Force $src, "$env:HOME\.claude" | Out-Null
           git archive -o "$env:RUNNER_TEMP\src.tar" HEAD
           # Git's bin comes first on the runner PATH, and its tar reads C: as a host.
           & "$env:SystemRoot\System32\tar.exe" -xf "$env:RUNNER_TEMP\src.tar" -C $src
           if ($LASTEXITCODE -ne 0) { throw "tar failed" }
+          & "$src\install.ps1" -ContextOnly -Lang Spanish
+          if (-not (Test-Path "$env:HOME\.claude\skills\review\SKILL.md")) { throw "context skill missing" }
+          if (Test-Path "$env:HOME\.claude\settings.json") { throw "context install changed settings" }
+          if (Test-Path "$env:HOME\.claude\hooks") { throw "context install added hooks" }
+          & "$src\install.ps1" -ContextOnly -Uninstall -Yes
+          if (Test-Path "$env:HOME\.claude\skills\review") { throw "context skill not removed" }
           & "$src\install.ps1" -Lang Spanish
           if (-not (Test-Path "$env:HOME\.claude\skills\review\SKILL.md")) { throw "review not linked" }
           if ((Get-Content "$src\skills\review\LANGUAGE.md") -ne "Spanish") { throw "-Lang not passed" }

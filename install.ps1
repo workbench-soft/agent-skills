@@ -6,6 +6,7 @@ param(
   [string]$Lang = "",
   # The spoken end of a turn has its own language, apart from the review text.
   [string]$VoiceLang = "Russian",
+  [switch]$ContextOnly,
   [switch]$Uninstall,
   [switch]$Yes
 )
@@ -29,6 +30,7 @@ function Get-GitBash {
 
 $bash = Get-GitBash
 if (-not $bash) {
+  if ($ContextOnly) { throw "ContextOnly needs Git Bash already installed; it does not install tools." }
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
     throw "Git for Windows is missing. Install it from https://git-scm.com/download/win and run this again."
   }
@@ -42,12 +44,14 @@ $installArgs = @()
 if ($Lang) { $installArgs += "--lang", $Lang }
 if ($Uninstall) { $installArgs += "--uninstall" }
 if ($Yes) { $installArgs += "--yes" }
+if ($ContextOnly) { $installArgs += "--context-only" }
 
 # Run from a clone, every agent links to that clone. Run alone, it clones the
 # repo into ~/.agent-skills.
 if ($PSScriptRoot -and (Test-Path (Join-Path $PSScriptRoot "skills"))) {
   $script = Join-Path $PSScriptRoot "install.sh"
 } else {
+  if ($ContextOnly) { throw "ContextOnly needs install.ps1 from an existing clone." }
   # A Git fresh from winget isn't on PATH yet, so take the one beside bash.
   $git = Join-Path (Split-Path $bash) "git.exe"
   $root = if ($env:AGENT_SKILLS_DIR) { $env:AGENT_SKILLS_DIR } else { Join-Path $HOME ".agent-skills" }
@@ -67,6 +71,7 @@ $installCode = $LASTEXITCODE
 if ($Uninstall -and $installCode -eq 3) { return }
 # throw keeps the window open. exit would close the PowerShell it ran in.
 if ($installCode -ne 0) { throw "install.sh failed with exit code $installCode" }
+if ($ContextOnly) { return }
 
 # Claude speaks the end of each turn in -VoiceLang, Russian unless asked otherwise.
 $repoDir = Split-Path $script

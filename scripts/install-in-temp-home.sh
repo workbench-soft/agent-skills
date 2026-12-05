@@ -7,6 +7,9 @@ set -eux
 # to. A run here would rewrite their LANGUAGE.md and the clone's git hooks.
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
+XDG_CONFIG_HOME="$scratch/config"
+export XDG_CONFIG_HOME
+unset CODEX_HOME
 copy_repo() {
   mkdir -p "$1"
   git ls-files -z | xargs -0 tar cf - | tar xf - -C "$1"
@@ -246,4 +249,6 @@ grep -qxF '[mine]' "$home/.kimi-code/config.toml"
 grep -qxF '[projects.mine]' "$home/.codex/config.toml"
 HOME="$home" sh "$src/install.sh" --uninstall --yes
 
+sh scripts/test-opencode-install.sh
+sh scripts/test-context-install.sh
 echo "install test passed"
