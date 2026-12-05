@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Shared agent context** the context-only installer now connects public rules to Codex, Claude Code and OpenCode without changing hooks or MCP. A skill catalog helps agents select only relevant instructions, honors repository scope, and guides GPT and Claude sessions through authorized sources.
+
 - **Clean checkout** `install.sh` writes its relink hooks into `.githooks/`, the hooks folder of this repo, so each clone showed three untracked files and the workspace pull stopped on them. `.gitignore` now skips `post-merge`, `post-checkout` and `post-rewrite` there.
 - **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
   after previewing its changes. It completes real fixtures for reviewed cases,
