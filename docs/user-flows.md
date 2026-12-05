@@ -8,7 +8,8 @@ commands.
 1. The person clones the repo to `~/.agent-skills`.
 2. They run `install.sh`, or `install.ps1` on Windows, with `--lang`.
 3. The installer writes `LANGUAGE.md` into each skill folder.
-4. It links each skill into every agent folder it finds under `~`.
+4. It links skills into supported local agent folders. OpenCode uses the common
+   `.agents/skills` directory and gets shared instructions in its config directory.
 5. It adds the writing rules to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`
    and `~/.kimi-code/AGENTS.md`, and git hooks to the clone.
 6. With Node on the PATH it adds the time hook to Claude Code, Codex and
@@ -31,9 +32,10 @@ flowchart LR
 ## Use a skill
 
 1. The person asks the agent in plain words, such as "review this PR".
-2. The agent matches the request to a skill description and loads its
+2. The agent reads configured workspace conventions and applicable repo instructions.
+3. The agent matches the request to a skill description and loads its
    `SKILL.md`.
-3. The agent follows the steps. A review comes back in the language from
+4. The agent follows the steps. A review comes back in the language from
    `LANGUAGE.md`.
 
 ```mermaid

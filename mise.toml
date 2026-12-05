@@ -21,13 +21,14 @@ depends = ["install"]
 run = [
   "actionlint",
   "markdownlint-cli2",
-  "shellcheck .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh skills/git-worktrees/scripts/remove-merged.sh",
-  "shfmt -i 2 -ci -d .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh skills/git-worktrees/scripts/remove-merged.sh",
+  "shellcheck .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
+  "shfmt -i 2 -ci -d .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
   "ruff check",
   "ruff format --check",
   "oxlint --deny-warnings",
   "oxfmt --check",
-  "node scripts/keyword-check.mts AGENTS.md writing-style.instructions.md skills/*/SKILL.md skills/*/references/*.md .agents/skills/*/SKILL.md",
+  "node scripts/keyword-check.mts AGENTS.md writing-style.instructions.md code.instructions.md skills/*/SKILL.md skills/*/references/*.md .agents/skills/*/SKILL.md",
+  "node scripts/skill-catalog.ts --check",
   "pnpm typecheck:accessibility",
 ]
 
@@ -48,10 +49,14 @@ run = [
 description = "Install the locked development tools"
 run = "pnpm install --frozen-lockfile"
 
+[tasks.skill-catalog]
+description = "Refresh the metadata catalog used by remote agent sessions"
+run = "node scripts/skill-catalog.ts"
+
 [tasks.format]
 description = "Format the scripts, the skills and the docs"
 run = [
-  "shfmt -i 2 -ci -w .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh",
+  "shfmt -i 2 -ci -w .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh",
   "ruff format",
   "oxfmt",
 ]
