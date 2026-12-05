@@ -129,3 +129,10 @@ flowchart LR
 - **Rejected** a Linux-only check: it misses `install.ps1` and the `turn-voice` build.
 - **Rejected** Release on each push beside `check`, waiting in `wait-for-checks.sh`: the wait held a runner, and with every runner busy `check` starved and the release timed out.
 - **Cost to undo** low: two workflows and their two scripts.
+
+### Voice audition: browser controls and a Node playback backend
+
+- **Picked** `skills/voice-test/ui/` holds browser controls and their local HTTP entry point; `skills/voice-test/backend/` owns child processes, playback state and termination.
+- **Why** the process tests need real Node and Python descendants, while the UI tests need a rendered page. The backend tests remain in `mise run test` and strict TypeScript checks; the browser suite keeps its accessibility, keyboard and reconnect assertions.
+- **Trade-off** shared request and playback types stay in `ui/types.ts` until another client needs them.
+- **Cost to undo** low: imports, two test globs and the TypeScript include list.

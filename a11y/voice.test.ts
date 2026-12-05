@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { openVoicePage } from "./browser.ts";
 import { exerciseControls } from "./controls.ts";
+import { exerciseReconnect } from "./reconnect.ts";
 import { exerciseFailures } from "./failures.ts";
 
 describe("Voice picker in light theme", () => {
@@ -11,6 +12,7 @@ describe("Voice picker in light theme", () => {
       expect(await fixture.page.locator("#voices-summary").textContent()).toBe("All 5 voices");
       await expect(fixture.page).toBeAccessible();
       await exerciseControls(fixture);
+      await exerciseReconnect(fixture);
     } finally {
       await fixture.close();
     }
@@ -26,6 +28,7 @@ describe("Voice picker in dark theme", () => {
       expect(await fixture.page.locator("#voices-summary").textContent()).toBe("All 5 voices");
       await expect(fixture.page).toBeAccessible();
       await exerciseControls(fixture);
+      await exerciseReconnect(fixture);
     } finally {
       await fixture.close();
     }

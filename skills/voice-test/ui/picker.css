@@ -1,0 +1,83 @@
+.dropdown {
+  position: relative;
+}
+.dropdown > button {
+  width: 100%;
+  text-align: left;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel {
+  margin-top: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  max-height: 420px;
+}
+.panel[hidden] {
+  display: none;
+}
+.panel input[type="search"] {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+}
+.bulk {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.bulk button {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.list {
+  overflow: auto;
+  padding: 6px 0;
+}
+.list small {
+  color: var(--muted);
+  margin-left: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 8px 14px;
+  min-width: 0;
+}
+legend {
+  font-weight: 600;
+}
+.voice-choice,
+legend label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.voice-choice small {
+  overflow-wrap: anywhere;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  min-width: 20px;
+  min-height: 20px;
+}
+.search-label {
+  padding: 8px 14px 0;
+}
+.list > p {
+  padding: 0 14px;
+}
