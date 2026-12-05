@@ -47,9 +47,9 @@ flowchart LR
 ## Generate accessibility tests
 
 1. The person asks an agent to add accessibility tests or apply the codemod.
-2. `add-a11y-tests` reads the runner setup and previews the frontend directories.
+2. `add-a11y-tests` compares runner and codemod file lists before previewing complete frontend roots.
 3. The agent applies supported changes and completes real fixtures for reviewed cases.
-4. The agent runs discovery, generated tests and required browser or native audits.
+4. The agent repeats the file comparison and runs generated tests with the required platform audits.
 5. A second application confirms repeatability before reviewed delivery.
 
 ## Get new skills
