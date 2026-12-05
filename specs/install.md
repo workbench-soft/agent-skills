@@ -40,6 +40,9 @@ configure another machine or a cloud session. Existing user instructions stay.
   `XDG_CONFIG_HOME` or the default config directory. OpenCode uses the existing
   `.agents/skills` links without a second copy. Managed blocks refresh safely.
   Codex instructions respect `CODEX_HOME` without duplicating the shared skills.
+  Managed blocks are validated before changes; malformed markers preserve the
+  complete file and fail the command. Refresh and removal accept CRLF input.
+  A refresh replaces its block in place so other installers keep their block order.
 - **Scoped install** `--context-only` and PowerShell `-ContextOnly` install skills
   and instructions from an existing clone. They leave hooks, permissions, MCP
   settings and tool installation unchanged, including during removal.

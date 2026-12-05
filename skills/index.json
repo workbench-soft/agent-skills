@@ -3,7 +3,7 @@
   "shared": [
     {
       "name": "add-a11y-tests",
-      "description": "Use to generate accessibility tests with the shared codemod: \"add a11y tests\", \"apply the accessibility codemod\", \"добавь тесты доступности\", \"примени кодмод\". Inventories frontend suites, previews and applies wbs-a11y, completes real fixtures, checks repeatability and keeps directory coverage in CI.",
+      "description": "Use to generate accessibility tests with the shared codemod: \"add a11y tests\", \"apply the accessibility codemod\", \"добавь тесты доступности\", \"примени кодмод\". Compares runner and codemod inventories, previews and applies wbs-a11y, completes real fixtures, checks repeatability and keeps directory coverage in CI.",
       "path": "skills/add-a11y-tests/SKILL.md"
     },
     {

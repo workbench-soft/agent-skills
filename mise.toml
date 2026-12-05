@@ -21,8 +21,8 @@ depends = ["install"]
 run = [
   "actionlint",
   "markdownlint-cli2",
-  "shellcheck .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
-  "shfmt -i 2 -ci -d .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
+  "shellcheck .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
+  "shfmt -i 2 -ci -d .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh skills/git-worktrees/scripts/remove-merged.sh",
   "ruff check",
   "ruff format --check",
   "oxlint --deny-warnings",
@@ -56,7 +56,7 @@ run = "node scripts/skill-catalog.ts"
 [tasks.format]
 description = "Format the scripts, the skills and the docs"
 run = [
-  "shfmt -i 2 -ci -w .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh",
+  "shfmt -i 2 -ci -w .github/scripts/next-version.sh .github/scripts/release-notes.sh install.sh scripts/rules-block.sh scripts/install-in-temp-home.sh scripts/test-opencode-install.sh scripts/test-context-install.sh",
   "ruff format",
   "oxfmt",
 ]

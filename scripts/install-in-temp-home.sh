@@ -93,7 +93,6 @@ test -f "$src/skills/review/SKILL.md"
 # A block that lost its end line stays, along with the lines after it.
 home="$scratch/home4"
 mkdir -p "$home/.claude"
-printf '%s\n@old\n# my later rule\n' '<!-- agent-skills: writing rules -->' >"$home/.claude/CLAUDE.md"
 # No --lang, no language from a last run and no terminal: English.
 src="$scratch/src4"
 copy_repo "$src"
@@ -104,7 +103,12 @@ if ! (: </dev/tty) 2>/dev/null; then
 else
   HOME="$home" sh "$src/install.sh" --lang English
 fi
-HOME="$home" sh "$src/install.sh" --uninstall --yes
+printf '%s\n@old\n# my later rule\n' '<!-- agent-skills: writing rules -->' >"$home/.claude/CLAUDE.md"
+cp "$home/.claude/CLAUDE.md" "$scratch/malformed-rules"
+if HOME="$home" sh "$src/install.sh" --lang English; then exit 1; fi
+cmp "$scratch/malformed-rules" "$home/.claude/CLAUDE.md"
+if HOME="$home" sh "$src/install.sh" --uninstall --yes; then exit 1; fi
+cmp "$scratch/malformed-rules" "$home/.claude/CLAUDE.md"
 grep -qx '# my later rule' "$home/.claude/CLAUDE.md"
 
 # A CLAUDE.md that links into dotfiles stays a link through the refresh and
@@ -126,9 +130,9 @@ fi
 home="$scratch/home6"
 mkdir -p "$home/.claude/CLAUDE.md.agent-skills.tmp"
 printf '# keep me\n\n%s\n@old\n%s\n' '<!-- agent-skills: writing rules -->' '<!-- agent-skills: end -->' >"$home/.claude/CLAUDE.md"
-HOME="$home" sh "$src/install.sh" --lang Spanish
+if HOME="$home" sh "$src/install.sh" --lang Spanish; then exit 1; fi
 grep -qx '# keep me' "$home/.claude/CLAUDE.md"
-HOME="$home" sh "$src/install.sh" --uninstall --yes
+if HOME="$home" sh "$src/install.sh" --uninstall --yes; then exit 1; fi
 grep -qx '# keep me' "$home/.claude/CLAUDE.md"
 
 # An old bug: the uninstall emptied the folder the agents link to, and the

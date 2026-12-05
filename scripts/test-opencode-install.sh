@@ -61,9 +61,9 @@ test ! -e "$rules"
 # Malformed managed text stays untouched during refresh and uninstall.
 printf '%s\nkeep this\n# User suffix\n' "$marker" >"$rules"
 cp "$rules" "$scratch/malformed"
-run_install --lang English
+if run_install --lang English; then exit 1; fi
 cmp "$scratch/malformed" "$rules"
-run_install --uninstall --yes
+if run_install --uninstall --yes; then exit 1; fi
 cmp "$scratch/malformed" "$rules"
 
 # A user's symlink into dotfiles stays a link during both operations.

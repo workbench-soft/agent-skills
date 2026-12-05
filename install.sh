@@ -222,6 +222,9 @@ make_link() {
   fi
 }
 
+# shellcheck source=scripts/rules-block.sh
+. "$root/scripts/rules-block.sh"
+
 rule_line() { # agent name
   case $2 in
     writing-style*) what="how to write text a person reads." ;;
@@ -235,60 +238,48 @@ rule_line() { # agent name
   esac
 }
 
+emit_rules_block() {
+  printf '%s\n%s%s\n' "$rules_open" "$body" "$rules_close" |
+    while IFS= read -r emitted_rule; do printf '%s%s\n' "$emitted_rule" "$rules_eol"; done
+}
+
 append_rules_block() { # file agent
   file=$1
   dir=${file%/*}
   if [ ! -d "$dir" ]; then return 0; fi
   before=$(cat "$file" 2>/dev/null || true)
-  # The block gets written fresh each run, so older words go.
-  if [ -f "$file" ] && grep -qxF "$rules_open" "$file"; then
-    strip_rules_block "$file" || return 0
-  fi
+  rules_cr=$(printf '\r')
+  rules_eol=""
+  first_rule_line=""
+  if [ -f "$file" ]; then IFS= read -r first_rule_line <"$file" || true; fi
+  case $first_rule_line in *"$rules_cr") rules_eol=$rules_cr ;; esac
+  validate_rules_block "$file" || return 1
   # A rules file the person wired in by hand keeps that line.
   body=""
   for name in $rule_names; do
-    if [ -f "$file" ] && grep -qF "$name" "$file"; then continue; fi
+    if [ -f "$file" ] && render_rules_block "$file" | grep -qF "$name"; then continue; fi
     body="$body$(rule_line "$2" "$name")
 "
   done
-  if [ -n "$body" ]; then
+  if [ -z "$body" ]; then
+    strip_rules_block "$file" || return 1
+  elif has_rules_block "$file"; then
+    rules_payload=$(mktemp "$file.agent-skills.XXXXXX") || return 1
+    if ! emit_rules_block >"$rules_payload" || ! rewrite_rules_block "$file" "$rules_payload"; then
+      rm -f "$rules_payload"
+      return 1
+    fi
+    rm -f "$rules_payload"
+  else
     # Exactly one blank line before the block, after any number of runs.
-    if [ -s "$file" ] && [ -n "$(tail -n 1 "$file")" ]; then printf '\n' >>"$file"; fi
-    printf '%s\n%s%s\n' "$rules_open" "$body" "$rules_close" >>"$file"
+    if [ -s "$file" ]; then
+      if [ -n "$(tail -c 1 "$file")" ]; then printf '%s\n' "$rules_eol" >>"$file"; fi
+      last_rule_line=$(tail -n 1 "$file")
+      if [ -n "${last_rule_line%"$rules_cr"}" ]; then printf '%s\n' "$rules_eol" >>"$file"; fi
+    fi
+    emit_rules_block >>"$file"
   fi
   if [ "$before" != "$(cat "$file" 2>/dev/null || true)" ]; then echo "Rules wired into $file"; fi
-}
-
-strip_rules_block() {
-  file=$1
-  if [ ! -f "$file" ]; then return 0; fi
-  if ! grep -qF "$rules_open" "$file"; then return 0; fi
-  # Without the end line the strip would take every line after the block.
-  if ! grep -qxF "$rules_close" "$file"; then
-    echo "Left $file alone, its agent-skills block has no end line. Remove the block by hand." >&2
-    return 1
-  fi
-  tmp="$file.agent-skills.tmp"
-  # The callers run this under || where set -e is off, so each step checks its
-  # own failure. A failed temp write would otherwise empty the file below.
-  if ! awk -v s="$rules_open" -v e="$rules_close" '
-    $0 == s { skip = 1; next }
-    $0 == e { skip = 0; next }
-    skip != 1 { print }
-  ' "$file" >"$tmp"; then
-    rm -f "$tmp" 2>/dev/null
-    echo "Left $file alone, could not write $tmp." >&2
-    return 1
-  fi
-  # Written through, so a CLAUDE.md that links into dotfiles stays a link.
-  if ! cat "$tmp" >"$file"; then
-    echo "Could not rewrite $file. Its text without the block is in $tmp." >&2
-    return 1
-  fi
-  rm -f "$tmp"
-  # Only the block was in the file, so the install made the file. A link
-  # points at the person's own file, which stays.
-  if [ ! -s "$file" ] && [ ! -L "$file" ]; then rm -f "$file"; fi
 }
 
 link_writing_rules() {
@@ -411,6 +402,10 @@ agent_hooks() { # [--uninstall]
   esac
 }
 
+for rules_target in "$claude_rules" "$codex_rules" "$kimi_rules" "$opencode_rules"; do
+  validate_rules_block "$rules_target" || exit 1
+done
+
 if [ "$uninstall" -eq 1 ]; then
   doomed=""
   listing=""
@@ -471,7 +466,7 @@ $dir/$name"
 
   rule_files=""
   for file in "$claude_rules" "$codex_rules" "$kimi_rules" "$opencode_rules"; do
-    if [ -f "$file" ] && grep -qF "$rules_open" "$file"; then
+    if has_rules_block "$file"; then
       rule_files="$rule_files$file
 "
       listing="$listing
@@ -508,11 +503,13 @@ $file (the rules block only)"
   # shellcheck disable=SC2086 # split on the newlines between paths
   [ -z "$doomed" ] || rm -rf -- $doomed
   set +f
+  rules_failed=0
   for file in $rule_files; do
-    strip_rules_block "$file" || true
+    strip_rules_block "$file" || rules_failed=1
   done
   IFS=$old_ifs
   agent_hooks --uninstall
+  [ "$rules_failed" -eq 0 ] || exit 1
   echo "removed. The folder in $root is still there, delete it by hand if you want it gone."
   exit 0
 fi

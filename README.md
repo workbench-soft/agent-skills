@@ -201,9 +201,9 @@ rules file of yours MAY add to it, and its line wins.
 ## What you get
 
 **`add-a11y-tests`** generates dedicated accessibility tests with the shared
-codemod. Agents MUST review the preview, complete real fixtures for cases needing
-review and run directory coverage with the rendered audits. A second application
-MUST leave the tests unchanged.
+codemod. Agents MUST compare the real runner's file list with complete codemod
+discovery. Agents MUST review generated fixtures and run the rendered audits.
+A second application MUST leave the tests unchanged.
 
 **`writing-style`** tidies every line a person reads: chat, comments, commits,
 PRs, docs, UI copy. It asks for plain words, the answer first and one idea per
