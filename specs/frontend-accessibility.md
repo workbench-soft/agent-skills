@@ -15,8 +15,8 @@ The voice picker retains readable controls and usable names as its filters or pl
 ## User flows
 
 1. Open the real voice-test page in the light or dark system theme.
-2. Wait for its voice list and Web Awesome components to finish loading.
-3. Change filters and pitch. Open the voice tree and select voices.
+2. Wait for the native voice choices to finish loading.
+3. Change filters and pitch. Open the voice choices and select voices.
 4. Exercise populated, empty, loading completion, playback, stopped and error states.
 5. Run the shared accessibility assertion after each relevant state settles.
 
@@ -28,11 +28,11 @@ The voice picker retains readable controls and usable names as its filters or pl
 - **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
 - **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
 
-The browser tests use the page's pinned Web Awesome release. When CI serves those files locally, their bytes come from that same installed package version. The test uses the full component implementation and actual CSS.
+The browser tests use the page's native controls and local styles. Unexpected external requests fail the fixture.
 
-The matcher uses the shared package's opt-in pinned scanner source. Its corrected stylesheet base resolves Web Awesome's nested cross-origin CSS. All scanner rules stay enabled and incomplete contrast measurements fail.
+The matcher uses the shared package's opt-in pinned scanner source. All scanner rules stay enabled and incomplete contrast measurements fail.
 
-The voice page keeps its expanded options in the document flow. Playback controls stay visible below the tree. The page also names the native checkboxes through Web Awesome's exposed checkbox part and public title property. Component updates finish before the page reports the voice list ready.
+The voice page keeps its expanded options in the document flow. Playback controls stay visible below the choices. Native labels name each checkbox. Group checkboxes show partial selection.
 
 The key handler handles Escape without canceling other keys. The browser checks exercise Tab and the pitch arrow keys. Escape closes the options and returns focus to the opener. Playback events retain a real list within the named log.
 
@@ -47,7 +47,7 @@ Claude Code's official test documentation states that `drawn()` and `find()` val
 ## Limits and acceptance
 
 - Browser evidence covers the web voice picker. It does not cover Claude Code's terminal or desktop rendering.
-- Readiness comes from loaded data, upgraded components, and settled DOM, fonts and animations. Timeouts remain failures.
+- Readiness comes from loaded data and settled DOM, fonts and animations. Timeouts remain failures.
 - Keep setup and interaction behavior in the existing tests. The dedicated audit builds its own fixture.
 - Required lint, formatting, skill checks, tests, frozen installation and CI must pass before merge.
 - The repository remains partly outstanding while a required renderer platform has no real audit result.
@@ -71,3 +71,19 @@ Claude Code's official test documentation states that `drawn()` and `find()` val
 
 - [Workspace rollout requirements](https://github.com/workbench-soft/workspace/blob/d4876b25427a8c7a7cf84105bd8d3f94108857a9/specs/frontend-accessibility.md).
 - [Claude Code mod test boundaries](https://code.claude.com/docs/en/plugins/mods/test#test-a-drawing).
+
+### 2026-12-05 Picker recovery
+
+Filters retain their DOM buttons and focus. Native checkboxes remove the CDN dependency.
+Playback sends an authoritative snapshot on each event connection. Browser checks
+cover a lost connection spanning completion and Stop without a separate done event.
+The icon refinement field keeps its visible label and help while a note is typed.
+
+### Playback process cleanup
+
+Playback starts in its own POSIX process group. Stop terminates that group,
+including an ffplay or afplay descendant; Windows uses `taskkill /T /F`.
+Confirmation and termination share a five-second deadline, and expired
+attempts remove their close/error listeners. A real regression uses a
+harmless Python descendant that writes a heartbeat and ignores SIGTERM.
+It verifies the child stops without playing audio or touching user files.

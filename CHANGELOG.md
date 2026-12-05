@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **voice-test recovery** filters retain keyboard focus. Native voice choices load without a CDN. Playback reconnects to the current server state and offers Check playback status after a lost connection. Stop ends the owned playback process tree and waits for confirmed exit; timed-out retries release their listeners.
+- **icon-styles notes** a visible label names the refinement field. Failed sends retain the chosen icon and note.
+
 - **Clean checkout** `install.sh` writes its relink hooks into `.githooks/`, the hooks folder of this repo, so each clone showed three untracked files and the workspace pull stopped on them. `.gitignore` now skips `post-merge`, `post-checkout` and `post-rewrite` there.
 - **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
   after previewing its changes. It completes real fixtures for reviewed cases,
