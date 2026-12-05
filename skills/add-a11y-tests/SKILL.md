@@ -1,6 +1,6 @@
 ---
 name: add-a11y-tests
-description: 'Use to generate accessibility tests with the shared codemod: "add a11y tests", "apply the accessibility codemod", "добавь тесты доступности", "примени кодмод". Inventories frontend suites, previews and applies wbs-a11y, completes real fixtures, checks repeatability and keeps directory coverage in CI.'
+description: 'Use to generate accessibility tests with the shared codemod: "add a11y tests", "apply the accessibility codemod", "добавь тесты доступности", "примени кодмод". Compares runner and codemod inventories, previews and applies wbs-a11y, completes real fixtures, checks repeatability and keeps directory coverage in CI.'
 ---
 
 # Generate accessibility tests
@@ -21,7 +21,14 @@ description: 'Use to generate accessibility tests with the shared codemod: "add 
 - **Service calls** the agent MUST inspect copied setup and interactions before running them. Tests MUST intercept declared external operations and reject unexpected traffic.
 - **CLI** the agent MUST read the installed package's README and command usage. It MUST use the installed CLI, without downloading an unpinned tool or assuming unreleased flags exist.
 
-## 3. Preview, then apply
+## 3. Compare the source inventory
+
+- **Runner** the agent MUST read [inventory checks](references/inventory.md) and collect the real runner's authored test-file paths for each selected environment.
+- **Discovery** the agent MUST compare those paths with the installed codemod's complete directory output. Matching counts or exit 0 MUST NOT substitute for matching files.
+- **Omissions** the agent MUST keep missing authored suites failing acceptance, including suites under nested `api` or `server` folders.
+- **Version** the agent MAY use a whole `--authored-root` declaration only when the pinned reviewed release documents support. Unsupported releases MUST retain the inventory failure.
+
+## 4. Preview, then apply
 
 The agent MUST select `dom` for DOM/SSR suites and `browser` for tests of a real browser page. The examples use `src` and `a11y`; the agent MUST replace those roots with the directories found above and use the repo's package runner.
 
@@ -55,7 +62,7 @@ The agent MUST interpret completed CLI results by command:
 
 The agent MUST treat usage or execution errors as failures. An apply command returning exit 1 MUST NOT be described as changing no files.
 
-## 4. Complete cases requiring review
+## 5. Complete cases requiring review
 
 - **Real setup** the agent MUST read [review cases](references/review-cases.md) when the CLI cannot infer the fixture or classify a suite.
 - **Dedicated test** each rendered suite MUST contain its own async `is accessible` test with an awaited, no-argument `toBeAccessible()` assertion.
@@ -63,9 +70,9 @@ The agent MUST treat usage or execution errors as failures. An apply command ret
 - **Coverage** the agent MUST preserve original assertions and the complete directory gate. It MUST NOT add a historical file allowlist or silence unresolved classifications.
 - **Failures** the agent MUST repair product defects in production code. A suspected scanner defect MUST get a separate shared-package proof before consumer adoption.
 
-## 5. Verify and deliver
+## 6. Verify and deliver
 
-The agent MUST run directory coverage for every selected mode:
+The agent MUST repeat the inventory comparison after edits and run directory coverage for every selected mode:
 
 ```sh
 mise exec -- pnpm exec wbs-a11y check dom src
@@ -75,5 +82,5 @@ mise exec -- pnpm exec wbs-a11y check browser a11y
 1. The agent MUST run the generated tests and the repo's normal lint, type, test and build checks.
 2. The agent MUST run real browser audits of supported themes, widths and interaction states with contrast and unresolved contrast failures retained.
 3. The agent MUST apply the same codemod again and compare the resulting file bytes with the first result. The second application MUST add no tests or edits.
-4. The agent MUST wire complete directory checks and applicable rendered audits into required CI, using existing runner and deployment rules.
+4. The agent MUST wire the inventory comparison and complete directory checks into required CI alongside applicable rendered audits.
 5. The agent MUST follow the repo's reviewed delivery workflow and report changed suites, remaining review cases and observed validation. Local edits, green PR checks and verified delivery MUST remain distinct.

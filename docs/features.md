@@ -5,11 +5,13 @@
 - **Skill** `add-a11y-tests`.
 - **What it gives** previews and applies the released accessibility codemod,
   then completes real fixtures for cases requiring review.
-- **Checks** verifies independent awaited audits, complete directory discovery
-  and an unchanged second application. Browser contrast and native audits retain
-  their own validation requirements.
+- **Checks** compares the real runner's authored test files with codemod discovery.
+  Missing files block acceptance even when discovery exits 0. Independent awaited
+  audits and an unchanged second application remain required.
+- **Platforms** browser contrast and native audits retain their own checks.
 
 Spec: [add-a11y-tests](../specs/add-a11y-tests.md).
+Inventory checks: [authored suites](../specs/a11y-suite-inventory.md).
 
 Skills for a coding agent. Each skill is a folder in `skills/` with a `SKILL.md`. The agent reads it when a request matches the skill's description.
 
