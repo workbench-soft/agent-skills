@@ -13,7 +13,7 @@ permissions:
 # A newer push to the same branch or PR cancels this run on GitHub's side.
 # The local-ci page cancels the runs GitHub leaves, such as those of a merged PR.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name || github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.event.workflow_run.head_branch || github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 # Windows runs steps in PowerShell unless told otherwise.
@@ -24,6 +24,7 @@ defaults:
 jobs:
   # The PowerShell step needs Windows.
   check:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,6 +78,7 @@ jobs:
   # macOS and Linux run install.sh with their own sh, such as dash, where
   # the Windows job runs Git Bash.
   install-posix:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
