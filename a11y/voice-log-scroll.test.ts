@@ -12,19 +12,19 @@ async function receiveEvents(fixture: Fixture) {
   for (let index = 1; index <= 25; index++) {
     api.send({ type: "line", text: `Event ${index}` });
   }
-  await page.locator("#log li").last().filter({ hasText: "Event 25" }).waitFor({ state: "attached" });
+  const lastEvent = page.locator("#log li").last().filter({ hasText: "Event 25" });
+  await lastEvent.waitFor({ state: "attached" });
 }
 
 async function expectStableViewport(fixture: Fixture) {
   expect(await fixture.page.evaluate(() => window.scrollY)).toBe(0);
-  expect(
-    await fixture.page.locator("#pitch").evaluate((node) => node === document.activeElement),
-  ).toBe(true);
-  expect(
-    await fixture.page
-      .locator("#log")
-      .evaluate((node) => node.scrollHeight - node.clientHeight - node.scrollTop),
-  ).toBeLessThanOrEqual(1);
+  const pitch = fixture.page.locator("#pitch");
+  expect(await pitch.evaluate((node) => node === document.activeElement)).toBe(true);
+  const log = fixture.page.locator("#log");
+  const remaining = await log.evaluate(
+    (node) => node.scrollHeight - node.clientHeight - node.scrollTop,
+  );
+  expect(remaining).toBeLessThanOrEqual(1);
 }
 
 describe("Receive playback events in light theme", () => {
