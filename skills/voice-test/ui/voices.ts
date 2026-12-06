@@ -10,7 +10,9 @@ export async function refresh(): Promise<void> {
   view.listReady = false;
   summary();
   $("list-error").textContent = "";
-  $("retry-list").hidden = true;
+  const retry = $("retry-list");
+  if (document.activeElement === retry) $("voices-button").focus();
+  retry.hidden = true;
   $("voices-list").setAttribute("aria-busy", "true");
   try {
     const list = await api<unknown>("/api/voices", {
