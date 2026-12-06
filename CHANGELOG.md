@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Main-first acceptance regression** shared agent instructions and a focused test now require immediate merge before optional browser, screen-reader, emulator or physical-device acceptance, preserving production gates and truthful verification.
+
 - **Main-first skill consistency** app-audit, implement-ticket and rewrite-repo MUST request guarded merge immediately without waiting for optional PR checks. Main validation and repair MUST follow; GitHub-required restrictions remain binding.
 
 - **Main-first for every agent** agents MUST request guarded PR merge immediately, without waiting for optional branch CI. Main Checks, AutoHeal and release verification MUST run afterward; required GitHub protections MUST remain enforced.
