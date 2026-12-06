@@ -153,7 +153,7 @@
     },
     {
       "name": "rewrite-repo",
-      "description": "Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: \"rewrite the repo\", \"rename the files and functions\", \"change the folder structure\", \"перепиши репозиторий\", \"измени структуру папок\". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through a checked PR and preserves history.",
+      "description": "Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: \"rewrite the repo\", \"rename the files and functions\", \"change the folder structure\", \"перепиши репозиторий\", \"измени структуру папок\". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through an immediately merged PR and preserves history.",
       "path": "skills/rewrite-repo/SKILL.md"
     },
     {
@@ -163,7 +163,7 @@
     },
     {
       "name": "ship-change",
-      "description": "Use in a git repo once a change is planned, after specs, and again at commit, merge and cleanup. Also on \"ship it\", \"open the PR\", \"merge it\", \"залей\", \"смёржи\". Claims files, isolates edits, opens a PR, verifies current-head checks and required reviews, then merges and verifies main and the release.",
+      "description": "Use in a git repo once a change is planned, after specs, and again at commit, merge and cleanup. Also on \"ship it\", \"open the PR\", \"merge it\", \"залей\", \"смёржи\". Claims files, isolates edits, opens a PR, immediately requests a guarded merge without waiting for optional branch CI, then verifies main and the release.",
       "path": "skills/ship-change/SKILL.md"
     },
     {
