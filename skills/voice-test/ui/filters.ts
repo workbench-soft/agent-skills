@@ -67,7 +67,9 @@ export function filters(refresh: () => Promise<void>): void {
   };
   const pitch = $<HTMLInputElement>("pitch");
   const showPitch = () => {
-    $("pitch-value").textContent = `${settings.pitch > 0 ? "+" : ""}${settings.pitch} Hz`;
+    const value = `${settings.pitch > 0 ? "+" : ""}${settings.pitch} Hz`;
+    $("pitch-value").textContent = value;
+    pitch.setAttribute("aria-valuetext", value);
   };
   pitch.value = String(settings.pitch);
   pitch.oninput = () => {
