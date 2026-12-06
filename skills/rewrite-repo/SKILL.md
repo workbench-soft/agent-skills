@@ -1,6 +1,6 @@
 ---
 name: rewrite-repo
-description: 'Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: "rewrite the repo", "rename the files and functions", "change the folder structure", "перепиши репозиторий", "измени структуру папок". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through a checked PR and preserves history.'
+description: 'Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: "rewrite the repo", "rename the files and functions", "change the folder structure", "перепиши репозиторий", "измени структуру папок". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through an immediately merged PR and preserves history.'
 ---
 
 # Rewrite a repo so it reads new and works the same
@@ -14,15 +14,16 @@ before writing the first line a person reads.
 ## How this skill runs
 
 This skill MUST follow the person's instructions and the repo's rules.
-The rewrite MUST ship through `ship-change` with all applicable checks.
+The rewrite MUST ship through `ship-change` with main checks after merge.
 
 - **Isolation** the agent MUST claim the files and use an isolated branch and
   worktree. It MUST record the spec and changelog through `ship-change`.
 - **PR** the agent MUST open a draft PR after its first commit and update it
   as the rewrite progresses. Required reviews MUST remain enforced.
-- **Checks** the agent MUST run lint, typecheck and unit tests during the
-  rewrite. Applicable builds, browser and native checks MUST pass on the
-  current PR head before merging.
+- **Checks** the agent SHOULD run focused checks during the rewrite. The
+  agent MUST request immediate guarded merge without waiting for optional
+  PR CI; required GitHub protections MUST NOT be bypassed. Main builds,
+  browser and native checks MUST run afterward before publication.
 - **Light on the machine** the agent MUST run at most two subagents at a
   time, and start the next pair once the last one returns. It MUST run one
   heavy command at a time, not two builds or test suites side by side.
@@ -251,8 +252,8 @@ the final answer: a lockfile, a licence, generated code, a kept name.
    its category of "Work left undone" and ending with `[rewrite-repo]`:
    outside users to tell or old aliases to remove later. It MUST commit them
    before final PR validation.
-2. The agent MUST follow `ship-change`: wait for current-head checks and
-   required reviews, merge with a SHA guard, then verify main and delivery.
+2. The agent MUST follow `ship-change`: request merge immediately with a
+   SHA guard, respect required GitHub protections, then verify main and delivery.
 3. The rewrite MUST preserve history. Only a separate explicit history-reset
    request MAY invoke `reset-history`. Its backup and approval steps MUST hold.
 4. The agent MUST report the PR and verified revision, the rename map, kept

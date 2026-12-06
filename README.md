@@ -249,7 +249,7 @@ what the PR does.
 
 **`implement-ticket`** carries a Jira ticket through the repo's checkout and
 shipping rules. It MUST write the plan to `specs/` first and use a worktree and
-checked PR. It makes the smallest change and commits each step with the ticket
+an immediately merged PR. It makes the smallest change and commits each step with the ticket
 key. A completion status MUST wait for the merge and verified delivery.
 
 **`specs`** keeps one spec per feature in `specs/<feature>.md`, written before

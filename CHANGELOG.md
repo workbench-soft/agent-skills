@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Main-first skill consistency** app-audit, implement-ticket and rewrite-repo MUST request guarded merge immediately without waiting for optional PR checks. Main validation and repair MUST follow; GitHub-required restrictions remain binding.
+
 - **Main-first for every agent** agents MUST request guarded PR merge immediately, without waiting for optional branch CI. Main Checks, AutoHeal and release verification MUST run afterward; required GitHub protections MUST remain enforced.
 
 - **Shared agent context** the context-only installer now connects public rules to Codex, Claude Code and OpenCode without changing hooks or MCP. A skill catalog helps agents select only relevant instructions, honors repository scope, and guides GPT and Claude sessions through authorized sources.
