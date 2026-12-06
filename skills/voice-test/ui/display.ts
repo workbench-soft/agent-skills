@@ -47,9 +47,10 @@ export function note(text: string, kind = "note"): void {
   li.className = kind;
   li.textContent = text;
   const log = $("log");
+  const follow = log.scrollHeight - log.clientHeight - log.scrollTop <= 1;
   log.append(li);
   if (log.childElementCount > 200) log.firstElementChild?.remove();
-  li.scrollIntoView({ block: "nearest" });
+  if (follow) log.scrollTop = log.scrollHeight;
 }
 export function onLine(text: string, append = true): void {
   const match = text.match(/^\s*(\d+)\s+(\S+Neural)(.*)$/);

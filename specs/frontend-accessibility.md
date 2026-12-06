@@ -136,3 +136,10 @@ signed value with the Hz unit through `aria-valuetext`, rather than adding the
 changing value to the accessible name. Keep the displayed value and native
 range behavior unchanged. Independent keyboard tests cover positive and
 negative pitch changes in both themes.
+
+### 2026-12-07 Playback log scrolling
+
+Incoming playback events scroll only the log, never the document. Follow new
+entries while the reader is at the end; leave earlier entries in view when the
+reader has scrolled away. Browser regressions cover both themes at a narrow
+viewport and retain keyboard focus.
