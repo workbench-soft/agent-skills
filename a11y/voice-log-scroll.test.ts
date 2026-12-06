@@ -17,8 +17,14 @@ async function receiveEvents(fixture: Fixture) {
 
 async function expectStableViewport(fixture: Fixture) {
   expect(await fixture.page.evaluate(() => window.scrollY)).toBe(0);
-  expect(await fixture.page.locator("#pitch").evaluate((node) => node === document.activeElement)).toBe(true);
-  expect(await fixture.page.locator("#log").evaluate((node) => node.scrollHeight - node.clientHeight - node.scrollTop)).toBeLessThanOrEqual(1);
+  expect(
+    await fixture.page.locator("#pitch").evaluate((node) => node === document.activeElement),
+  ).toBe(true);
+  expect(
+    await fixture.page
+      .locator("#log")
+      .evaluate((node) => node.scrollHeight - node.clientHeight - node.scrollTop),
+  ).toBeLessThanOrEqual(1);
 }
 
 describe("Receive playback events in light theme", () => {
