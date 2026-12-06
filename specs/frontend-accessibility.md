@@ -113,3 +113,11 @@ Before hiding the retry button, move its keyboard focus to the stable voice
 picker button if the retry button owns focus. Loading success or another error
 must not send focus to the document body or steal focus from other controls.
 Exercise successful and repeated failed retries in both themes.
+
+### 2026-12-07 Playback reconnect focus
+
+When playback reconnects and hides Check playback status, move focus only if
+that button owns it. Prefer the enabled Play or Stop control, falling back to
+the stable voice picker if neither is available. Leave focus elsewhere alone.
+Browser regressions cover idle and playing reconnection and unchanged focus
+in both system themes.
