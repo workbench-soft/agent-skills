@@ -9,12 +9,17 @@ export function summary(): void {
       : `${count} of ${view.voices.length} voices`;
   const play = $<HTMLButtonElement>("play");
   const stop = $<HTMLButtonElement>("stop");
+  const focused = document.activeElement;
   play.disabled =
     view.busy || !view.known || !view.listReady || view.playback.playing || count === 0;
   stop.disabled = view.busy || (view.known && !view.playback.playing);
   const recheck = $("recheck");
   const hideRecheck = view.connected && view.known;
-  if (hideRecheck && document.activeElement === recheck) {
+  if (
+    (hideRecheck && focused === recheck) ||
+    (focused === play && play.disabled) ||
+    (focused === stop && stop.disabled)
+  ) {
     (!play.disabled ? play : !stop.disabled ? stop : $("voices-button")).focus();
   }
   recheck.hidden = hideRecheck;
