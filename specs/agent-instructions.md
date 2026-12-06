@@ -6,7 +6,7 @@ The shared rules every agent follows: specs, docs, the ship flow and TODO.md.
 
 ## User flows
 
-- **Any change** goes through a worktree, a PR with a changelog entry and a merge on green CI.
+- **Any change** goes through a worktree, a PR with a changelog entry and an immediate guarded merge request.
 - **Left over** goes to `TODO.md` in English.
 - **Audit** app-audit reviews a whole app and fixes what it finds.
 - **Updates** app-update adds in-app updates from GitHub releases.
@@ -22,6 +22,17 @@ shared rules direct discovery but do not override the client's own instruction
 priority. Account skills and cloud project instructions need separate setup.
 
 ## Changes
+
+### 2026-12-06 Immediate main-first merge for all organization agents
+
+- **Policy** every agent MUST request PR merge immediately after the change is
+  ready, without waiting for optional PR checks, review or CI results.
+- **Protections** GitHub-enforced required checks, reviews and rules MUST NOT
+  be bypassed. A rejected merge MUST report the exact blocker.
+- **After merge** main Checks, AutoHeal, release and real-run verification MUST
+  continue. Failures MUST receive an immediate follow-up fix.
+- **Precedence** this entry MUST supersede the 2026-12-05 pre-merge CI policy
+  for Workbench Soft; the older entry MUST remain as history.
 
 ### 2026-12-05 Load the applicable workspace and repository context
 
