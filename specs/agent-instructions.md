@@ -35,7 +35,6 @@ priority. Account skills and cloud project instructions need separate setup.
 - **Regression guard** the shared workflow MUST have a test that rejects a
   reintroduced browser/device-before-merge instruction.
 
-
 ### 2026-12-06 Immediate main-first merge for all organization agents
 
 - **Policy** every agent MUST request PR merge immediately after the change is
