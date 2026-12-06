@@ -35,6 +35,42 @@ describe("Increase pitch in light theme", () => {
   });
 });
 
+describe("Decrease pitch in light theme", () => {
+  let fixture: Fixture;
+  beforeEach(async () => {
+    fixture = await openVoicePage("light");
+    await changePitch(fixture, "ArrowLeft");
+  });
+  afterEach(async () => {
+    await fixture?.close();
+  });
+  it("keeps the name and exposes the negative value", async () => {
+    await expectPitch(fixture, "-5", "-5 Hz");
+  });
+  it("is accessible", async () => {
+    await expect(fixture.page).toBeAccessible();
+    expect(fixture.errors).toEqual([]);
+  });
+});
+
+describe("Increase pitch in dark theme", () => {
+  let fixture: Fixture;
+  beforeEach(async () => {
+    fixture = await openVoicePage("dark");
+    await changePitch(fixture, "ArrowRight");
+  });
+  afterEach(async () => {
+    await fixture?.close();
+  });
+  it("keeps the name and exposes the positive value", async () => {
+    await expectPitch(fixture, "5", "+5 Hz");
+  });
+  it("is accessible", async () => {
+    await expect(fixture.page).toBeAccessible();
+    expect(fixture.errors).toEqual([]);
+  });
+});
+
 describe("Decrease pitch in dark theme", () => {
   let fixture: Fixture;
   beforeEach(async () => {
