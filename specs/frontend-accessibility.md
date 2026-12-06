@@ -128,3 +128,11 @@ When playback state disables the focused Play or Stop button, move focus to
 an enabled playback control or the stable voice picker if neither is enabled.
 Do not move focus from any other control. Browser regressions exercise starting,
 stopping and natural completion in both themes, including unrelated focus.
+
+### 2026-12-07 Pitch slider name and value
+
+Keep the pitch slider's accessible name stable as Pitch. Expose its current
+signed value with the Hz unit through `aria-valuetext`, rather than adding the
+changing value to the accessible name. Keep the displayed value and native
+range behavior unchanged. Independent keyboard tests cover positive and
+negative pitch changes in both themes.
