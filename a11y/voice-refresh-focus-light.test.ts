@@ -24,13 +24,13 @@ describe("Refresh with retained group in light theme", () => {
   let fixture: Fixture;
   beforeEach(async () => {
     fixture = await openVoicePage("light");
-    await refreshWhileFocused(fixture, 'fieldset:first-child legend input');
+    await refreshWhileFocused(fixture, "fieldset:first-child legend input");
   });
   afterEach(async () => {
     await fixture?.close();
   });
   it("keeps focus at the expected control", async () => {
-    await expectFocus(fixture, 'fieldset:first-child legend input');
+    await expectFocus(fixture, "fieldset:first-child legend input");
   });
   it("is accessible", async () => {
     await expect(fixture.page).toBeAccessible();
@@ -48,7 +48,7 @@ describe("Refresh with removed voice in light theme", () => {
     await fixture?.close();
   });
   it("keeps focus at the expected control", async () => {
-    await expectFocus(fixture, '#voices-search');
+    await expectFocus(fixture, "#voices-search");
   });
   it("is accessible", async () => {
     await expect(fixture.page).toBeAccessible();
@@ -56,17 +56,17 @@ describe("Refresh with removed voice in light theme", () => {
   });
 });
 
-describe("Refresh with search outside results in light theme", () => {
+describe("Refresh with pitch outside results in light theme", () => {
   let fixture: Fixture;
   beforeEach(async () => {
     fixture = await openVoicePage("light");
-    await refreshWhileFocused(fixture, '#voices-search');
+    await refreshWhileFocused(fixture, "#pitch");
   });
   afterEach(async () => {
     await fixture?.close();
   });
   it("keeps focus at the expected control", async () => {
-    await expectFocus(fixture, '#voices-search');
+    await expectFocus(fixture, "#pitch");
   });
   it("is accessible", async () => {
     await expect(fixture.page).toBeAccessible();
