@@ -51,7 +51,7 @@ Claude Code's official test documentation states that `drawn()` and `find()` val
 - Browser evidence covers the web voice picker. It does not cover Claude Code's terminal or desktop rendering.
 - Readiness comes from loaded data and settled DOM, fonts and animations. Timeouts remain failures.
 - Keep setup and interaction behavior in the existing tests. The dedicated audit builds its own fixture.
-- Required lint, formatting, skill checks, tests, frozen installation and CI must pass before merge.
+- Request a guarded merge without waiting for optional PR checks; verify lint, formatting, skill checks, tests, frozen installation and CI on main. Required GitHub protections remain enforced.
 - The repository remains partly outstanding while a required renderer platform has no real audit result.
 
 ## Changes
@@ -99,3 +99,10 @@ The process-control and process-tree suites live with the Node-only playback bac
 The search field uses its visible label as its accessible name. The placeholder
 remains a hint. Each theme has an independent browser audit and a keyboard
 opening test that checks the name and focus.
+
+### 2026-12-06 Voice refresh focus
+
+When voice results are rebuilt, a focused voice or group checkbox retains its
+focus if its identity is still present. If it disappears, focus moves to the
+search field. Focus outside the results is never moved by a refresh.
+Browser regressions exercise delayed list responses and both system themes.
