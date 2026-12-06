@@ -18,9 +18,8 @@ async function retry(fixture: Fixture, recover: boolean) {
 }
 
 async function expectPickerFocus(fixture: Fixture) {
-  expect(
-    await fixture.page.locator("#voices-button").evaluate((node) => node === document.activeElement),
-  ).toBe(true);
+  const picker = fixture.page.locator("#voices-button");
+  expect(await picker.evaluate((node) => node === document.activeElement)).toBe(true);
 }
 
 describe("Recover voice loading in light theme", () => {
