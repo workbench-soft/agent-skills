@@ -6,7 +6,7 @@ const rules = readFileSync(new URL("../workflow.instructions.md", import.meta.ur
 
 test("the shared rule requests merge before optional CI", () => {
   assert.match(rules, /MUST request an immediate merge/);
-  assert.match(rules, /without waiting\n for optional branch CI/);
+  assert.match(rules, /without waiting\s+for optional branch CI/);
 });
 
 test("manual browser and device acceptance never blocks merge", () => {
