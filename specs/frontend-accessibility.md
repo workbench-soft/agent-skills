@@ -34,7 +34,9 @@ The matcher uses the shared package's opt-in pinned scanner source. All scanner 
 
 The voice page keeps its expanded options in the document flow. Playback controls stay visible below the choices. Native labels name each checkbox. Group checkboxes show partial selection.
 
-The key handler handles Escape without canceling other keys. The browser checks exercise Tab and the pitch arrow keys. Escape closes the options and returns focus to the opener. Playback events retain a real list within the named log.
+The key handler handles Escape without canceling other keys. The browser checks exercise Tab and the pitch arrow keys. Escape closes the options and returns focus to the opener. The visible search
+label provides the search field's accessible name. Opening the options by
+keyboard focuses that field. Playback events retain a real list within the named log.
 
 No scanner rule is disabled. An unresolved contrast result fails the web audit. Fix the page or the fixture before accepting the result.
 
@@ -91,3 +93,9 @@ It verifies the child stops without playing audio or touching user files.
 ### Playback backend test scope
 
 The process-control and process-tree suites live with the Node-only playback backend in `skills/voice-test/backend/`. Both run in `mise run test`, with strict TypeScript checks. They do not render a page. All rendered browser checks remain in `a11y/`; the DOM inventory continues to scan the UI directory.
+
+### 2026-12-06 Voice search label
+
+The search field uses its visible label as its accessible name. The placeholder
+remains a hint. Each theme has an independent browser audit and a keyboard
+opening test that checks the name and focus.
