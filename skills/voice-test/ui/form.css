@@ -42,3 +42,8 @@ button {
 button:disabled {
   cursor: default;
 }
+
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+  border-style: dashed;
+}

@@ -16,6 +16,7 @@ function toggles(
   items: [string, string][],
   pressed: (value: string) => boolean,
   click: (value: string) => void,
+  unavailable?: (value: string) => boolean,
 ) {
   items.forEach(([text, value], index) => {
     let button = root.children[index] as HTMLButtonElement | undefined;
@@ -25,6 +26,8 @@ function toggles(
     }
     button.textContent = text;
     button.setAttribute("aria-pressed", String(pressed(value)));
+    if (unavailable?.(value)) button.setAttribute("aria-disabled", "true");
+    else button.removeAttribute("aria-disabled");
     button.onclick = () => click(value);
   });
 }
@@ -51,6 +54,7 @@ export function filters(refresh: () => Promise<void>): void {
           : [...settings.groups, value];
         update();
       },
+      (value) => settings.groups.length === 1 && settings.groups.includes(value),
     );
   };
   const update = () => {
