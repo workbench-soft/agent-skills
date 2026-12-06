@@ -18,6 +18,7 @@ export function renderVoices(): void {
     const label = document.createElement("label");
     const all = document.createElement("input");
     all.type = "checkbox";
+    all.dataset.heading = heading;
     label.append(all, ` ${heading} (${voices.length})`);
     legend.append(label);
     field.append(legend);
@@ -63,7 +64,17 @@ export function renderVoices(): void {
   empty.textContent = view.voices.length
     ? "No voice matches this search."
     : "No voices match these filters.";
-  $("voices-list").replaceChildren(...(fields.length ? fields : [empty]));
+  const list = $("voices-list");
+  const focused = list.contains(document.activeElement) ? document.activeElement : null;
+  list.replaceChildren(...(fields.length ? fields : [empty]));
+  if (focused instanceof HTMLInputElement) {
+    const next = [...list.querySelectorAll<HTMLInputElement>("input")].find((box) =>
+      focused.dataset.id !== undefined
+        ? box.dataset.id === focused.dataset.id
+        : box.dataset.heading === focused.dataset.heading,
+    );
+    (next ?? $("voices-search")).focus();
+  }
   summary();
 }
 export function setAll(on: boolean): void {
