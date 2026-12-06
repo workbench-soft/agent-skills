@@ -64,8 +64,9 @@ core, installed or fetched.
 
 ## 3. Make the worktrees
 
-The work MUST happen on a new branch and ship through a checked PR using
-`ship-change`. Required reviews and current-head checks MUST pass before merge.
+The work MUST happen on a new branch and ship through a PR using
+`ship-change`. The agent MUST request immediate guarded merge without waiting
+for optional PR CI. GitHub-required protections MUST stay enforced.
 
 With the `git-worktrees` skill, the agent MUST create these off the latest
 default branch:
@@ -185,16 +186,14 @@ The agent MUST load the `create-pr` skill and run it in create mode.
 
 - **Changelog** the PR MUST carry an entry in the repo's own way. Commits read
   by the release notes already count.
-- **CI** the agent MUST watch it with `GH_PAGER=cat gh pr checks --watch`. A
-  new commit MUST fix each failing check.
-- **Stuck check** one that fails on the default branch as well, or after three
-  fixes, MUST go in `TODO.md` with its reason, and the PR stays open.
-- **Merge** when CI is green, the agent MUST use the repo's merge method. A
-  required review that blocks it MUST be waited for, and the PR link goes in
-  `TODO.md`.
-- **Main only CI** a workflow with no `pull_request` trigger runs on main only.
-  The agent MUST then run the tests and linter locally, and merge right after
-  the PR opens.
+- **Merge now** the agent MUST immediately request a SHA-guarded PR merge,
+  without waiting for optional PR checks, even if their runs are pending.
+- **Required rules** the agent MUST NOT bypass required GitHub checks, reviews
+  or security rules. A rejected merge MUST report the exact blocker.
+- **Main CI** the agent MUST inspect main Checks, AutoHeal and delivery after
+  merge, then fix real failures in promptly merged follow-up PRs.
+- **Skipped PR CI** the agent MUST treat branch-only checks as optional unless
+  GitHub expressly requires them. Their absence MUST NOT delay merge.
 - **Clean up** after the merge, the `git-worktrees` skill MUST remove the
   worktree, its folder and its branch, local and remote.
 
