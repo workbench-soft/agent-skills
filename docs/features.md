@@ -275,7 +275,7 @@ Spec: [e2e-walk](../specs/e2e-walk.md).
 - **Skill** `voice-test`.
 - **What it gives** each `edge-tts` voice says its number and name, then English, Russian, a mixed line and the mix joined from chunks.
 - **Where** ask the agent, double click `voice-test.cmd` for a page in an Edge app window, or run `voice_test.py` with flags.
-- **Accessibility** Chromium checks audit both themes with the production page and native controls. Keyboard navigation, voice selection and focus during delayed voice refreshes remain part of the checks.
+- **Accessibility** Chromium checks audit both themes with the production page and native controls. Keyboard navigation, voice selection and focus during delayed voice refreshes and loading retries remain part of the checks.
 - **Limits** the page needs Node 24 and the network, and the double click is Windows only.
 
 Spec: [voice-test](../specs/voice-test.md).

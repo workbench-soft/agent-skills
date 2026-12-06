@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **voice-test search** the search field uses its visible label for screen readers and voice control. Keyboard opening and both themes have independent browser regression tests. When voice results reload, focus stays on the same voice or group, or returns to search if that choice disappears.
+- **voice-test search** the search field uses its visible label for screen readers and voice control. Keyboard opening and both themes have independent browser regression tests. When voice results reload, focus stays on the same voice or group, or returns to search if that choice disappears. Retrying a failed voice list keeps keyboard focus at the voice picker.
 
 - **Turn voice** outcome selection reads a bounded transcript suffix while preserving Unicode and the final marker. Task-title lookup remains separate.
 

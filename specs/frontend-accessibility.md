@@ -106,3 +106,10 @@ When voice results are rebuilt, a focused voice or group checkbox retains its
 focus if its identity is still present. If it disappears, focus moves to the
 search field. Focus outside the results is never moved by a refresh.
 Browser regressions exercise delayed list responses and both system themes.
+
+### Voice loading retry focus
+
+Before hiding the retry button, move its keyboard focus to the stable voice
+picker button if the retry button owns focus. Loading success or another error
+must not send focus to the document body or steal focus from other controls.
+Exercise successful and repeated failed retries in both themes.
