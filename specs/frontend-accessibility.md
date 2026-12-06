@@ -142,4 +142,7 @@ negative pitch changes in both themes.
 Incoming playback events scroll only the log, never the document. Follow new
 entries while the reader is at the end; leave earlier entries in view when the
 reader has scrolled away. Browser regressions cover both themes at a narrow
-viewport and retain keyboard focus.
+viewport and retain keyboard focus. The scrollable list is a keyboard tab stop
+with a visible focus indicator. Rows have explicit theme backgrounds; the
+full browser audit continues to reject unresolved contrast. History tests
+navigate to earlier entries with the native Home key.

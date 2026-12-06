@@ -12,13 +12,19 @@ async function readHistory(fixture: Fixture) {
   const log = page.locator("#log");
   await log.locator("li").last().filter({ hasText: "Event 25" }).waitFor({ state: "attached" });
   expect(await log.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
-  await log.evaluate((node) => (node.scrollTop = 0));
+  await log.focus();
+  expect(await log.getAttribute("tabindex")).toBe("0");
+  await log.press("Home");
+  await page.waitForFunction(() => document.querySelector("#log")?.scrollTop === 0);
   api.send({ type: "line", text: "Event 26" });
   await log.locator("li").last().filter({ hasText: "Event 26" }).waitFor({ state: "attached" });
 }
 
 async function expectHistory(fixture: Fixture) {
-  expect(await fixture.page.locator("#log").evaluate((node) => node.scrollTop)).toBe(0);
+  const log = fixture.page.locator("#log");
+  expect(await log.evaluate((node) => node.scrollTop)).toBe(0);
+  expect(await log.evaluate((node) => node === document.activeElement)).toBe(true);
+  expect(await log.evaluate((node) => getComputedStyle(node).outlineStyle)).toBe("solid");
 }
 
 describe("Read earlier playback events in light theme", () => {
