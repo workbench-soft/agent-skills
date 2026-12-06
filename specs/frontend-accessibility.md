@@ -121,3 +121,10 @@ that button owns it. Prefer the enabled Play or Stop control, falling back to
 the stable voice picker if neither is available. Leave focus elsewhere alone.
 Browser regressions cover idle and playing reconnection and unchanged focus
 in both system themes.
+
+### 2026-12-07 Playback control focus
+
+When playback state disables the focused Play or Stop button, move focus to
+an enabled playback control or the stable voice picker if neither is enabled.
+Do not move focus from any other control. Browser regressions exercise starting,
+stopping and natural completion in both themes, including unrelated focus.
