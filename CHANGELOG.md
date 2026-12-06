@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **voice-test search** the search field uses its visible label for screen readers and voice control. Keyboard opening and both themes have independent browser regression tests. When voice results reload, focus stays on the same voice or group, or returns to search if that choice disappears. Retrying a failed voice list keeps keyboard focus at the voice picker. Playback reconnection returns focus from the disappearing status check to an enabled playback control. Starting, stopping and completing playback retain keyboard focus when controls become disabled. The pitch slider keeps a stable accessible name and exposes its current value in Hz. Playback events no longer scroll the page or jump away from earlier log entries.
+- **voice-test search** the search field uses its visible label for screen readers and voice control. Keyboard opening and both themes have independent browser regression tests. When voice results reload, focus stays on the same voice or group, or returns to search if that choice disappears. Retrying a failed voice list keeps keyboard focus at the voice picker. Playback reconnection returns focus from the disappearing status check to an enabled playback control. Starting, stopping and completing playback retain keyboard focus when controls become disabled. The pitch slider keeps a stable accessible name and exposes its current value in Hz. Playback events no longer scroll the page or jump away from earlier log entries. The playback log is keyboard focusable with a visible focus ring.
 
 - **Turn voice** outcome selection reads a bounded transcript suffix while preserving Unicode and the final marker. Task-title lookup remains separate.
 
