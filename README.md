@@ -175,8 +175,8 @@ rules file of yours MAY add to it, and its line wins.
 
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
-- **Ship** `ship-change` MUST use a PR and wait for applicable checks on its
-  current head. It preserves required reviews and guards the merge SHA.
+- **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
+  for optional branch CI. It respects GitHub-required reviews and guards the SHA.
   Main checks and the release or deployment MUST be verified afterward.
   `feature-queue` lets several sessions share one repo, and a broken build
   gets its own fix session. A new session starts in its repo's main checkout
@@ -304,7 +304,7 @@ Each agent proves its findings and fixes the safe ones, one commit each. The
 main agent checks each commit as soon as its report lands and picks it onto the
 audit branch, so a slow angle holds up no fix. Then it runs the checks, a
 build and the app itself, and has a fresh reviewer read the diff. It opens the
-PR and merges it when CI is green. Migrations, product calls and anything touching money or
+PR and immediately requests merge, then verifies main CI. Migrations, product calls and anything touching money or
 keys go in `TODO.md` with the reason.
 
 **`git-worktrees`** puts isolated work in its own folder, and your
