@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Main-first for every agent** agents MUST request guarded PR merge immediately, without waiting for optional branch CI. Main Checks, AutoHeal and release verification MUST run afterward; required GitHub protections MUST remain enforced.
+
 - **Shared agent context** the context-only installer now connects public rules to Codex, Claude Code and OpenCode without changing hooks or MCP. A skill catalog helps agents select only relevant instructions, honors repository scope, and guides GPT and Claude sessions through authorized sources.
 
 - **voice-test recovery** filters retain keyboard focus. Native voice choices load without a CDN. Playback reconnects to the current server state and offers Check playback status after a lost connection. Stop ends the owned playback process tree and waits for confirmed exit; timed-out retries release their listeners.
