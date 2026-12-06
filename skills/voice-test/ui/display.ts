@@ -7,10 +7,17 @@ export function summary(): void {
     : count === view.voices.length
       ? `All ${count} voices`
       : `${count} of ${view.voices.length} voices`;
-  $<HTMLButtonElement>("play").disabled =
+  const play = $<HTMLButtonElement>("play");
+  const stop = $<HTMLButtonElement>("stop");
+  play.disabled =
     view.busy || !view.known || !view.listReady || view.playback.playing || count === 0;
-  $<HTMLButtonElement>("stop").disabled = view.busy || (view.known && !view.playback.playing);
-  $("recheck").hidden = view.connected && view.known;
+  stop.disabled = view.busy || (view.known && !view.playback.playing);
+  const recheck = $("recheck");
+  const hideRecheck = view.connected && view.known;
+  if (hideRecheck && document.activeElement === recheck) {
+    (!play.disabled ? play : !stop.disabled ? stop : $("voices-button")).focus();
+  }
+  recheck.hidden = hideRecheck;
   $("status").textContent = !view.known
     ? "Playback status unknown. Check status, or reopen Voice test if it cannot reconnect."
     : view.busy
