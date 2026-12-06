@@ -23,6 +23,19 @@ priority. Account skills and cloud project instructions need separate setup.
 
 ## Changes
 
+### 2026-12-06 - Browser and device acceptance follows main-first merge
+
+- **Merge timing** agents MUST attempt a guarded PR merge immediately after
+  implementation, without awaiting optional browser, emulator, screen-reader or
+  physical-device acceptance. Do not silently treat these as branch-CI gates.
+- **Verification** browser and device acceptance MUST still be performed after
+  merge before release claims, and required release gates MUST stay enforced.
+- **Track pending** label unverified work clearly and disclose unavailable
+  device, login or runner checks. Never claim full acceptance without evidence.
+- **Regression guard** the shared workflow MUST have a test that rejects a
+  reintroduced browser/device-before-merge instruction.
+
+
 ### 2026-12-06 Immediate main-first merge for all organization agents
 
 - **Policy** every agent MUST request PR merge immediately after the change is

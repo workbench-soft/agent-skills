@@ -371,7 +371,9 @@ The agent MUST also keep to these:
 
 - **Manual checks** optional device checks MUST NOT go in `TODO.md`.
   A PR awaiting optional checks SHOULD carry the `untested` label for batch
-  testing. Required browser, emulator and device checks MUST pass before merge.
+  testing. Browser, emulator, screen-reader and physical-device acceptance MUST
+  follow an immediate GitHub-permitted merge. Required release checks MUST still
+  pass before production publication; unavailable acceptance MUST be reported.
 - **Clean on touch** an agent that opens `TODO.md` MUST delete each line that
   breaks "Only a change", and move each line to its category, in the same
   change, even one it didn't write.
