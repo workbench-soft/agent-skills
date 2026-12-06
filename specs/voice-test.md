@@ -147,3 +147,10 @@
 - **Steps** this entry, then the script and the page, then the hook and the
   install, then the docs.
 - **Docs** `docs/features.md`, `skills/voice-test/SKILL.md`, `CHANGELOG.md`.
+
+### 2026-12-07 last selected voice group
+
+- **Why** at least one voice group must remain selected. The last selected group rejects removal, but its button previously exposed an enabled action.
+- **Changes** the last selected group remains pressed and keyboard focusable with `aria-disabled="true"` and a dashed border. Selecting another group restores the action. Enter and Space on the unavailable button leave settings and requests unchanged.
+- **Checks** keyboard regression and accessibility audits in both themes.
+- **Docs** `docs/features.md`, `CHANGELOG.md`.
