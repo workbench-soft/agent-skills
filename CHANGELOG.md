@@ -2,10 +2,20 @@
 
 ## Unreleased
 
-- **Turn voice** outcome selection for older hosts reads a bounded transcript
-  suffix and preserves Unicode and the final marker. Task-title lookup
-  continues to read the transcript separately.
+- **Turn voice** outcome selection reads a bounded transcript suffix while preserving Unicode and the final marker. Task-title lookup remains separate.
 
+- **Main-first acceptance regression** shared agent instructions and a focused test now require immediate merge before optional browser, screen-reader, emulator or physical-device acceptance, preserving production gates and truthful verification.
+
+- **Main-first skill consistency** app-audit, implement-ticket and rewrite-repo MUST request guarded merge immediately without waiting for optional PR checks. Main validation and repair MUST follow; GitHub-required restrictions remain binding.
+
+- **Main-first for every agent** agents MUST request guarded PR merge immediately, without waiting for optional branch CI. Main Checks, AutoHeal and release verification MUST run afterward; required GitHub protections MUST remain enforced.
+
+- **Shared agent context** the context-only installer now connects public rules to Codex, Claude Code and OpenCode without changing hooks or MCP. A skill catalog helps agents select only relevant instructions, honors repository scope, and guides GPT and Claude sessions through authorized sources.
+
+- **voice-test recovery** filters retain keyboard focus. Native voice choices load without a CDN. Playback reconnects to the current server state and offers Check playback status after a lost connection. Stop ends the owned playback process tree and waits for confirmed exit; timed-out retries release their listeners.
+- **icon-styles notes** a visible label names the refinement field. Failed sends retain the chosen icon and note.
+
+- **Clean checkout** `install.sh` writes its relink hooks into `.githooks/`, the hooks folder of this repo, so each clone showed three untracked files and the workspace pull stopped on them. `.gitignore` now skips `post-merge`, `post-checkout` and `post-rewrite` there.
 - **Generate accessibility tests** `add-a11y-tests` applies the shared codemod
   after previewing its changes. It completes real fixtures for reviewed cases,
   verifies repeatability and keeps directory coverage and rendered audits in CI.

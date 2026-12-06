@@ -98,6 +98,8 @@ since a Windows clone without `core.symlinks` turns a link into a text file.
 
 - **`add-skill`** the agent MUST load it to add or change a shared skill in
   `skills/` and run its checks.
+- **Catalog** a metadata change MUST regenerate `skills/index.json` through
+  `mise run skill-catalog`. The catalog MUST contain descriptions and paths only.
 
 ## Before you commit
 

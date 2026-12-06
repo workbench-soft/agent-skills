@@ -31,6 +31,7 @@ test("bounded transcript reads preserve Unicode suffixes and the last marker", (
     }
     assert.equal(tail(undefined), "");
     assert.equal(tail(join(folder, "missing")), "");
+    assert.equal(tail(folder), "");
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

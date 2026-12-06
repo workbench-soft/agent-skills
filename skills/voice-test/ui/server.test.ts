@@ -48,3 +48,32 @@ test("another site's POST gets 403", async () => {
 test("a rebound DNS name gets 403", async () => {
   assert.equal(await call("POST", { host: "evil.example" }), 403);
 });
+
+test("a new event connection receives current idle state without needing an event", async () => {
+  const controller = new AbortController();
+  const response = await fetch(`${base}api/events`, { signal: controller.signal });
+  try {
+    const chunk = await response.body!.getReader().read();
+    const text = new TextDecoder().decode(chunk.value);
+    const event = JSON.parse(text.replace(/^data: /, "").trim());
+    assert.equal(event.type, "state");
+    assert.equal(event.state.playing, false);
+    const stopped = await fetch(`${base}api/stop`, { method: "POST" }).then((result) =>
+      result.json(),
+    );
+    assert.equal(stopped.playing, false);
+    assert.equal(stopped.session, event.state.session);
+  } finally {
+    controller.abort();
+  }
+});
+
+test("invalid filters fail before a player starts", async () => {
+  const response = await fetch(`${base}api/play`, {
+    method: "POST",
+    body: JSON.stringify({ groups: [] }),
+  });
+  assert.equal(response.status, 500);
+  const state = await fetch(`${base}api/state`).then((result) => result.json());
+  assert.equal(state.playing, false);
+});

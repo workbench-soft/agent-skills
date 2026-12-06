@@ -7,6 +7,7 @@ repo=https://github.com/workbench-soft/agent-skills.git
 lang=""
 uninstall=0
 yes=0
+context_only=0
 # Each rules file loads on every turn of every agent.
 rule_names="writing-style.instructions.md workflow.instructions.md code.instructions.md"
 rules_open='<!-- agent-skills: writing rules -->'
@@ -21,8 +22,9 @@ export AGENT_SKILLS_HOOK
 # Each agent reads these files on every turn, so the writing rules apply
 # unasked. Claude follows an @path. Codex and Kimi Code get the path spelled out.
 claude_rules="$HOME/.claude/CLAUDE.md"
-codex_rules="$HOME/.codex/AGENTS.md"
+codex_rules="${CODEX_HOME:-$HOME/.codex}/AGENTS.md"
 kimi_rules="$HOME/.kimi-code/AGENTS.md"
+opencode_rules="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/AGENTS.md"
 
 # Each agent's global skills folder under $HOME, without the /skills at the
 # end. Only agents already installed get a link.
@@ -87,7 +89,7 @@ agent_homes="
 
 usage() {
   cat <<'EOF'
-Usage: ./install.sh [--lang <language>]
+Usage: ./install.sh [--lang <language>] [--context-only]
        ./install.sh --uninstall [--yes]
 
   --lang <language>  Language for the long review text. Default English.
@@ -95,6 +97,8 @@ Usage: ./install.sh [--lang <language>]
   --uninstall        Remove these skills from every agent folder on this
                      machine. Lists what it found and asks first.
   --yes              Answer yes to the uninstall question.
+  --context-only     Link skills and rules only, from an existing clone.
+                     Leave hooks, permissions, MCP and tool installs alone.
 
 The skills live in one folder and every agent gets a symlink to it, so there is
 only ever one copy to edit. Git hooks in that folder run the install again
@@ -117,6 +121,10 @@ while [ $# -gt 0 ]; do
       uninstall=1
       shift
       ;;
+    --context-only)
+      context_only=1
+      shift
+      ;;
     --yes | -y)
       yes=1
       shift
@@ -137,6 +145,10 @@ done
 if [ -f "$0" ] && [ -d "$(dirname "$0")/skills" ]; then
   root=$(cd "$(dirname "$0")" && pwd)
 else
+  if [ "$context_only" -eq 1 ]; then
+    echo "--context-only needs install.sh from an existing clone" >&2
+    exit 1
+  fi
   root=${AGENT_SKILLS_DIR:-$HOME/.agent-skills}
   if [ -d "$root/.git" ]; then
     # A failed pull, offline or on a detached commit, falls back to the disk.
@@ -210,13 +222,25 @@ make_link() {
   fi
 }
 
+# shellcheck source=scripts/rules-block.sh
+. "$root/scripts/rules-block.sh"
+
 rule_line() { # agent name
   case $2 in
     writing-style*) what="how to write text a person reads." ;;
     workflow*) what="how each change gets planned, shipped and reported." ;;
     *) what="the rules for code and agent docs." ;;
   esac
-  if [ "$1" = claude ]; then echo "@~/.agents/$2"; else echo "Follow ~/.agents/$2: $what"; fi
+  case $1 in
+    claude) echo "@~/.agents/$2" ;;
+    opencode) echo "The agent MUST read ~/.agents/$2 once unless already in context: $what" ;;
+    *) echo "Follow ~/.agents/$2: $what" ;;
+  esac
+}
+
+emit_rules_block() {
+  printf '%s\n%s%s\n' "$rules_open" "$body" "$rules_close" |
+    while IFS= read -r emitted_rule; do printf '%s%s\n' "$emitted_rule" "$rules_eol"; done
 }
 
 append_rules_block() { # file agent
@@ -224,55 +248,38 @@ append_rules_block() { # file agent
   dir=${file%/*}
   if [ ! -d "$dir" ]; then return 0; fi
   before=$(cat "$file" 2>/dev/null || true)
-  # The block gets written fresh each run, so older words go.
-  if [ -f "$file" ] && grep -qxF "$rules_open" "$file"; then
-    strip_rules_block "$file" || return 0
-  fi
+  rules_cr=$(printf '\r')
+  rules_eol=""
+  first_rule_line=""
+  if [ -f "$file" ]; then IFS= read -r first_rule_line <"$file" || true; fi
+  case $first_rule_line in *"$rules_cr") rules_eol=$rules_cr ;; esac
+  validate_rules_block "$file" || return 1
   # A rules file the person wired in by hand keeps that line.
   body=""
   for name in $rule_names; do
-    if [ -f "$file" ] && grep -qF "$name" "$file"; then continue; fi
+    if [ -f "$file" ] && render_rules_block "$file" | grep -qF "$name"; then continue; fi
     body="$body$(rule_line "$2" "$name")
 "
   done
-  if [ -n "$body" ]; then
+  if [ -z "$body" ]; then
+    strip_rules_block "$file" || return 1
+  elif has_rules_block "$file"; then
+    rules_payload=$(mktemp "$file.agent-skills.XXXXXX") || return 1
+    if ! emit_rules_block >"$rules_payload" || ! rewrite_rules_block "$file" "$rules_payload"; then
+      rm -f "$rules_payload"
+      return 1
+    fi
+    rm -f "$rules_payload"
+  else
     # Exactly one blank line before the block, after any number of runs.
-    if [ -s "$file" ] && [ -n "$(tail -n 1 "$file")" ]; then printf '\n' >>"$file"; fi
-    printf '%s\n%s%s\n' "$rules_open" "$body" "$rules_close" >>"$file"
+    if [ -s "$file" ]; then
+      if [ -n "$(tail -c 1 "$file")" ]; then printf '%s\n' "$rules_eol" >>"$file"; fi
+      last_rule_line=$(tail -n 1 "$file")
+      if [ -n "${last_rule_line%"$rules_cr"}" ]; then printf '%s\n' "$rules_eol" >>"$file"; fi
+    fi
+    emit_rules_block >>"$file"
   fi
   if [ "$before" != "$(cat "$file" 2>/dev/null || true)" ]; then echo "Rules wired into $file"; fi
-}
-
-strip_rules_block() {
-  file=$1
-  if [ ! -f "$file" ]; then return 0; fi
-  if ! grep -qF "$rules_open" "$file"; then return 0; fi
-  # Without the end line the strip would take every line after the block.
-  if ! grep -qxF "$rules_close" "$file"; then
-    echo "Left $file alone, its agent-skills block has no end line. Remove the block by hand." >&2
-    return 1
-  fi
-  tmp="$file.agent-skills.tmp"
-  # The callers run this under || where set -e is off, so each step checks its
-  # own failure. A failed temp write would otherwise empty the file below.
-  if ! awk -v s="$rules_open" -v e="$rules_close" '
-    $0 == s { skip = 1; next }
-    $0 == e { skip = 0; next }
-    skip != 1 { print }
-  ' "$file" >"$tmp"; then
-    rm -f "$tmp" 2>/dev/null
-    echo "Left $file alone, could not write $tmp." >&2
-    return 1
-  fi
-  # Written through, so a CLAUDE.md that links into dotfiles stays a link.
-  if ! cat "$tmp" >"$file"; then
-    echo "Could not rewrite $file. Its text without the block is in $tmp." >&2
-    return 1
-  fi
-  rm -f "$tmp"
-  # Only the block was in the file, so the install made the file. A link
-  # points at the person's own file, which stays.
-  if [ ! -s "$file" ] && [ ! -L "$file" ]; then rm -f "$file"; fi
 }
 
 link_writing_rules() {
@@ -300,11 +307,16 @@ link_writing_rules() {
   append_rules_block "$claude_rules" claude
   append_rules_block "$codex_rules" codex
   append_rules_block "$kimi_rules" codex
+  if [ -d "${opencode_rules%/*}" ] || command -v opencode >/dev/null 2>&1; then
+    mkdir -p "${opencode_rules%/*}"
+    append_rules_block "$opencode_rules" opencode
+  fi
 }
 
 # Worktrees share hooks with the main clone and get deleted when done, so
 # they get no hooks of their own.
 git_hooks_path() {
+  [ "$context_only" -eq 0 ] || return 1
   [ -d "$root/.git" ] || return 1
   git -C "$root" rev-parse --path-format=absolute --git-path hooks 2>/dev/null
 }
@@ -354,6 +366,7 @@ run_node() { # script args...
 # Codex and Kimi Code get the time hook and the MCP servers of Claude Code.
 # specs/claude-hooks.md and specs/any-agent.md map each piece.
 agent_hooks() { # [--uninstall]
+  [ "$context_only" -eq 0 ] || return 0
   if ! command -v node >/dev/null; then
     echo "skipped the agent hooks: install Node 24 and run this again" >&2
     return 0
@@ -388,6 +401,10 @@ agent_hooks() { # [--uninstall]
       ;;
   esac
 }
+
+for rules_target in "$claude_rules" "$codex_rules" "$kimi_rules" "$opencode_rules"; do
+  validate_rules_block "$rules_target" || exit 1
+done
 
 if [ "$uninstall" -eq 1 ]; then
   doomed=""
@@ -448,8 +465,8 @@ $dir/$name"
   fi
 
   rule_files=""
-  for file in "$claude_rules" "$codex_rules" "$kimi_rules"; do
-    if [ -f "$file" ] && grep -qF "$rules_open" "$file"; then
+  for file in "$claude_rules" "$codex_rules" "$kimi_rules" "$opencode_rules"; do
+    if has_rules_block "$file"; then
       rule_files="$rule_files$file
 "
       listing="$listing
@@ -486,11 +503,13 @@ $file (the rules block only)"
   # shellcheck disable=SC2086 # split on the newlines between paths
   [ -z "$doomed" ] || rm -rf -- $doomed
   set +f
+  rules_failed=0
   for file in $rule_files; do
-    strip_rules_block "$file" || true
+    strip_rules_block "$file" || rules_failed=1
   done
   IFS=$old_ifs
   agent_hooks --uninstall
+  [ "$rules_failed" -eq 0 ] || exit 1
   echo "removed. The folder in $root is still there, delete it by hand if you want it gone."
   exit 0
 fi

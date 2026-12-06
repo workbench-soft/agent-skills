@@ -11,7 +11,7 @@ export async function exerciseFailures(theme: "light" | "dark") {
     expect(await empty.page.locator("#voices-summary").textContent()).toBe("All 0 voices");
     expect(await empty.page.locator("#play").isDisabled()).toBe(true);
     await empty.page.locator("#voices-button").click();
-    expect(await empty.page.locator("wa-tree-item").count()).toBe(0);
+    expect(await empty.page.locator("input[type=checkbox][data-id]").count()).toBe(0);
     await audit(empty, "initially empty voice list");
   } finally {
     await empty.close();
@@ -28,7 +28,7 @@ export async function exerciseFailures(theme: "light" | "dark") {
     await audit(fixture, "voice service failure");
 
     fixture.api.errors.delete("/api/voices");
-    await fixture.page.getByRole("button", { name: "English", exact: true }).click();
+    await fixture.page.getByRole("button", { name: "Retry loading voices", exact: true }).click();
     await fixture.ready();
     fixture.api.errors.add("/api/play");
     await fixture.page.locator("#play").click();

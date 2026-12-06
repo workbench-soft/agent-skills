@@ -13,7 +13,7 @@ permissions:
 # A newer push to the same branch or PR cancels this run on GitHub's side.
 # The local-ci page cancels the runs GitHub leaves, such as those of a merged PR.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.full_name || github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.event.workflow_run.head_branch || github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 # Windows runs steps in PowerShell unless told otherwise.
@@ -24,6 +24,7 @@ defaults:
 jobs:
   # The PowerShell step needs Windows.
   check:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,11 +52,19 @@ jobs:
           # fires on the next run with the real HOME.
           $src = Join-Path $env:RUNNER_TEMP "ps-src"
           $env:HOME = Join-Path $env:RUNNER_TEMP "ps-home"
+          $env:CODEX_HOME = Join-Path $env:HOME ".codex"
+          $env:XDG_CONFIG_HOME = Join-Path $env:HOME ".config"
           New-Item -ItemType Directory -Force $src, "$env:HOME\.claude" | Out-Null
           git archive -o "$env:RUNNER_TEMP\src.tar" HEAD
           # Git's bin comes first on the runner PATH, and its tar reads C: as a host.
           & "$env:SystemRoot\System32\tar.exe" -xf "$env:RUNNER_TEMP\src.tar" -C $src
           if ($LASTEXITCODE -ne 0) { throw "tar failed" }
+          & "$src\install.ps1" -ContextOnly -Lang Spanish
+          if (-not (Test-Path "$env:HOME\.claude\skills\review\SKILL.md")) { throw "context skill missing" }
+          if (Test-Path "$env:HOME\.claude\settings.json") { throw "context install changed settings" }
+          if (Test-Path "$env:HOME\.claude\hooks") { throw "context install added hooks" }
+          & "$src\install.ps1" -ContextOnly -Uninstall -Yes
+          if (Test-Path "$env:HOME\.claude\skills\review") { throw "context skill not removed" }
           & "$src\install.ps1" -Lang Spanish
           if (-not (Test-Path "$env:HOME\.claude\skills\review\SKILL.md")) { throw "review not linked" }
           if ((Get-Content "$src\skills\review\LANGUAGE.md") -ne "Spanish") { throw "-Lang not passed" }
@@ -69,6 +78,7 @@ jobs:
   # macOS and Linux run install.sh with their own sh, such as dash, where
   # the Windows job runs Git Bash.
   install-posix:
+    if: (github.event_name != 'pull_request' || vars.CHECKS_ON_BRANCHES == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

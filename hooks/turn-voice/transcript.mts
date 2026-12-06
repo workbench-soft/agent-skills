@@ -10,7 +10,9 @@ export function tail(path: unknown, from = '"type":"assistant"'): string {
   let file: number | undefined;
   try {
     file = fs.openSync(path, "r");
-    const size = fs.fstatSync(file).size;
+    const stat = fs.fstatSync(file);
+    if (!stat.isFile()) return "";
+    const size = stat.size;
     const buffer = Buffer.allocUnsafe(Math.min(size, bytes));
     const start = Math.max(0, size - bytes);
     let used = 0;
@@ -25,6 +27,12 @@ export function tail(path: unknown, from = '"type":"assistant"'): string {
   } catch {
     return "";
   } finally {
-    if (file !== undefined) fs.closeSync(file);
+    if (file !== undefined) {
+      try {
+        fs.closeSync(file);
+      } catch {
+        // A close failure must not prevent the completion cue.
+      }
+    }
   }
 }

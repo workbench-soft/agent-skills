@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { extname, resolve, sep } from "node:path";
 import { chromium, type Browser } from "playwright";
 import { afterAll, beforeAll } from "vitest";
 import { startPageServer } from "./server.ts";
@@ -7,16 +5,6 @@ import { startServices } from "./services.ts";
 
 let browser: Browser;
 let server: Awaited<ReturnType<typeof startPageServer>>;
-const assetBase = "https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.14.0/";
-const assetRoot = resolve("node_modules/@awesome.me/webawesome");
-const contentTypes: Record<string, string> = {
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-  ".json": "application/json",
-};
-
 beforeAll(async () => {
   server = await startPageServer();
   browser = await chromium.launch({
@@ -43,17 +31,12 @@ export async function openVoicePage(colorScheme: "light" | "dark", holdList = fa
       return;
     errors.push(`${message.text()} (${url})`);
   });
-  await page.route(`${assetBase}**`, async (route) => {
-    const path = resolve(
-      assetRoot,
-      decodeURIComponent(route.request().url().slice(assetBase.length)),
-    );
-    if (!path.startsWith(assetRoot + sep)) throw new Error("Invalid Web Awesome asset path");
-    await route.fulfill({
-      body: await readFile(path),
-      contentType: contentTypes[extname(path)],
-      headers: { "access-control-allow-origin": "*" },
-    });
+  await page.route("**/*", (route) => {
+    const target = new URL(route.request().url());
+    if ([new URL(server.origin).origin, api.origin].includes(target.origin))
+      return route.continue();
+    errors.push(`Unexpected external request: ${target.origin}`);
+    return route.abort();
   });
   await page.route("**/api/**", (route) =>
     route.continue({ url: api.origin + new URL(route.request().url()).pathname }),
@@ -75,15 +58,6 @@ export async function openVoicePage(colorScheme: "light" | "dark", holdList = fa
         await page.waitForFunction(
           () => document.querySelector("#voices-summary")?.textContent !== "Loading…",
         );
-        await page.evaluate(async () => {
-          const components = Array.from(document.querySelectorAll("wa-tree,wa-tree-item"));
-          await Promise.all(components.map((node) => customElements.whenDefined(node.localName)));
-          await Promise.all(
-            components.map(
-              (node) => (node as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete,
-            ),
-          );
-        });
       },
       close: async () => {
         await context.close();

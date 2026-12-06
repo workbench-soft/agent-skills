@@ -149,19 +149,20 @@ it before the first message.
 
 ## 7. Check
 
-Before shipping, the agent MUST run the repo's checks over the change:
-typecheck, lint and tests for the modules touched. Each failing check MUST be
-fixed before shipping. An unpublished fix MUST join its step's commit. After
+Before shipping, the agent MAY run targeted lint and tests for the modules
+touched, but full checks MUST NOT delay an otherwise permitted PR merge.
+After merging, main checks MUST validate the result and failures MUST be fixed. An unpublished fix MUST join its step's commit. After
 a push, the fix MUST go in a new commit.
 
-A check already red on the default branch MUST follow the workflow's failure
-process. Its baseline failure MUST NOT waive a required merge check.
+A check already red on the default branch MUST follow the post-merge failure
+process. It MUST NOT be reported as a successful verification.
 
 ## 8. Ship the change
 
 The agent MUST follow `ship-change` through a PR. It MUST load `create-pr` and
-put the ticket key first in the body. Current-head checks and required reviews
-MUST pass before merge. Main checks and delivery MUST be verified afterward.
+put the ticket key first in the body. The agent MUST request immediate SHA-guarded merge without waiting for
+optional PR CI. Required GitHub protections MUST stay enforced. Main checks
+and delivery MUST be verified afterward.
 
 ## 9. Move the ticket to its shipped status
 

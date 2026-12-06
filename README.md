@@ -7,11 +7,9 @@ Play, then brings in the first users.
 
 ## Install
 
-The skills work in Claude Code, Codex, Cursor, Copilot, Windsurf, Goose and
-about 50 other agents. The installer finds each one on the machine and links
-the skills into it.
-
-Every agent links to one clone. An edit to a rule there reaches them at once.
+Local agents MAY use one shared checkout. The installer links skills into
+supported agents, including Claude Code and Codex. OpenCode reads the common
+`.agents/skills` directory. Cloud chats MUST use their own account or project setup.
 
 ### Windows
 
@@ -46,18 +44,41 @@ It needs `git` and a POSIX shell, and a Mac comes with both.
 
 Each skill is a folder with a `SKILL.md`. Copy `skills/<name>` into your
 agent's skills folder, such as `~/.claude/skills/`, and it works alone.
-`review`, `create-pr` and a few more load `writing-style`, so copy that one
-too.
+`review`, `create-pr` and a few more load `writing-style`, so that skill MUST
+be copied too.
+
+### ChatGPT, Claude Desktop and other sessions
+
+An account-enabled skill or project instruction MUST tell cloud agents where
+the workspace rules live. Local installation alone MUST NOT count as cloud setup.
+The [loading map](docs/agent-context.md) names each supported entry point.
+
+- **Find rules** agents MUST read applicable workspace conventions and repository
+  instructions before editing. A repository's `CLAUDE.md` SHOULD import `AGENTS.md`.
+- **Find skills** agents SHOULD use the native skill list. Remote sessions MAY
+  read [skills/index.json](skills/index.json), then fetch only matching skill bodies.
+- **Stay current** after a metadata edit, the agent MUST run `mise run skill-catalog`.
+  CI MUST reject an index that differs from its source descriptions.
+
+### Install only instructions and skills
+
+For an existing clone, `install.sh --context-only --lang English` MAY install
+discovery without hooks, permission rules or MCP changes. Windows callers MAY
+use `install.ps1 -ContextOnly -Lang English` with Git Bash already installed.
+Removal MUST use the same option with `--uninstall --yes` or `-Uninstall -Yes`.
 
 ### What it does
 
-The command keeps one folder on disk and links it into each agent installed on
-the machine: Claude Code, Codex, Cursor, Copilot, Crush, Goose, Roo, Windsurf
-and others. The rules files also land where an agent reads them on every
-turn, unasked: the VS Code prompts folder, `~/.claude/CLAUDE.md`,
-`~/.codex/AGENTS.md`. On Windows `~` means your user folder, and VS Code reads
-`%APPDATA%\Code\User\prompts`. A rules file you wired in by hand keeps your
-line. The rules files are:
+The installer MUST keep one source folder and link supported local agents to it.
+Shared rules MUST get entry points in Claude Code, Codex and Kimi Code when
+their config folders exist. OpenCode MUST get its own entry point when its
+config folder exists or `opencode` is on PATH.
+
+OpenCode MUST use `${XDG_CONFIG_HOME:-$HOME/.config}/opencode/AGENTS.md` for that
+entry point. VS Code MUST get the files in its prompts folder. On Windows,
+VS Code MUST use `%APPDATA%\Code\User\prompts`. Existing user lines MUST stay.
+Codex's instructions MUST use `CODEX_HOME` when set, or the user home's `.codex` directory otherwise.
+Each entry point MUST refer to these shared files:
 
 - **`writing-style.instructions.md`** the short version of `writing-style`,
   so each answer follows it before the skill loads.
@@ -65,6 +86,7 @@ line. The rules files are:
   reported. [Workflow rules](#workflow-rules) below sums them up.
 - **`code.instructions.md`** the rules for code and agent docs: a key word in
   each rule, the newest stable tools, less code, the languages to write in.
+  Agents MUST also use its scope discovery and selective skill loading rules.
 
 - **Progress bars** Claude Code gets the `progress` mod: a long turn posts
   text bars each minute for the script, the step and the whole task, and a
@@ -153,8 +175,8 @@ rules file of yours MAY add to it, and its line wins.
 
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
-- **Ship** `ship-change` MUST use a PR and wait for applicable checks on its
-  current head. It preserves required reviews and guards the merge SHA.
+- **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
+  for optional branch CI. It respects GitHub-required reviews and guards the SHA.
   Main checks and the release or deployment MUST be verified afterward.
   `feature-queue` lets several sessions share one repo, and a broken build
   gets its own fix session. A new session starts in its repo's main checkout
@@ -179,9 +201,9 @@ rules file of yours MAY add to it, and its line wins.
 ## What you get
 
 **`add-a11y-tests`** generates dedicated accessibility tests with the shared
-codemod. Agents MUST review the preview, complete real fixtures for cases needing
-review and run directory coverage with the rendered audits. A second application
-MUST leave the tests unchanged.
+codemod. Agents MUST compare the real runner's file list with complete codemod
+discovery. Agents MUST review generated fixtures and run the rendered audits.
+A second application MUST leave the tests unchanged.
 
 **`writing-style`** tidies every line a person reads: chat, comments, commits,
 PRs, docs, UI copy. It asks for plain words, the answer first and one idea per
@@ -227,7 +249,7 @@ what the PR does.
 
 **`implement-ticket`** carries a Jira ticket through the repo's checkout and
 shipping rules. It MUST write the plan to `specs/` first and use a worktree and
-checked PR. It makes the smallest change and commits each step with the ticket
+an immediately merged PR. It makes the smallest change and commits each step with the ticket
 key. A completion status MUST wait for the merge and verified delivery.
 
 **`specs`** keeps one spec per feature in `specs/<feature>.md`, written before
@@ -282,7 +304,7 @@ Each agent proves its findings and fixes the safe ones, one commit each. The
 main agent checks each commit as soon as its report lands and picks it onto the
 audit branch, so a slow angle holds up no fix. Then it runs the checks, a
 build and the app itself, and has a fresh reviewer read the diff. It opens the
-PR and merges it when CI is green. Migrations, product calls and anything touching money or
+PR and immediately requests merge, then verifies main CI. Migrations, product calls and anything touching money or
 keys go in `TODO.md` with the reason.
 
 **`git-worktrees`** puts isolated work in its own folder, and your

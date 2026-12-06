@@ -5,11 +5,13 @@
 - **Skill** `add-a11y-tests`.
 - **What it gives** previews and applies the released accessibility codemod,
   then completes real fixtures for cases requiring review.
-- **Checks** verifies independent awaited audits, complete directory discovery
-  and an unchanged second application. Browser contrast and native audits retain
-  their own validation requirements.
+- **Checks** compares the real runner's authored test files with codemod discovery.
+  Missing files block acceptance even when discovery exits 0. Independent awaited
+  audits and an unchanged second application remain required.
+- **Platforms** browser contrast and native audits retain their own checks.
 
 Spec: [add-a11y-tests](../specs/add-a11y-tests.md).
+Inventory checks: [authored suites](../specs/a11y-suite-inventory.md).
 
 Skills for a coding agent. Each skill is a folder in `skills/` with a `SKILL.md`. The agent reads it when a request matches the skill's description.
 
@@ -303,10 +305,20 @@ Spec: [session-end](../specs/session-end.md).
 
 ## Install
 
-- **What it gives** one clone linked into each agent on the machine. An edit reaches all of them at once, and a `git pull` links new skills by itself.
+- **What it gives** one clone linked into supported local agents. OpenCode reads common `.agents/skills` links and gets a managed instructions block in its config directory. A `git pull` links new skills through the installed hook.
 - **Where** `install.sh` on macOS and Linux, `install.ps1` on Windows.
+- **Scoped setup** `--context-only` or `-ContextOnly` changes skills and rules only. It preserves hooks, permissions, MCP settings and installed tools.
+- **Limits** cloud chats need their own account or project setup. The [loading map](agent-context.md) distinguishes these sessions from local clients.
 
 Spec: [install](../specs/install.md), [install-auto-link](../specs/install-auto-link.md).
+
+## Context discovery
+
+- **What it gives** agents locate workspace conventions and scoped repo rules before acting. They load skill descriptions first, then only required bodies and references.
+- **Remote sessions** `skills/index.json` lists shared and repo skill metadata. CI rejects drift after a source edit; `mise run skill-catalog` refreshes it.
+- **Delegation** each brief carries its repository, applicable instructions and required skills. It does not assume the subagent inherited the parent session.
+
+Spec: [agent-instructions](../specs/agent-instructions.md).
 
 ## Agent hooks
 
@@ -335,7 +347,7 @@ Spec: [feature-queue](../specs/feature-queue.md).
 ## Workflow and code rules
 
 - **What it gives** every change MUST use a PR with passing checks on its current head and required reviews. Agents verify main checks and actual delivery before reporting completion. Specs, progress reports and one script for remaining user steps keep the work visible.
-- **Where** `workflow.instructions.md` and `code.instructions.md`, which `install.sh` links into `~/.agents/` and the VS Code prompts folder and wires into `CLAUDE.md` and the Codex and Kimi `AGENTS.md`. `ship-change`, `feature-queue` and `mcp-setup` hold the rules of one job each.
-- **Limits** each line loads on every turn, so it costs tokens. A private rules file MAY add lines, and its line wins.
+- **Where** `workflow.instructions.md` and `code.instructions.md`. The installer links them into `.agents` and VS Code prompts. It wires Claude Code's `CLAUDE.md` and the Codex, Kimi Code and OpenCode `AGENTS.md` files. `ship-change`, `feature-queue` and `mcp-setup` hold the rules of one job each.
+- **Limits** loaded instructions consume context. A private rules file MAY add lines within the client's instruction priority. Cloud account setup remains separate.
 
 Spec: [move-from-private](../specs/move-from-private.md).

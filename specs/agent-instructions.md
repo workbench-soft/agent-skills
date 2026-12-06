@@ -6,7 +6,7 @@ The shared rules every agent follows: specs, docs, the ship flow and TODO.md.
 
 ## User flows
 
-- **Any change** goes through a worktree, a PR with a changelog entry and a merge on green CI.
+- **Any change** goes through a worktree, a PR with a changelog entry and an immediate guarded merge request.
 - **Left over** goes to `TODO.md` in English.
 - **Audit** app-audit reviews a whole app and fixes what it finds.
 - **Updates** app-update adds in-app updates from GitHub releases.
@@ -17,9 +17,46 @@ Each entry below names the files it changed.
 
 ## Limits
 
-None written down yet.
+Native clients load different instruction files and skill directories. The
+shared rules direct discovery but do not override the client's own instruction
+priority. Account skills and cloud project instructions need separate setup.
 
 ## Changes
+
+### 2026-12-06 - Browser and device acceptance follows main-first merge
+
+- **Merge timing** agents MUST attempt a guarded PR merge immediately after
+  implementation, without awaiting optional browser, emulator, screen-reader or
+  physical-device acceptance. Do not silently treat these as branch-CI gates.
+- **Verification** browser and device acceptance MUST still be performed after
+  merge before release claims, and required release gates MUST stay enforced.
+- **Track pending** label unverified work clearly and disclose unavailable
+  device, login or runner checks. Never claim full acceptance without evidence.
+- **Regression guard** the shared workflow MUST have a test that rejects a
+  reintroduced browser/device-before-merge instruction.
+
+### 2026-12-06 Immediate main-first merge for all organization agents
+
+- **Policy** every agent MUST request PR merge immediately after the change is
+  ready, without waiting for optional PR checks, review or CI results.
+- **Protections** GitHub-enforced required checks, reviews and rules MUST NOT
+  be bypassed. A rejected merge MUST report the exact blocker.
+- **After merge** main Checks, AutoHeal, release and real-run verification MUST
+  continue. Failures MUST receive an immediate follow-up fix.
+- **Precedence** this entry MUST supersede the 2026-12-05 pre-merge CI policy
+  for Workbench Soft; the older entry MUST remain as history.
+
+### 2026-12-05 Load the applicable workspace and repository context
+
+- **Why** a skill listing alone does not expose workspace conventions or nested
+  repository rules. Loading each skill body wastes the context window.
+- **Changes** `code.instructions.md` adds a short context discovery sequence.
+  Agents locate shared conventions, repository instructions and matching skills.
+  Supporting references load only when needed. Delegation carries scope paths.
+- **Compatibility** `CLAUDE.md` imports the repo's `AGENTS.md`. OpenCode gets the
+  same global rules through its managed instructions file.
+- **Docs** the installer spec, README and product map distinguish local clients
+  from account-enabled ChatGPT and Claude sessions.
 
 ### 2026-12-05 Verify every PR before merge and every release after it
 

@@ -7,7 +7,6 @@
     "test:accessibility": "wbs-a11y check dom skills/voice-test/ui && wbs-a11y check browser a11y && node a11y/prepare-browser.ts && vitest run -c vitest.a11y.config.ts"
   },
   "devDependencies": {
-    "@awesome.me/webawesome": "3.14.0",
     "@axe-core/playwright": "4.14.1",
     "@types/node": "24.19.4",
     "@workbench-soft/accessibility-checks": "file:vendor/workbench-soft-accessibility-checks-0.1.7.tgz",

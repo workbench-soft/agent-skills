@@ -6,3 +6,7 @@
 *.cmd text eol=crlf
 .githooks/* text eol=lf
 vendor/*.tgz -text
+CHANGELOG.md merge=union
+TODO.md merge=union
+docs/features.md merge=union
+docs/user-flows.md merge=union

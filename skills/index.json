@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "shared": [
+    {
+      "name": "add-a11y-tests",
+      "description": "Use to generate accessibility tests with the shared codemod: \"add a11y tests\", \"apply the accessibility codemod\", \"добавь тесты доступности\", \"примени кодмод\". Compares runner and codemod inventories, previews and applies wbs-a11y, completes real fixtures, checks repeatability and keeps directory coverage in CI.",
+      "path": "skills/add-a11y-tests/SKILL.md"
+    },
+    {
+      "name": "address-comments",
+      "description": "Use when the user asks to address, fix or resolve the review comments on a pull request, in any language: \"address the comments\", \"fix the PR feedback\", a PR link plus \"comments\", \"поправь по комментам\". Each thread gets one small commit and a reply with its SHA and one sentence on the fix. The PR description gets updated when a fix changes what the PR does.",
+      "path": "skills/address-comments/SKILL.md"
+    },
+    {
+      "name": "ads-setup",
+      "description": "Use when the user asks to add ads, set up AdSense or AdMob, add ads.txt or app-ads.txt, the consent message, ad unit IDs, or the Play Console ads and data safety answers, in any language: \"set up ads\", \"подключи рекламу\", \"настрой AdSense\", \"добавь AdMob\". Checks ad policy, picks AdSense for sites and AdMob for Android, goes through the dashboards with the user logged in, wires the IDs with test ads in debug, writes TODO.md.",
+      "path": "skills/ads-setup/SKILL.md"
+    },
+    {
+      "name": "app-audit",
+      "description": "Use for an audit of a whole app, site or repo rather than one PR, in any language: \"audit the app\", \"what can be improved\", \"review the codebase from different angles\", \"проверь приложение\", \"что можно улучшить\". Starts one subagent per lens (bugs, security, architecture, libraries, performance, UX, legal, SEO) in its own worktree. Each proves findings and commits safe fixes. The main agent cherry-picks, verifies, merges the PR and writes TODO.md.",
+      "path": "skills/app-audit/SKILL.md"
+    },
+    {
+      "name": "app-update",
+      "description": "Use when an app installed outside a store (APK from GitHub releases, sideloaded build, desktop installer) needs in-app updates added, fixed or checked: \"add auto update\", \"check for updates button\", \"добавь автообновление\". Adds a check at launch and on resume, a Settings button, a download bar with progress and cancel, and a notification. Keeps it all out of the Google Play build, checks the bundle, tests on the device.",
+      "path": "skills/app-update/SKILL.md"
+    },
+    {
+      "name": "architecture",
+      "description": "Use when the architecture of an app, monorepo or web platform needs designing, restructuring or reviewing, in any language: \"design the architecture\", \"where does this package go\", \"split into micro frontends\", \"спроектируй архитектуру\", \"как разложить пакеты\". Monorepo tooling goes to the monorepo skill. Picks the smallest shape, layers packages that import downward, enforces rules with lint or CI, writes docs/architecture.md and scaffolds the skeleton.",
+      "path": "skills/architecture/SKILL.md"
+    },
+    {
+      "name": "create-pr",
+      "description": "Use when the user asks to open, create or update a pull request or write its description, in any repository: \"open a PR\", \"write the PR body\", \"сделай PR\". Writes a short body: problem, before and now, how to review it with the entry point, reading order and a map of what calls what, how the agent did it, a step by step log, related PRs, mermaid flows, data changes, commands, reused code and packages. Then creates or updates the PR with gh.",
+      "path": "skills/create-pr/SKILL.md"
+    },
+    {
+      "name": "demo-media",
+      "description": "Use when someone wants screenshots, a screen recording, a demo video or a GIF of the app, or media in the README: \"take screenshots for the README\", \"record a demo video\", \"сними скриншоты\", \"запиши видео для демо\". Writes made-up demo data, runs the app on web, desktop, emulator or phone, captures each screen, checks frames for private data, saves to docs/screenshots/ and leaves demo/shots.json for the next run.",
+      "path": "skills/demo-media/SKILL.md"
+    },
+    {
+      "name": "domain-check",
+      "description": "Use when someone wants a name for a business, brand, app or site, or to know if a name or domain is free: \"find a free domain\", \"is this name taken\", \"check the trade mark\", \"придумай название\", \"проверь свободен ли домен\". Suggests names, then a script checks .com, .com.au and .au, the Australian Business Register and IP Australia trade marks. Answers with a table of free, risky and taken names and its picks.",
+      "path": "skills/domain-check/SKILL.md"
+    },
+    {
+      "name": "e2e-walk",
+      "description": "Use when someone wants the app tested end to end by hand, the way a user would: \"walk through the main flows\", \"smoke test the release\", \"пройдись по основным сценариям\", \"протестируй релиз\". Installs the newest release on an emulator or phone, or opens the web build or desktop installer, and walks each flow from the docs. Skips every delete, reset, sign-out and send. Reports pass or fail per flow with screenshots, keeps e2e/flows.json, bugs go to TODO.md.",
+      "path": "skills/e2e-walk/SKILL.md"
+    },
+    {
+      "name": "feature-queue",
+      "description": "Use in a git repo before any change and after it ships. Also on \"queue it\", \"what are the other sessions doing\", \"поставь в очередь\", \"кто ещё работает над приложением\". Each session claims its files on this PC, waits when claims overlap, and uses a worktree and PR. Claims stay until the PR merges or closes.",
+      "path": "skills/feature-queue/SKILL.md"
+    },
+    {
+      "name": "git-worktrees",
+      "description": "Use when work needs its own checkout, and again once it is finished: \"make a worktree\", \"clean up the worktrees\", \"remove the branch\", \"сделай ворктри\", \"удали ворктри\". Ship, implement-ticket, app-audit and review call it. Creates a worktree beside the repo off the latest default branch with its local files, trust and dependencies. After the merge removes the worktree, folder and branch, local and remote, and sweeps other finished ones.",
+      "path": "skills/git-worktrees/SKILL.md"
+    },
+    {
+      "name": "guide-on-site",
+      "description": "Use for any task on a site, console or form, such as Google Play Console, AdMob, Cloudflare or a sign-up form, and when the person must log in or pay there: \"do it in Play Console\", \"I am logged in, go on\", \"сделай на сайте\", \"я залогинился, дальше\". Opens each page in the person's Chrome unasked, presses each consent, permission and Save button, fills known fields, stops only for a login, CAPTCHA, secret or payment, checks the result, closes its tabs.",
+      "path": "skills/guide-on-site/SKILL.md"
+    },
+    {
+      "name": "hung-process",
+      "description": "Use when a command hangs or something blocks the next run on the Windows PC: no output for 5 minutes, a busy port, EADDRINUSE, EBUSY, a file lock, a Gradle daemon, taskkill Access is denied, a stuck CI runner. Also on \"kill it\", \"the port is taken\", \"процесс завис\", \"порт занят\". Finds the dev tool holding the port or lock, ends only safe process trees, reruns the step, gives an elevated command when needed, logs a repeat to TODO.md.",
+      "path": "skills/hung-process/SKILL.md"
+    },
+    {
+      "name": "icon-styles",
+      "description": "Use when someone wants an icon, a logo mark or an app icon, or icon options in different styles: \"make an app icon\", \"design a logo\", \"придумай иконку\", \"нарисуй иконки в разных стилях\". Draws 10 SVGs in styles that fit the app, readable at 16 px, and shows a picker on light and dark. The person picks one or asks for a redo. A script then makes the PNG sizes, the .ico and the Android, iOS, Expo and PWA sets and wires them in.",
+      "path": "skills/icon-styles/SKILL.md"
+    },
+    {
+      "name": "implement-ticket",
+      "description": "Use when there is a ticket to do or pick up, in any language: \"do PROJ-123\", \"implement this ticket\", \"сделай тикет\", a Jira link plus \"do it\". Reads the ticket, writes the plan to specs/, follows the repo checkout rules, makes the smallest clean change, updates the docs, commits each step with the ticket key, and moves the ticket to the matching status.",
+      "path": "skills/implement-ticket/SKILL.md"
+    },
+    {
+      "name": "javascript",
+      "description": "Use when JavaScript or TypeScript is written, sped up or reviewed: \"make it faster\", \"why is this page slow\", \"the bundle is too big\", \"ускорь код\", \"почему страница тормозит\". Works out where the code runs, then cuts round trips, bundle size and main thread work: parallel awaits, lazy heavy imports, Map lookups, no request data in module scope. Each review finding gives the rule, the line and its cost.",
+      "path": "skills/javascript/SKILL.md"
+    },
+    {
+      "name": "launch",
+      "description": "Use when the user asks to launch a site or app end to end, or do search, ads and Google Play in one go: \"launch the site\", \"take it live\", \"запусти сайт и приложение\", \"сделай SEO, рекламу и гугл плей\". Asks once for the facts, runs seo-setup, ads-setup and play-release in order, tracks what waits on Google review, writes TODO.md and ends with a table of each service, its state and next step.",
+      "path": "skills/launch/SKILL.md"
+    },
+    {
+      "name": "legal-check",
+      "description": "Use when someone wants the legal risks of an app, site, repo or idea checked: \"is this legal\", \"license check\", \"do I need a privacy policy\", \"trade mark risk\", \"проверь юридические риски\", \"проверь лицензии\". A script scans licenses, data SDKs, permissions and missing legal pages, then each risk area gets walked: name, assets, privacy, store and ad policy, markets. Writes docs/legal-risks.md, fixes the safe ones in a PR, the rest goes to TODO.md.",
+      "path": "skills/legal-check/SKILL.md"
+    },
+    {
+      "name": "lyrics",
+      "description": "Use before writing, editing or checking song lyrics or a poem to be sung, in any language and genre: \"write lyrics\", \"write a song about\", \"fix these lyrics\", \"напиши текст песни\", \"сочини песню\", \"проверь текст песни\". Plans an intricate plot with a twist, writes in a set metre with perfect rhymes and real native phrases, then checks language, rhyme, rhythm and plot on every line in passes until a full pass is clean. Writes the text only; audio goes to suno-song.",
+      "path": "skills/lyrics/SKILL.md"
+    },
+    {
+      "name": "marketing",
+      "description": "Use when the user asks to market or promote a site or app, get first users, post on Reddit, Hacker News or Product Hunt, pitch journalists, or plan a promotion budget: \"promote the app\", \"get users\", \"сделай маркетинг\", \"запости на реддит\". Starts from the budget, writes the message and a launch calendar, signs up and posts in the browser with the user logged in, replies to comments, leaves a plan file and TODO.md.",
+      "path": "skills/marketing/SKILL.md"
+    },
+    {
+      "name": "mcp-setup",
+      "description": "Use when an MCP server needs adding, installing, fixing or moving: \"add the MCP server\", \"connect the GitHub MCP\", \"the MCP is not connected\", \"подключи MCP\", \"добавь MCP сервер\". Adds it at user scope to Claude Code and Claude Desktop, copies it to Codex and Kimi, runs Python servers through uvx and npm ones through npx, keeps tokens in the user config, and counts it added only once it shows connected and a real tool call returns data.",
+      "path": "skills/mcp-setup/SKILL.md"
+    },
+    {
+      "name": "mise",
+      "description": "Use before running any shell command in a repo: tests, builds, linters, dev servers, scripts, one-off CLIs via npx, uvx or pipx, installing or pinning a tool. Also on \"run it through mise\", \"install node\", \"pin the version\", \"поставь инструмент\". Runs tasks with `mise run`, other commands with `mise x --` so pinned versions and env apply, and adds tools with `mise use` instead of brew, winget or npm -g.",
+      "path": "skills/mise/SKILL.md"
+    },
+    {
+      "name": "monorepo",
+      "description": "Use when creating, merging into or restructuring a monorepo of web, mobile, backend or shared packages: \"set up a monorepo\", \"merge these repos\", \"set up pnpm workspaces, Nx or Turborepo\", \"сделай монорепо\", \"добавь мобилку и бекенд в монорепо\". Picks the task runner and workspaces, lays out apps and packages, shares one API contract, pins tools, sets up Expo and Docker, gives CI affected runs and a cache, and checks a generated app of each kind builds.",
+      "path": "skills/monorepo/SKILL.md"
+    },
+    {
+      "name": "one-pager",
+      "description": "Use before writing a text that describes something: a spec, design doc, plan, proposal, RFC or audit write-up. Also on \"write a one-pager\", \"distill this\", \"сделай ван пейджер\", \"сделай выжимку\", \"опиши подробно\". Writes the full text with every fact and open question first, then puts a one-screen distillation at the top under ## One-pager that adds no facts and changes with the text in the same commit.",
+      "path": "skills/one-pager/SKILL.md"
+    },
+    {
+      "name": "play-release",
+      "description": "Use when the user asks to publish an Android app on Google Play, upload an AAB, set up internal testing or testers, make an upload key, wrap a PWA with Bubblewrap, fix assetlinks.json, or upload from CI: \"put the app on Google Play\", \"выложи в гугл плей\", \"залей на интернал тест\". Builds a signed AAB with a new version code, keeps the key outside the repo, rolls out to internal testing, returns the tester link, writes TODO.md.",
+      "path": "skills/play-release/SKILL.md"
+    },
+    {
+      "name": "reddit-comments",
+      "description": "Use when someone wants Reddit threads to answer about their repo or product, with a draft comment for each: \"find threads to comment on\", \"draft reddit comments\", \"найди треды на реддите\", \"подготовь комменты\". Reads the repo for its practices, pulls hot threads through the Reddit MCP, keeps the ones a practice answers, writes a short human comment and types it into Chrome with Playwright. The person reads it and presses Comment.",
+      "path": "skills/reddit-comments/SKILL.md"
+    },
+    {
+      "name": "reset-history",
+      "description": "Use when the user asks to wipe or squash the whole git history into one fresh initial commit: \"reset the history\", \"squash everything into one commit\", \"сбрось историю\", \"сделай один начальный коммит\". Lists the branches, tags, releases, PRs and rules it touches, saves a bundle, builds one commit from the default branch and checks the files match, asks once, force pushes with a lease, restores branch rules, writes TODO.md for clones and forks.",
+      "path": "skills/reset-history/SKILL.md"
+    },
+    {
+      "name": "review",
+      "description": "Use only on an explicit request to review a pull request: \"review this PR\", \"code review\", \"review\" plus a PR link or PR number, or the same in another language.",
+      "path": "skills/review/SKILL.md"
+    },
+    {
+      "name": "reviewer",
+      "description": "The reviewer core that review and app-audit load at their lens step. Use when one of them sends you here, or on \"run the reviewer lenses\", \"запусти ревьюера по аспектам\". Picks the lenses for a diff or a repo, loads a skill for domain lenses such as legal or SEO, starts one subagent per lens and returns proven findings with file, line, proof and fix. Lenses include PR size and libraries over hand-written code.",
+      "path": "skills/reviewer/SKILL.md"
+    },
+    {
+      "name": "rewrite-repo",
+      "description": "Use when the user wants the whole repo rewritten or deeply refactored with the same behaviour: \"rewrite the repo\", \"rename the files and functions\", \"change the folder structure\", \"перепиши репозиторий\", \"измени структуру папок\". Records behaviour, plans a layout and rename map, modernises syntax and rewrites prose. Ships through an immediately merged PR and preserves history.",
+      "path": "skills/rewrite-repo/SKILL.md"
+    },
+    {
+      "name": "seo-setup",
+      "description": "Use when the user asks to set up SEO, get a site indexed, register it in Search Console or Bing, add Cloudflare Web Analytics, a sitemap, robots.txt, meta tags or structured data, or prepare for AdSense review: \"set up SEO\", \"настрой SEO\", \"зарегай сайт в гугле\". Finds where DNS sits, checks the live site and repo against a list, fixes the code, goes through the dashboards with the user logged in, writes TODO.md.",
+      "path": "skills/seo-setup/SKILL.md"
+    },
+    {
+      "name": "ship-change",
+      "description": "Use in a git repo once a change is planned, after specs, and again at commit, merge and cleanup. Also on \"ship it\", \"open the PR\", \"merge it\", \"залей\", \"смёржи\". Claims files, isolates edits, opens a PR, immediately requests a guarded merge without waiting for optional branch CI, then verifies main and the release.",
+      "path": "skills/ship-change/SKILL.md"
+    },
+    {
+      "name": "specs",
+      "description": "Use before the first edit of any change: a feature, a follow-up tweak, a refactor, a bug fix. Also on \"write a spec\", \"plan this feature\", \"напиши спеку\", \"спланируй фичу\". Decides whether a spec is needed: features yes, bug fixes only when they rework design, data or several modules. Keeps one specs/<feature>.md per feature, adds a dated entry or creates the file, and lands it in the first commit before the code.",
+      "path": "skills/specs/SKILL.md"
+    },
+    {
+      "name": "store-media",
+      "description": "Use when the screenshots, video, feature graphic or icon of an app need updating in Google Play, AdMob, AdSense, the site or elsewhere: \"upload the screenshots to Google Play\", \"change the icon everywhere\", \"залей скрины в гугл плей\", \"обнови иконку везде\". Takes media from docs/screenshots/ and design/icons/, makes each size, uploads in the browser with the person logged in, sends the listing for review itself, ends with a table of places and states.",
+      "path": "skills/store-media/SKILL.md"
+    },
+    {
+      "name": "translations",
+      "description": "Use before adding or changing any text a person sees in an app, site or tool: labels, buttons, errors, notifications, store listings, emails. Also on \"translate\", \"add a language\", \"check the translations\", \"переведи\", \"добавь перевод\". Each string goes through the repo's i18n into every shipped language in the same change, in each catalog's tone. Native and server text maps to keys. A test keeps the catalogs in sync.",
+      "path": "skills/translations/SKILL.md"
+    },
+    {
+      "name": "visible-work",
+      "description": "Use before writing or changing app code that does work after a tap, a voice command, a timer or a push: a search, a load, a stream, a sync, a save, playback. Also on \"show what is happening\", \"the app looks frozen\", \"the screen does not change\", \"покажи что происходит\", \"приложение молчит\". Each step shows on screen while it runs, a wait says what it waits for, the end shows the result or an error, and an action the person asked for finishes without a second tap.",
+      "path": "skills/visible-work/SKILL.md"
+    },
+    {
+      "name": "voice-test",
+      "description": "Use when someone wants to hear, compare or pick text to speech voices: \"play all the voices\", \"test the edge-tts voices\", \"which voice sounds best\", \"послушать все голоса\", \"выбрать голос\". A script plays each Microsoft neural voice from edge-tts with its number and name, in English, Russian and mixed lines, grouped by language and by women, men and children. Caches clips, prints each voice id and resumes from any number.",
+      "path": "skills/voice-test/SKILL.md"
+    },
+    {
+      "name": "writing-style",
+      "description": "Use before writing or editing any text a human reads: chat answers, comments, commit messages, PRs, reviews, docs, tickets, release notes, errors, UI copy. Also when asked to make text sound human or shorter: \"cut the AI tone\", \"say it shorter\", \"сделай текст человечнее\". Rules: plain words, answer first, one idea per sentence, bullets with the point in bold, no em dash, no \"never\" or \"nothing\", no AI filler, then a final cut pass.",
+      "path": "skills/writing-style/SKILL.md"
+    }
+  ],
+  "repository": [
+    {
+      "name": "add-skill",
+      "description": "Use in the agent-skills repo when the user asks to add a new shared skill, change or split one in skills/, move a section to a reference file, or fix a failing check. Writes the skill to the rules in AGENTS.md, runs the skill and prose checks and the temp home install, and relinks the skills on this machine.",
+      "path": ".agents/skills/add-skill/SKILL.md"
+    }
+  ]
+}

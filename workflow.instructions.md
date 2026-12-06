@@ -78,23 +78,25 @@ find and fix those docs unasked.
 ## Ship every change
 
 Each change to a git repo MUST ship through `ship-change` in a branch and PR.
-All applicable checks MUST pass on the current PR head before merging.
-Required reviews MUST stay enforced. Local success alone MUST NOT replace CI.
+The agent MUST request an immediate merge when the PR is ready, without waiting
+for optional branch CI or advisory reviews. Required GitHub protections MUST
+stay enforced. Post-merge CI MUST validate the delivered change.
 
 - **Safety** force push, `--no-verify` and `gh pr merge --admin` MUST NOT be
   used. Direct pushes to the default branch MUST NOT bypass the PR.
   Tests MUST NOT touch a shared or production environment.
-- **Checks** missing, failed, pending or cancelled checks MUST block merging.
-  A skipped job MUST have a documented scope that excludes the change.
-  A new commit MUST get fresh checks. The merge MUST guard the expected SHA.
+- **Checks** pending, missing, failed or cancelled optional PR checks MUST NOT
+  delay the merge request. The agent MUST NOT wait for CI on the PR branch.
+  GitHub-required reviews and checks MUST NOT be bypassed; a rejected merge
+  MUST report the exact blocker. The merge MUST guard the expected head SHA.
 - **Delivery** the agent MUST verify main checks and the release or deployment
   for the merged change. Local deployments MUST wait for those checks and
   MUST NOT compete with an active CI deployment.
   A run cancelled by documented concurrency MAY use verified newer main that
   contains the change. Failures MUST still be diagnosed and fixed.
-- **Risky builds** a change to a shrink or build setting, keep rules, native
-  code or a native package MUST pass a launch check on its release build
-  before the merge, since each push to `main` ships.
+- **Risky builds** a native or build-system change MUST receive targeted
+  validation where available, and its release launch gate MUST pass before
+  production publication. These checks MUST NOT delay a GitHub-permitted merge.
 - **Crash first** a crash in a published build MUST be fixed before other
   work, and the fix MUST add a check that catches that crash.
 
@@ -105,8 +107,8 @@ to `main` through `ship-change`.
 - **No question** the agent MUST start the session without asking, with the
   command, the error and what it found in the brief, then go on with its own
   task.
-- **Own change** a failure the agent's own change caused MUST get fixed in
-  that change instead.
+- **Own change** a failure caused by the agent's change MUST get an immediate
+  follow-up fix on `main` after merge, without waiting for optional branch CI.
 - **Once** a failure that a running session or an open PR already fixes MUST
   NOT get a second session.
 - **Tools** Claude Code MUST use `mcp__ccd_session__start_session`, or
@@ -139,15 +141,16 @@ that record points at a gone worktree, the app refuses each
 
 Each change MUST ship in this order:
 
-1. **Check** the agent MUST run local checks and wait for applicable PR checks
-   on the current head. Required browser and native checks MUST stay enabled.
-2. **Merge** the agent MUST preserve required reviews and guard the head SHA.
-3. **Deliver** the agent MUST verify main checks and the release result.
-   A site or console step MUST use the verified build when it needs one.
+1. **Prepare** the agent MUST implement a coherent change and open its PR.
+   Targeted local tests MAY run, but optional PR checks MUST NOT delay merging.
+2. **Merge now** the agent MUST request merge immediately with the expected
+   head SHA; GitHub-enforced protections MUST NOT be bypassed.
+3. **Verify** the agent MUST run or inspect main checks, release gates and
+   deployment for the merged revision. A blocked merge MUST name the exact rule.
 4. **Exercise** the agent MUST inspect the delivered app or artifact and run
    its smoke check. A required phone check MUST use that build.
-5. **Repair** a failure found after merging MUST get a new checked PR.
-   The task MUST stay active until delivery succeeds or a real blocker remains.
+5. **Repair** a failed check or release MUST get a prompt follow-up PR that
+   merges under the same policy. Work MUST continue until delivery is verified.
 
 ## Emails
 
@@ -368,7 +371,9 @@ The agent MUST also keep to these:
 
 - **Manual checks** optional device checks MUST NOT go in `TODO.md`.
   A PR awaiting optional checks SHOULD carry the `untested` label for batch
-  testing. Required browser, emulator and device checks MUST pass before merge.
+  testing. Browser, emulator, screen-reader and physical-device acceptance MUST
+  follow an immediate GitHub-permitted merge. Required release checks MUST still
+  pass before production publication; unavailable acceptance MUST be reported.
 - **Clean on touch** an agent that opens `TODO.md` MUST delete each line that
   breaks "Only a change", and move each line to its category, in the same
   change, even one it didn't write.

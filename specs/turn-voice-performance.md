@@ -18,3 +18,5 @@ The separate `taskTitle()` lookup still reads the full transcript. These
 numbers apply only to outcome-tail extraction: on a 32 MiB warm fixture,
 three alternating runs took a median 40.65 ms (32.48–82.09) before and
 3.35 ms (0.29–3.67) after. The extraction reads at most 196,611 bytes.
+
+Non-regular files are ignored; cleanup errors cannot prevent the completion cue.

@@ -9,6 +9,11 @@
     "skipLibCheck": true,
     "types": ["node", "vitest"]
   },
-  "include": ["a11y/**/*.ts", "vitest.a11y.config.ts", "skills/voice-test/ui/*.ts"],
+  "include": [
+    "a11y/**/*.ts",
+    "vitest.a11y.config.ts",
+    "skills/voice-test/ui/*.ts",
+    "skills/voice-test/backend/*.ts"
+  ],
   "exclude": ["skills/voice-test/ui/server.test.ts"]
 }
