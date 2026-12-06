@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Turn voice** outcome selection reads a bounded transcript suffix while preserving Unicode and the final marker. Task-title lookup remains separate.
+
 - **Main-first acceptance regression** shared agent instructions and a focused test now require immediate merge before optional browser, screen-reader, emulator or physical-device acceptance, preserving production gates and truthful verification.
 
 - **Main-first skill consistency** app-audit, implement-ticket and rewrite-repo MUST request guarded merge immediately without waiting for optional PR checks. Main validation and repair MUST follow; GitHub-required restrictions remain binding.

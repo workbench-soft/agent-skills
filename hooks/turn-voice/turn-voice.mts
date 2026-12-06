@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { audioPlaying, onCall } from "./call.mts";
 import { type Clip, clip, fetchAll } from "./fetch.mts";
 import { cueWav, trim } from "./sound.mts";
+import { tail } from "./transcript.mts";
 import { agentName, cyrillic, fromMarker, lead, runs, taskTitle, type Outcome } from "./voice.mts";
 
 const hash = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 16).toUpperCase();
@@ -39,18 +40,6 @@ function seenRecently(key: string): boolean {
     if (age(file) < 30000) return true;
     touch(file);
     return false;
-  }
-}
-
-// Older hosts send only the transcript path, so its last assistant entry holds the marker.
-function tail(path: unknown, from = '"type":"assistant"'): string {
-  if (typeof path !== "string") return "";
-  try {
-    const text = fs.readFileSync(path, "utf8").slice(-65536);
-    const i = text.lastIndexOf(from);
-    return i >= 0 ? text.slice(i) : text;
-  } catch {
-    return "";
   }
 }
 
