@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **voice-test search** the search field uses its visible label for screen readers and voice control. Keyboard opening and both themes have independent browser regression tests.
+
 - **Turn voice** outcome selection reads a bounded transcript suffix while preserving Unicode and the final marker. Task-title lookup remains separate.
 
 - **Main-first acceptance regression** shared agent instructions and a focused test now require immediate merge before optional browser, screen-reader, emulator or physical-device acceptance, preserving production gates and truthful verification.
