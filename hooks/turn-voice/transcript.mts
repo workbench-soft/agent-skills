@@ -9,7 +9,9 @@ export function tail(path: unknown, from = '"type":"assistant"'): string {
   if (typeof path !== "string") return "";
   let file: number | undefined;
   try {
-    file = fs.openSync(path, "r");
+    // Opening a FIFO in blocking mode waits for a writer before fstat can reject it.
+    const flags = process.platform === "win32" ? "r" : fs.constants.O_RDONLY | fs.constants.O_NONBLOCK;
+    file = fs.openSync(path, flags);
     const stat = fs.fstatSync(file);
     if (!stat.isFile()) return "";
     const size = stat.size;
