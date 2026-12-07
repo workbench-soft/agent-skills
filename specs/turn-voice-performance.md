@@ -25,8 +25,8 @@ Non-regular files are ignored; cleanup errors cannot prevent the completion cue.
 Search complete JSONL records backwards in 64 KiB blocks, stopping at the
 latest valid string `customTitle`. Keep earlier titles reachable even when
 far from the end. Preserve empty titles, malformed records, UTF-8, CRLF,
-missing final newlines and records larger than a block. Do not read the
-whole file or decode unrelated records at once; temporary storage scales
+missing final newlines and records larger than a block. Do not load the
+whole file into memory or decode unrelated records at once; temporary storage scales
 with the longest record encountered, not the transcript length. Keep the
 existing title cleaning and session-title fallback. Windows is unchanged.
 
@@ -37,10 +37,8 @@ record cases. The measurement covers lookup only, not speech or agent latency.
 On Linux with Node 22.16, using the same 32 MiB JSONL fixture and seven
 alternating measurements after two warmups, the median lookup times were:
 
-| Title location | Previous | Reverse |
-| -------------- | -------- | ------- |
-| Recent         | 48.80 ms | 0.18 ms |
-| At the start   | 49.67 ms | 12.60 ms |
-| Missing        | 50.14 ms | 11.88 ms |
+Recent title: 48.80 ms before, 0.18 ms after. A title at the start:
+49.67 ms before, 12.60 ms after. Missing title: 50.14 ms before,
+11.88 ms after.
 
 These are synthetic lookup timings, not end-to-end macOS measurements.
