@@ -9,6 +9,7 @@ on:
 # A PR from a fork gets a read-only token.
 permissions:
   contents: read
+  actions: read
 
 # A newer push to the same branch or PR cancels this run on GitHub's side.
 # The local-ci page cancels the runs GitHub leaves, such as those of a merged PR.
@@ -28,11 +29,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       # mise.toml pins the tools.
       - name: Install the pinned tools
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
 
+      - uses: workbench-soft/ci/actions/source-lines@main
       - name: Lint and format check every language
         run: mise run lint
 
