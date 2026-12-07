@@ -6,6 +6,8 @@
 
 - **voice-test checks** register the empty-search browser checks as independent suites for both themes, preserving the accessibility gate.
 
+- **Turn voice** ignore named pipes in transcript lookups on POSIX, so a missing writer cannot stall the completion cue.
+
 - **Turn voice on macOS** session-title lookup searches the transcript backwards in blocks instead of decoding the whole file, while still finding older titles and ignoring malformed records.
 
 - **Turn voice on macOS** repeated uncached speech clips share one fetch job without changing playback order.
