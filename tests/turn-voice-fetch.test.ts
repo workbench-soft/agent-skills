@@ -19,20 +19,20 @@ function verifyUniqueClips(): void {
     writeFileSync(python, launcher);
     chmodSync(python, 0o755);
     const batchLines = [
-      "import { readFileSync, writeFileSync } from \"node:fs\";",
-      "const jobs = JSON.parse(readFileSync(process.argv[2], \"utf8\"));",
+      `import { readFileSync, writeFileSync } from "node:fs";`,
+      `const jobs = JSON.parse(readFileSync(process.argv[2], "utf8"));`,
       `writeFileSync(${JSON.stringify(payload)}, JSON.stringify(jobs));`,
-      "for (const job of jobs) if (job.text !== \"fallback\") writeFileSync(job.out, job.text);",
+      `for (const job of jobs) if (job.text !== "fallback") writeFileSync(job.out, job.text);`,
       "",
     ];
     writeFileSync(batch, batchLines.join("\n"));
     const ttsLines = [
       `#!${python}`,
-      "import { appendFileSync, writeFileSync } from \"node:fs\";",
+      `import { appendFileSync, writeFileSync } from "node:fs";`,
       "const args = process.argv;",
-      "const text = args[args.indexOf(\"--text\") + 1];",
+      `const text = args[args.indexOf("--text") + 1];`,
       `appendFileSync(${JSON.stringify(fallback)}, text + "\\n");`,
-      "writeFileSync(args[args.indexOf(\"--write-media\") + 1], text);",
+      `writeFileSync(args[args.indexOf("--write-media") + 1], text);`,
       "",
     ];
     writeFileSync(tts, ttsLines.join("\n"));
@@ -43,11 +43,13 @@ function verifyUniqueClips(): void {
     const original = clips.map((item) => item.file);
     const logs: string[] = [];
     assert.equal(fetchAll(clips, tts, (line) => logs.push(line)), true);
-    assert.deepEqual(JSON.parse(readFileSync(payload, "utf8")), [
+    const expectedJobs = [
       { text: "repeat", voice: "voice-a", pitch: "+0Hz", rate: "+0%", out: first.file },
       { text: "fallback", voice: "voice-a", pitch: "+0Hz", rate: "+0%", out: missed.file },
       { text: "repeat", voice: "voice-b", pitch: "+5Hz", rate: "+30%", out: different.file },
-    ]);
+    ];
+    const actualJobs: unknown = JSON.parse(readFileSync(payload, "utf8"));
+    assert.deepEqual(actualJobs, expectedJobs);
     assert.deepEqual(clips.map((item) => item.file), original);
     const actualTexts = clips.map((item) => readFileSync(item.file, "utf8"));
     const expectedTexts = clips.map((item) => item.text);
