@@ -15,22 +15,27 @@ function verifyUniqueClips(): void {
     const payload = join(folder, "payload.json");
     const fallback = join(folder, "fallback.txt");
     const tts = join(folder, "tts.mjs");
-    writeFileSync(python, `#!/bin/sh\nexec ${quote(process.execPath)} ${quote(batch)} "$3"\n`);
+    const launcher = `#!/bin/sh\nexec ${quote(process.execPath)} ${quote(batch)} "$3"\n`;
+    writeFileSync(python, launcher);
     chmodSync(python, 0o755);
-    writeFileSync(
-      batch,
-      `import { readFileSync, writeFileSync } from "node:fs";\n` +
-        `const jobs = JSON.parse(readFileSync(process.argv[2], "utf8"));\n` +
-        `writeFileSync(${JSON.stringify(payload)}, JSON.stringify(jobs));\n` +
-        `for (const job of jobs) if (job.text !== "fallback") writeFileSync(job.out, job.text);\n`,
-    );
-    writeFileSync(
-      tts,
-      `#!${python}\nimport { appendFileSync, writeFileSync } from "node:fs";\n` +
-        `const args = process.argv;\nconst text = args[args.indexOf("--text") + 1];\n` +
-        `appendFileSync(${JSON.stringify(fallback)}, text + "\\n");\n` +
-        `writeFileSync(args[args.indexOf("--write-media") + 1], text);\n`,
-    );
+    const batchLines = [
+      "import { readFileSync, writeFileSync } from \"node:fs\";",
+      "const jobs = JSON.parse(readFileSync(process.argv[2], \"utf8\"));",
+      `writeFileSync(${JSON.stringify(payload)}, JSON.stringify(jobs));`,
+      "for (const job of jobs) if (job.text !== \"fallback\") writeFileSync(job.out, job.text);",
+      "",
+    ];
+    writeFileSync(batch, batchLines.join("\n"));
+    const ttsLines = [
+      `#!${python}`,
+      "import { appendFileSync, writeFileSync } from \"node:fs\";",
+      "const args = process.argv;",
+      "const text = args[args.indexOf(\"--text\") + 1];",
+      `appendFileSync(${JSON.stringify(fallback)}, text + "\\n");`,
+      "writeFileSync(args[args.indexOf(\"--write-media\") + 1], text);",
+      "",
+    ];
+    writeFileSync(tts, ttsLines.join("\n"));
     const first = clip(folder, "repeat", "voice-a");
     const different = clip(folder, "repeat", "voice-b", "+5Hz", "+30%");
     const missed = clip(folder, "fallback", "voice-a");
@@ -44,10 +49,9 @@ function verifyUniqueClips(): void {
       { text: "repeat", voice: "voice-b", pitch: "+5Hz", rate: "+30%", out: different.file },
     ]);
     assert.deepEqual(clips.map((item) => item.file), original);
-    assert.deepEqual(
-      clips.map((item) => readFileSync(item.file, "utf8")),
-      clips.map((item) => item.text),
-    );
+    const actualTexts = clips.map((item) => readFileSync(item.file, "utf8"));
+    const expectedTexts = clips.map((item) => item.text);
+    assert.deepEqual(actualTexts, expectedTexts);
     assert.equal(readFileSync(fallback, "utf8"), "fallback\n");
     assert.match(logs[0], /fetched 3 clips/);
   } finally {
@@ -55,4 +59,5 @@ function verifyUniqueClips(): void {
   }
 }
 
-test("fetch unique clips with fallback", { skip: process.platform === "win32" }, verifyUniqueClips);
+const options = { skip: process.platform === "win32" };
+test("fetch unique clips with fallback", options, verifyUniqueClips);
