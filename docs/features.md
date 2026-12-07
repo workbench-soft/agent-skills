@@ -298,6 +298,7 @@ Spec: [reddit-comments](../specs/reddit-comments.md).
 - **Pitch** `hooks\turn-voice\install.ps1 -RuPitch -10 -EnPitch 5` moves each voice up or down in Hz. The root `install.ps1` takes no pitch, and its rerun keeps the one set here. A Mac takes `node hooks/turn-voice/install-mac.mts --ru-pitch -10 --en-pitch 5`.
 - **Speed** the voice reads 30% faster than its own pace. `install.ps1 -Rate 50` or `install-mac.mts --rate 50` changes it, and a rerun keeps it. A phrase gets all its clips in one `edge-tts` process. On macOS, identical uncached clips share a fetch job while each occurrence still plays.
 - **Title lookup** on macOS the hook searches the transcript in reverse blocks, preserving older titles without loading the whole file at once.
+- **Transcript input** on macOS the hook ignores named pipes without waiting for a writer.
 - **Updates** a `git pull` brings the new hook. On Windows it rebuilds `turn-voice.exe` when its sources changed, with the voices kept.
 - **On a call** while an app holds the microphone, such as Zoom, Google Meet or Farnear, only the cue plays. Windows reads it from the privacy keys in the registry, a Mac from Core Audio. `TURN_VOICE_MEETING=1` or `0` forces it.
 - **Other audio** while another app plays sound, such as a song, a film or a meeting with the microphone off, only the cue plays. Windows reads the Core Audio session meters, a Mac asks Core Audio which processes play. `TURN_VOICE_PLAYING=1` or `0` forces it.
