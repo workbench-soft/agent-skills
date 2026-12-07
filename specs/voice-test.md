@@ -154,3 +154,10 @@
 - **Changes** the last selected group remains pressed and keyboard focusable with `aria-disabled="true"` and a dashed border. Selecting another group restores the action. Enter and Space on the unavailable button leave settings and requests unchanged.
 - **Checks** keyboard regression and accessibility audits in both themes.
 - **Docs** `docs/features.md`, `CHANGELOG.md`.
+
+### 2026-12-07 empty voice search announcements
+
+- **Why** typing a search with no matches changes the list without announcing the empty result to a screen reader. Focus remains in the search field.
+- **Changes** keep the existing empty-result message in a persistent polite status region, outside the replaced checkbox results. Clear it when matches return. Preserve focus and the existing visible text.
+- **Checks** search for an unmatched voice and restore results in both themes; verify the status region persists, the search retains focus and the page passes accessibility checks.
+- **Docs** `docs/features.md`, `CHANGELOG.md`.
