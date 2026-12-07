@@ -19,7 +19,8 @@ export function transcriptTitle(path: string): string | undefined {
   let file: number | undefined;
   try {
     // Opening a FIFO in blocking mode waits for a writer before fstat can reject it.
-    const flags = process.platform === "win32" ? "r" : fs.constants.O_RDONLY | fs.constants.O_NONBLOCK;
+    const { O_RDONLY, O_NONBLOCK } = fs.constants;
+    const flags = process.platform === "win32" ? "r" : O_RDONLY | O_NONBLOCK;
     file = fs.openSync(path, flags);
     const stat = fs.fstatSync(file);
     if (!stat.isFile()) return undefined;
