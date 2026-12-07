@@ -33,3 +33,14 @@ existing title cleaning and session-title fallback. Windows is unchanged.
 Compare the old whole-file lookup with the new helper on recent, old and
 missing titles in the same synthetic transcript; test boundary and invalid
 record cases. The measurement covers lookup only, not speech or agent latency.
+
+On Linux with Node 22.16, using the same 32 MiB JSONL fixture and seven
+alternating measurements after two warmups, the median lookup times were:
+
+| Title location | Previous | Reverse |
+| -------------- | -------- | ------- |
+| Recent         | 48.80 ms | 0.18 ms |
+| At the start   | 49.67 ms | 12.60 ms |
+| Missing        | 50.14 ms | 11.88 ms |
+
+These are synthetic lookup timings, not end-to-end macOS measurements.

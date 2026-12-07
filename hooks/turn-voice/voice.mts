@@ -1,7 +1,7 @@
 // The logic of turn-voice.cs for the Mac hook: what the phrase says, how it
 // splits per language, how the clips join and which cue plays first.
-import { readFileSync } from "node:fs";
 import { basename } from "node:path";
+import { transcriptTitle } from "./title.mts";
 
 export type Outcome =
   | "done"
@@ -64,16 +64,7 @@ export function taskTitle(input: Record<string, unknown>): string | undefined {
       ? clean(input.session_title) || undefined
       : undefined;
   }
-  let title: string | undefined;
-  try {
-    for (const line of readFileSync(path, "utf8").split("\n")) {
-      if (!line.includes('"customTitle"')) continue;
-      try {
-        const value = JSON.parse(line).customTitle;
-        if (typeof value === "string") title = value;
-      } catch {}
-    }
-  } catch {}
+  const title = transcriptTitle(path);
   return title === undefined ? undefined : clean(title);
 }
 
