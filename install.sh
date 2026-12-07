@@ -256,8 +256,8 @@ append_rules_block() { # file agent
   validate_rules_block "$file" || return 1
   # A rules file the person wired in by hand keeps that line.
   body=""
-  for name in $rule_names; do
-    if [ -f "$file" ] && render_rules_block "$file" | grep -qF "$name"; then continue; fi
+  missing_rules=$(missing_rule_names "$file") || return 1
+  for name in $missing_rules; do
     body="$body$(rule_line "$2" "$name")
 "
   done

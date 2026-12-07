@@ -309,6 +309,7 @@ Spec: [session-end](../specs/session-end.md).
 
 - **What it gives** one clone linked into supported local agents. OpenCode reads common `.agents/skills` links and gets a managed instructions block in its config directory. A `git pull` links new skills through the installed hook.
 - **Where** `install.sh` on macOS and Linux, `install.ps1` on Windows.
+- **Refresh** one scan per instruction file finds manually linked rules. Managed blocks retain their position and user text stays unchanged.
 - **Scoped setup** `--context-only` or `-ContextOnly` changes skills and rules only. It preserves hooks, permissions, MCP settings and installed tools.
 - **Limits** cloud chats need their own account or project setup. The [loading map](agent-context.md) distinguishes these sessions from local clients.
 

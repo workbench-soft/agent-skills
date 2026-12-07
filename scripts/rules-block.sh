@@ -48,6 +48,22 @@ render_rules_block() {
   done <"$1"
 }
 
+# Only emit fixed rule names, so native awk never rewrites user text.
+missing_rule_names() {
+  if [ ! -f "$1" ]; then
+    for missing_name in $rule_names; do printf '%s\n' "$missing_name"; done
+    return
+  fi
+  LC_ALL=C awk -v start="$rules_open" -v end="$rules_close" -v names="$rule_names" '
+    BEGIN { count = split(names, rule, " ") }
+    { line = $0; sub(/\r$/, "", line) }
+    line == start { inside = 1; next }
+    line == end { inside = 0; next }
+    !inside { for (i = 1; i <= count; i++) if (index(line, rule[i])) found[i] = 1 }
+    END { for (i = 1; i <= count; i++) if (!found[i]) print rule[i] }
+  ' "$1"
+}
+
 rewrite_rules_block() {
   block_file=$1
   validate_rules_block "$block_file" || return 1
