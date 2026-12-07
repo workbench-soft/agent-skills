@@ -60,13 +60,16 @@ export function renderVoices(): void {
     update();
     return field;
   });
-  const empty = document.createElement("p");
-  empty.textContent = view.voices.length
-    ? "No voice matches this search."
-    : "No voices match these filters.";
-  const list = $("voices-list");
+  const empty = $("voices-empty");
+  const message = fields.length
+    ? ""
+    : view.voices.length
+      ? "No voice matches this search."
+      : "No voices match these filters.";
+  const list = $("voices-results");
   const focused = list.contains(document.activeElement) ? document.activeElement : null;
-  list.replaceChildren(...(fields.length ? fields : [empty]));
+  list.replaceChildren(...fields);
+  if (empty.textContent !== message) empty.textContent = message;
   if (focused instanceof HTMLInputElement) {
     const next = [...list.querySelectorAll<HTMLInputElement>("input")].find((box) =>
       focused.dataset.id !== undefined
