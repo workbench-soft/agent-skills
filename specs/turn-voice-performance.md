@@ -14,9 +14,33 @@ missing files and custom Kimi markers. Compare three alternating runs on a
 large local transcript. This changes the detached hook's work, not speech
 network latency or the agent's answer time.
 
-The separate `taskTitle()` lookup still reads the full transcript. These
-numbers apply only to outcome-tail extraction: on a 32 MiB warm fixture,
+These numbers apply only to outcome-tail extraction: on a 32 MiB warm fixture,
 three alternating runs took a median 40.65 ms (32.48–82.09) before and
 3.35 ms (0.29–3.67) after. The extraction reads at most 196,611 bytes.
 
 Non-regular files are ignored; cleanup errors cannot prevent the completion cue.
+
+## Task title lookup on macOS
+
+Search complete JSONL records backwards in 64 KiB blocks, stopping at the
+latest valid string `customTitle`. Keep earlier titles reachable even when
+far from the end. Preserve empty titles, malformed records, UTF-8, CRLF,
+missing final newlines and records larger than a block. Do not read the
+whole file or decode unrelated records at once; temporary storage scales
+with the longest record encountered, not the transcript length. Keep the
+existing title cleaning and session-title fallback. Windows is unchanged.
+
+Compare the old whole-file lookup with the new helper on recent, old and
+missing titles in the same synthetic transcript; test boundary and invalid
+record cases. The measurement covers lookup only, not speech or agent latency.
+
+On Linux with Node 22.16, using the same 32 MiB JSONL fixture and seven
+alternating measurements after two warmups, the median lookup times were:
+
+| Title location | Previous | Reverse |
+| -------------- | -------- | ------- |
+| Recent         | 48.80 ms | 0.18 ms |
+| At the start   | 49.67 ms | 12.60 ms |
+| Missing        | 50.14 ms | 11.88 ms |
+
+These are synthetic lookup timings, not end-to-end macOS measurements.
