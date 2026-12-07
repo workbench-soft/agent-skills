@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Code rules** require the 100-line source module limit and CI enforcement, prevent legacy growth, and prohibit unapproved exceptions.
+
 - **voice-test checks** register the empty-search browser checks as independent suites for both themes, preserving the accessibility gate.
 
 - **Turn voice on macOS** session-title lookup searches the transcript backwards in blocks instead of decoding the whole file, while still finding older titles and ignoring malformed records.

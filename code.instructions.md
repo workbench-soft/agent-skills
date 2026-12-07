@@ -78,8 +78,12 @@ An agent doc is `AGENTS.md`, an `*.instructions.md` file, or a skill's
 
 ## Less code
 
-- **Short** code MUST take the fewest lines that stay clear. A file SHOULD
-  stay under 100 lines, and a longer one SHOULD split by job.
+- **Short** each handwritten source module, script and test MUST stay at or
+  below 100 physical lines, counting comments and blank lines. Existing larger
+  files MUST NOT grow; split them by responsibility as work proceeds. Generated
+  and vendored files MAY exceed the limit; handwritten code MUST NOT evade it.
+- **Enforcement** each repository MUST run a source-line check in CI; a repo
+  rule MUST NOT weaken the 100-line limit without explicit owner approval.
 - **Libraries first** a maintained library that does the job MUST win over
   code written by hand.
 - **Reuse** the agent MUST search the repo and its packages before writing.
