@@ -67,3 +67,10 @@ and title lookup ignore FIFOs, including paths that refer to them through
 symlinks. Keep the regular-file check on the opened descriptor. Windows
 keeps its existing open flags. A regression test uses a FIFO with no writer
 and bounds the child process time so a failure cannot hang the test suite.
+
+## Transcript cleanup acceptance
+
+Inject a close failure after releasing the real file descriptor. Both
+readers retain their extracted result and attempt cleanup exactly once.
+The test restores the original filesystem method before removing its fixture.
+Removing either cleanup guard makes the corresponding regression test fail.
