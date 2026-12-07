@@ -155,3 +155,15 @@ Each agent wrote PRs and reviews its own way. Shared skills give every agent the
 
 - `README.md` gets install steps for macOS and Linux, and for Windows.
 - `CHANGELOG.md` gets a line under `## Unreleased`.
+
+### 2026-12-07 Scan existing instruction references once
+
+- **Why** the installer renders the same unmanaged text once per shared rule.
+  Large personal instruction files slow down refreshes after each pull.
+- **Changes** `scripts/rules-block.sh` finds missing rule names in one read-only
+  scan. `install.sh` keeps the same insertion, validation and byte-preserving
+  rewrite steps. Only names outside the managed block suppress generated lines.
+- **Checks** cover manual references, managed references, LF, CRLF and missing
+  final newlines. Compare the old and new scan on the same synthetic files.
+- **Docs** update the install feature description and changelog. The public
+  feature and supported platforms stay the same.
