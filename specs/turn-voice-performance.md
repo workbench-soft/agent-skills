@@ -59,3 +59,11 @@ On Linux with Node 22.16, the offline regression captured six batch jobs
 before the change and three after it for six clips with three distinct
 cache paths. The CLI fallback ran once, and the six playback positions
 were unchanged. No real speech service was called or timed.
+
+## Non-regular transcript paths
+
+Open transcript files without waiting for a writer on POSIX. Both outcome
+and title lookup ignore FIFOs, including paths that refer to them through
+symlinks. Keep the regular-file check on the opened descriptor. Windows
+keeps its existing open flags. A regression test uses a FIFO with no writer
+and bounds the child process time so a failure cannot hang the test suite.
