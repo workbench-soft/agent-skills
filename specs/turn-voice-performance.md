@@ -42,3 +42,15 @@ Recent title: 48.80 ms before, 0.18 ms after. A title at the start:
 11.88 ms after.
 
 These are synthetic lookup timings, not end-to-end macOS measurements.
+
+## Repeated missing clips on macOS
+
+A phrase can use the same uncached clip more than once. Fetch each distinct
+cache path at most once per batch so repeated runs do not make competing
+writes to the same temporary file or repeat speech synthesis requests.
+Preserve the order of first occurrence and the original playback sequence,
+including repeated clips. Keep the existing CLI fallback for missing files.
+
+Verify the actual batch payload and fallback with an offline fake process.
+Compare the number of jobs on the same repeated and distinct clip sequences;
+do not infer real network latency from a simulated service.
