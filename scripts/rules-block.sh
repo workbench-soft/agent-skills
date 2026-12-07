@@ -50,8 +50,11 @@ render_rules_block() {
 
 # Only emit fixed rule names, so native awk never rewrites user text.
 missing_rule_names() {
+  : "${rule_names:?}"
   if [ ! -f "$1" ]; then
-    for missing_name in $rule_names; do printf '%s\n' "$missing_name"; done
+    for missing_name in $rule_names; do
+      printf '%s\n' "$missing_name"
+    done
     return
   fi
   LC_ALL=C awk -v start="$rules_open" -v end="$rules_close" -v names="$rule_names" '
