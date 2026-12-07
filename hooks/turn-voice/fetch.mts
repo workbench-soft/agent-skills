@@ -60,10 +60,13 @@ function cli(c: Clip, tts: string, log: (line: string) => void): boolean {
 
 // True once each clip sits in the cache. A run the batch missed goes through the CLI.
 export function fetchAll(clips: Clip[], tts: string, log: (line: string) => void): boolean {
+  const byFile = new Map<string, Clip>();
+  for (const c of clips) if (!byFile.has(c.file)) byFile.set(c.file, c);
+  const unique = [...byFile.values()];
   const py = python(tts);
   if (py) {
     const jobs = join(tmpdir(), `turn-voice-jobs-${process.pid}.json`);
-    const list = clips.map((c) => ({
+    const list = unique.map((c) => ({
       text: c.text,
       voice: c.voice,
       pitch: c.pitch ?? "+0Hz",
@@ -74,7 +77,7 @@ export function fetchAll(clips: Clip[], tts: string, log: (line: string) => void
     const start = Date.now();
     spawnSync(py, ["-I", script, jobs], { timeout: 45000, stdio: "ignore" });
     fs.rmSync(jobs, { force: true });
-    log(`fetched ${clips.length} clips in ${Date.now() - start} ms`);
+    log(`fetched ${unique.length} clips in ${Date.now() - start} ms`);
   } else log(`no batch fetch for ${tts}`);
-  return clips.every((c) => fs.existsSync(c.file) || cli(c, tts, log));
+  return unique.every((c) => fs.existsSync(c.file) || cli(c, tts, log));
 }

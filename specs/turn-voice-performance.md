@@ -54,3 +54,8 @@ including repeated clips. Keep the existing CLI fallback for missing files.
 Verify the actual batch payload and fallback with an offline fake process.
 Compare the number of jobs on the same repeated and distinct clip sequences;
 do not infer real network latency from a simulated service.
+
+On Linux with Node 22.16, the offline regression captured six batch jobs
+before the change and three after it for six clips with three distinct
+cache paths. The CLI fallback ran once, and the six playback positions
+were unchanged. No real speech service was called or timed.
