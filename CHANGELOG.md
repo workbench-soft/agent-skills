@@ -6,6 +6,8 @@
 
 - **Turn voice on macOS** session-title lookup searches the transcript backwards in blocks instead of decoding the whole file, while still finding older titles and ignoring malformed records.
 
+- **Turn voice on macOS** repeated uncached speech clips share one fetch job without changing playback order.
+
 - **voice-test search** empty search results use a persistent status region, so screen readers receive feedback without moving keyboard focus.
 
 - **voice-test groups** the last selected voice group stays focusable and exposes its unavailable toggle action; selecting another group restores it.
