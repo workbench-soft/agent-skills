@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** install only the Playwright headless Chromium shell for accessibility tests, keeping the custom executable override and all existing checks.
+
 - **Installer** scan existing instruction references once per file instead of rendering the same text for every rule. Manual links, managed blocks and original text stay unchanged.
 
 - **Turn voice checks** both transcript readers retain their results when closing the file fails. Regression tests inject the error and verify that cleanup runs once.
