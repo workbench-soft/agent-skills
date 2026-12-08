@@ -15,7 +15,7 @@ function fixture(t: TestContext) {
   writeFileSync(join(pkg, "package.json"), '{"name":"playwright"}');
   writeFileSync(
     join(pkg, "cli.js"),
-    'console.log(JSON.stringify(process.argv.slice(2))); process.exitCode = Number(process.env.FAKE_EXIT);',
+    "console.log(JSON.stringify(process.argv.slice(2))); process.exitCode = Number(process.env.FAKE_EXIT);",
   );
   return (executable = "", exit = 0) =>
     spawnSync(process.execPath, [script], {
