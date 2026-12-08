@@ -146,3 +146,13 @@ viewport and retain keyboard focus. The scrollable list is a keyboard tab stop
 with a visible focus indicator. Rows have explicit theme backgrounds; the
 full browser audit continues to reject unresolved contrast. History tests
 navigate to earlier entries with the native Home key.
+
+### 2026-12-08 Headless browser preparation
+
+The browser audit launches Chromium without a headed window or channel.
+Install only the pinned Playwright headless shell rather than downloading the
+unused full Chromium distribution. An explicit browser executable still
+skips installation, and installer errors still fail the check. All existing
+rendered suites, assertions, themes and discovery gates remain in place.
+Verify the installer arguments and error propagation with a fake CLI, then
+verify the full browser audit on main with the real browser.
