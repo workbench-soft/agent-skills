@@ -156,3 +156,12 @@ skips installation, and installer errors still fail the check. All existing
 rendered suites, assertions, themes and discovery gates remain in place.
 Verify the installer arguments and error propagation with a fake CLI, then
 verify the full browser audit on main with the real browser.
+
+### 2026-12-08 Bound parallel browser checks
+
+The 14 browser suites each start their own loopback page server and browser.
+Each test gets an independent context and service fixture on an ephemeral port.
+Run two files at a time in CI and retain serial local execution. Keep every
+suite, assertion, timeout, discovery check and release gate. Compare the
+Windows browser test duration and full check duration with the previous run.
+If parallel execution exposes a failure, diagnose the cause before publication.
