@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** batch native text-mode installer regression phases across all four instruction entry points, retaining byte checks and reducing full installer calls from 12 to 3.
+
 - **Skill checks** cover the 480-character description limit with quoted and unquoted boundary cases.
 
 - **CI** run two isolated accessibility browser suites at a time in CI, retaining serial local runs and every existing check.
