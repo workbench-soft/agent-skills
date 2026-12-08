@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** correct formatting of the browser preparation regression test so the main lint gate can run the existing tests.
+
 - **CI** install only the Playwright headless Chromium shell for accessibility tests, keeping the custom executable override and all existing checks.
 
 - **Installer** scan existing instruction references once per file instead of rendering the same text for every rule. Manual links, managed blocks and original text stay unchanged.
