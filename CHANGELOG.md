@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** schedule the full light and dark voice audits as independent browser suites without changing their assertions.
+
 - **CI** batch native text-mode installer regression phases across all four instruction entry points, retaining byte checks and reducing full installer calls from 12 to 3.
 
 - **Skill checks** cover the 480-character description limit with quoted and unquoted boundary cases.

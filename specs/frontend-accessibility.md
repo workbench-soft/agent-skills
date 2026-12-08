@@ -165,3 +165,12 @@ Run two files at a time in CI and retain serial local execution. Keep every
 suite, assertion, timeout, discovery check and release gate. Compare the
 Windows browser test duration and full check duration with the previous run.
 If parallel execution exposes a failure, diagnose the cause before publication.
+
+### 2026-12-08 Balance the two full voice audits
+
+Windows CI ran the two full theme audits in one 27.425-second file. The
+other worker finished its last suite 25 seconds before the run ended. Keep
+the light and dark audits in separate files so the existing two CI workers
+can schedule them independently. Preserve both test bodies, fixtures,
+directory discovery, scanner rules, serial local runs and release gates.
+Compare the next Windows run against the 71.46-second browser baseline.
