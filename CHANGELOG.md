@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** run two isolated accessibility browser suites at a time in CI, retaining serial local runs and every existing check.
+
 - **CI** correct formatting of the browser preparation regression test so the main lint gate can run the existing tests.
 
 - **CI** install only the Playwright headless Chromium shell for accessibility tests, keeping the custom executable override and all existing checks.
