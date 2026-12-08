@@ -31,6 +31,26 @@ class ProseBudget(unittest.TestCase):
         self.assertEqual(budget.count_prose_lines("- a\n  ```markdown\n  x\n  ```\n"), 1)
 
 
+class DescriptionBudget(unittest.TestCase):
+    def test_description_length_boundary(self):
+        with tempfile.TemporaryDirectory() as root:
+            skill = Path(root, "example", "SKILL.md")
+            skill.parent.mkdir()
+            for length in (479, 480, 481):
+                for quote in ("", "'", '"'):
+                    with self.subTest(length=length, quote=quote):
+                        description = quote + "a" * length + quote
+                        skill.write_text(
+                            f"---\nname: example\ndescription: {description}\n---\n",
+                            encoding="utf-8",
+                        )
+                        errors = skills.check_frontmatter(skill)
+                        if length <= 480:
+                            self.assertEqual(errors, [])
+                        else:
+                            self.assertEqual(errors, [f"{skill}: description over 480 characters"])
+
+
 class RepoSkillCopies(unittest.TestCase):
     def test_a_stale_copy_fails(self):
         with tempfile.TemporaryDirectory() as root:
