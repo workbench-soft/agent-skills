@@ -167,3 +167,13 @@ Each agent wrote PRs and reviews its own way. Shared skills give every agent the
   final newlines. Compare the old and new scan on the same synthetic files.
 - **Docs** update the install feature description and changelog. The public
   feature and supported platforms stay the same.
+
+### 2026-12-08 Batch the native text-mode regression test
+
+- **Why** Windows CI spent 42.69 seconds on this single test. Each installer
+  invocation already visits all four instruction entry points.
+- **Checks** keep all 24 strip cases and verify all four files after each of
+  three shared install, repeat and removal stages, instead of 12 full runs.
+  Other tests retain single-file and fresh-home scenarios.
+- **Scope** test execution only; installer behavior and release gates stay
+  unchanged.

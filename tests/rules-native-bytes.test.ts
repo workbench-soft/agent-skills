@@ -41,13 +41,26 @@ exit "$result_code"
       }
     }
     writeFileSync(file, `before\r\n${open}\r\nold\r\n${close}\r\nafter\r\n`);
-    const refreshed = fixture.run("--lang", "English");
-    assert.equal(refreshed.status, 0, refreshed.stderr);
-    const after = readFileSync(file, "utf8");
-    assert.equal(/(?<!\r)\n/.test(after), false);
-    assert.equal(fixture.run("--lang", "English").status, 0);
-    assert.equal(readFileSync(file, "utf8"), after);
-    assert.equal(fixture.run("--uninstall", "--yes").status, 0);
-    assert.equal(readFileSync(file, "utf8"), "before\r\nafter\r\n");
   }
+
+  // Each installer invocation visits every entry point.
+  const refreshed = fixture.run("--lang", "English");
+  assert.equal(refreshed.status, 0, refreshed.stderr);
+  const read = (entry: string) => readFileSync(fixture.file(entry), "utf8");
+  const after = new Map(entries.map((entry) => [entry, read(entry)]));
+  for (const entry of entries) {
+    const text = read(entry);
+    assert.equal(/(?<!\r)\n/.test(text), false, entry);
+    assert.equal(text.split(open).length - 1, 1, entry);
+    assert.equal(text.split(close).length - 1, 1, entry);
+    assert.ok(text.startsWith("before\r\n" + open), entry);
+    assert.ok(text.endsWith("after\r\n"), entry);
+  }
+  const repeated = fixture.run("--lang", "English");
+  assert.equal(repeated.status, 0, repeated.stderr);
+  for (const entry of entries) assert.equal(read(entry), after.get(entry), entry);
+
+  const removed = fixture.run("--uninstall", "--yes");
+  assert.equal(removed.status, 0, removed.stderr);
+  for (const entry of entries) assert.equal(read(entry), "before\r\nafter\r\n", entry);
 });
