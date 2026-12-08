@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Skill checks** cover the 480-character description limit with quoted and unquoted boundary cases.
+
 - **CI** run two isolated accessibility browser suites at a time in CI, retaining serial local runs and every existing check.
 
 - **CI** correct formatting of the browser preparation regression test so the main lint gate can run the existing tests.
