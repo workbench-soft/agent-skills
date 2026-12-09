@@ -45,11 +45,12 @@ emulator, and the user's copy keeps running.
 
 ## CI
 
-Once the PR is open, the agent MUST wait on its checks:
+The agent MUST NOT watch PR checks: each poll spends the gh login's shared
+quota. Step 8 merges the PR at once. After the merge, the agent MUST read
+main's checks once, and again at most every 10 minutes:
 
 ```bash
-GH_PAGER=cat gh pr checks <number> --watch --interval 20
+GH_PAGER=cat gh run list --branch main --commit <merge-sha> --json name,status,conclusion
 ```
 
-A new commit MUST fix a red check, and the wait begins again. When it turns
-green, step 8 merges the PR.
+A red main check MUST get a follow-up PR.
