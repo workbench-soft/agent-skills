@@ -14,7 +14,9 @@ permit a direct push to the default branch.
 1. **Queue** the agent MUST claim planned files through `feature-queue` and
    check local edits. Overlapping claims MUST wait for their owner.
 2. **Isolate** the agent MUST use `git-worktrees` from the latest default
-   branch. Another session's edits MUST stay untouched.
+   branch. Another session's edits MUST stay untouched. The agent MUST pick
+   the new branch itself, without a question, unless the person named one.
+   Claude Code MUST NOT call `mcp__ccd_directory__propose_branch`.
 3. **Record** the change MUST follow the repo's spec and changelog rules.
    Missing changelogs MUST get `CHANGELOG.md` with `## Unreleased`.
    Feature changes MUST update their docs in the same PR.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- workflow, ship-change, git-worktrees: the agent picks a new branch itself before the first edit. Claude Code no longer calls `propose_branch` to ask the person. A branch the person names still wins.
 - app-audit, reset-history: no `gh pr checks --watch` or `gh run watch`, which poll every few seconds on the gh login's shared quota. The audit PR merges at once, and main's checks get one read, then at most one every 10 minutes.
 - **CI** schedule the full light and dark voice audits as independent browser suites without changing their assertions.
 

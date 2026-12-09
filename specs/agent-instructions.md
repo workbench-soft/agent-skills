@@ -23,6 +23,18 @@ priority. Account skills and cloud project instructions need separate setup.
 
 ## Changes
 
+### 2026-12-09 The agent picks the new branch itself
+
+- **Why** the `propose_branch` card of the Claude Code app stopped a session
+  before its first edit to ask which branch to use. The person wants agents to
+  decide this on their own.
+- **Rule** before the first edit in a git repo, the agent MUST pick a new
+  branch through `git-worktrees` and name it in the final answer. Claude Code
+  MUST NOT call `mcp__ccd_directory__propose_branch`.
+- **Person's pick** a branch the person names MUST win.
+- **Files** `workflow.instructions.md`, `skills/ship-change/SKILL.md`,
+  `skills/git-worktrees/SKILL.md`, `README.md`, `CHANGELOG.md`.
+
 ### 2026-12-06 - Browser and device acceptance follows main-first merge
 
 - **Merge timing** agents MUST attempt a guarded PR merge immediately after
