@@ -183,7 +183,8 @@ The count SHOULD come back 1, plus any branch the user kept.
 2. `git rev-parse "$remote/$default^{tree}"` MUST print the `$tree` saved in
    step 1, so the files match.
 3. CI MUST run on the new commit: `GH_PAGER=cat gh run list --branch "$default" -L 1`.
-   The agent SHOULD watch it with `GH_PAGER=cat gh run watch`. A check that
+   The agent SHOULD read it again at most every 10 minutes, since `gh run watch`
+   polls every 3 s on the shared quota. A check that
    failed before the reset MUST go in `TODO.md` with that reason.
 
 ## 10. Leftovers

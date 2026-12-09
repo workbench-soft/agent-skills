@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- app-audit, reset-history: no `gh pr checks --watch` or `gh run watch`, which poll every few seconds on the gh login's shared quota. The audit PR merges at once, and main's checks get one read, then at most one every 10 minutes.
 - **CI** schedule the full light and dark voice audits as independent browser suites without changing their assertions.
 
 - **CI** batch native text-mode installer regression phases across all four instruction entry points, retaining byte checks and reducing full installer calls from 12 to 3.
