@@ -82,6 +82,12 @@ The agent MUST request an immediate merge when the PR is ready, without waiting
 for optional branch CI or advisory reviews. Required GitHub protections MUST
 stay enforced. Post-merge CI MUST validate the delivered change.
 
+Before the first edit in a git repo, the agent MUST pick a new branch itself
+through `git-worktrees` and name it in the final answer. Claude Code MUST NOT
+call `mcp__ccd_directory__propose_branch`, and an agent MUST NOT ask which
+branch to use, since the person said yes in advance. A branch the person
+names MUST win.
+
 - **Safety** force push, `--no-verify` and `gh pr merge --admin` MUST NOT be
   used. Direct pushes to the default branch MUST NOT bypass the PR.
   Tests MUST NOT touch a shared or production environment.

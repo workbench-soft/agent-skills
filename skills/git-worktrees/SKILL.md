@@ -48,6 +48,9 @@ dir="$(dirname "$main")/$(basename "$main")-<branch>"
 git worktree add --no-track -b <branch> "$dir" "$remote/$default"
 ```
 
+- **Own pick** the agent MUST choose the new branch and its name itself and
+  MUST NOT ask the person. Claude Code MUST NOT call
+  `mcp__ccd_directory__propose_branch`. A branch the person named MUST win.
 - **Location** the folder MUST sit beside the main repo folder, named
   `<repo>-<branch>`. The path is built from the main repo, so starting in a
   subfolder ends in the same spot.

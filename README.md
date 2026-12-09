@@ -178,6 +178,8 @@ rules file of yours MAY add to it, and its line wins.
 - **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
   for optional branch CI. It respects GitHub-required reviews and guards the SHA.
   Main checks and the release or deployment MUST be verified afterward.
+  The agent picks a new branch itself before the first edit and doesn't ask
+  you, so the app's `propose_branch` card stays away. A branch you name wins.
   `feature-queue` lets several sessions share one repo, and a broken build
   gets its own fix session. A new session starts in its repo's main checkout
   with `use_worktree: false` and makes its own worktree, so a stale app
