@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Skill checks** detect missing and extra repository skill copies as well as changed content, with regression coverage for both directions.
+
 - guide-on-site: a tab where the person acts gets a title such as `>>> Claude Code: sign in as account-02 <<<`, the agent and the step, kept with a 500 ms timer since single-page apps reset it. The message quotes the title for Ctrl+Shift+A tab search and names the Chrome profile. A `>>> SIGN IN HERE <<<` tab was found at once among 100 tabs in 5 profiles.
 - workflow, ship-change, git-worktrees: the agent picks a new branch itself before the first edit. Claude Code no longer calls `propose_branch` to ask the person. A branch the person names still wins.
 - app-audit, reset-history: no `gh pr checks --watch` or `gh run watch`, which poll every few seconds on the gh login's shared quota. The audit PR merges at once, and main's checks get one read, then at most one every 10 minutes.
