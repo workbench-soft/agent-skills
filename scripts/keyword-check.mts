@@ -38,13 +38,17 @@ for (const file of files) {
       return flush();
     }
     // A fence closes only on the same character, at least as long, so nested examples stay inside.
-    const mark = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
-    if (mark && !fence) fence = mark;
-    else if (mark && mark[0] === fence[0] && mark.length >= fence.length && line.trim() === mark) {
-      fence = "";
+    const match = /^[ \t]*(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (match && match[1][0] === fence[0] && match[1].length >= fence.length && !match[2].trim())
+        fence = "";
       return flush();
     }
-    if (fence) return flush();
+    // Backtick fence info strings cannot contain backticks; malformed openers are prose.
+    if (match && (match[1][0] === "~" || !match[2].includes("`"))) {
+      fence = match[1];
+      return flush();
+    }
     if (line.trim() === "" || /^\s*(#|\||>|<!--)/.test(line)) return flush();
     if (/^(\s*)([-*]|\d+\.)\s/.test(line) && !/^\s{4,}/.test(line)) flush();
     block ??= { start: i + 1, text: "" };
