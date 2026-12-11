@@ -6,8 +6,9 @@ export async function closeServices(
 ) {
   releaseList();
   for (const response of streams) response.end();
-  server.closeAllConnections();
-  await new Promise<void>((resolve, reject) =>
-    server.close((error) => (error ? reject(error) : resolve())),
-  );
+  await new Promise<void>((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+    // Stop accepting connections before destroying existing ones.
+    server.closeAllConnections();
+  });
 }
