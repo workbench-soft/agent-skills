@@ -63,5 +63,17 @@ class RepoSkillCopies(unittest.TestCase):
             self.assertEqual(skills.check_repo_skill_copies(source, copy), [])
 
 
+    def test_missing_or_extra_copy_fails(self):
+        for side in ("agents", "claude"):
+            with self.subTest(side=side), tempfile.TemporaryDirectory() as root:
+                source, copy = Path(root, "agents"), Path(root, "claude")
+                skill = Path(root, side, "orphan", "SKILL.md")
+                skill.parent.mkdir(parents=True)
+                skill.write_text("orphan", encoding="utf-8")
+                errors = skills.check_repo_skill_copies(source, copy)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("orphan", errors[0])
+
+
 if __name__ == "__main__":
     unittest.main()

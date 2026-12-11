@@ -60,10 +60,11 @@ def check_repo_skill_copies(source: Path, copy: Path) -> list[str]:
     # Claude Code reads .claude/skills, Codex .agents/skills. A Windows clone
     # without core.symlinks turns a link into a text file, so each holds a copy.
     errors = []
-    for skill in sorted(source.glob("*/SKILL.md")):
-        twin = copy / skill.relative_to(source)
-        if not twin.is_file() or twin.read_bytes() != skill.read_bytes():
-            errors.append(f"{twin}: differs from {skill}, copy it over")
+    paths = {p.relative_to(root) for root in (source, copy) for p in root.glob("*/SKILL.md")}
+    for path in sorted(paths):
+        skill, twin = source / path, copy / path
+        if not skill.is_file() or not twin.is_file() or twin.read_bytes() != skill.read_bytes():
+            errors.append(f"{twin}: differs from {skill}, synchronize the copies")
     return errors
 
 
