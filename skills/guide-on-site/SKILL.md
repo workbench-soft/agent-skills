@@ -24,14 +24,47 @@ console with an MCP server or a CLI MUST go through that first.
 5. **Hand over** only a login, a CAPTCHA, a secret, a payment or an admin
    prompt MUST stop the agent. It MUST name that one step in one line, wait
    for the person, then go on by itself.
-6. **Name the tab** each message that sends the person to a tab MUST give its
-   title and full address, read from `tabs_context_mcp` once the page loads.
+6. **Name the tab** a tab the person acts in MUST first get its title, as
+   "Title the tab for the person" says. Each message that sends the person
+   to a tab MUST give its title and full address, read from
+   `tabs_context_mcp` once the page loads.
 7. **Final state** the agent MUST reload the page and check the result: the
    saved value, the status, the new row. "Check that it saved" MUST NOT go to
    the person.
 8. **Close the tab** once the last screen checks out, the agent MUST close
    each tab it opened for the task with `tabs_close_mcp`. The person's own
    tabs MUST stay open.
+
+## Title the tab for the person
+
+The person keeps about 100 tabs in 5 Chrome profiles and finds one with tab
+search, Ctrl+Shift+A. Once the page loads, the agent MUST set the title
+through `javascript_tool` and keep it with a 500 ms timer, since single-page
+apps such as chatgpt.com reset it:
+
+```js
+const t = ">>> Claude Code: sign in here <<<";
+document.title = t;
+setInterval(() => {
+  if (document.title !== t) document.title = t;
+}, 500);
+```
+
+- **When** each tab the agent opens or reuses for a step the person takes
+  MUST get the title: a sign in, a CAPTCHA, an approval, a payment, a
+  secret to paste, a choice.
+- **Format** the title MUST read `>>> <AGENT>: <ACTION> <<<` within 60
+  characters: `Claude Code`, `Codex` or the short session title, then the
+  step as a command, such as `>>> Claude Code: sign in as account-02 <<<`.
+  It MUST NOT hold a secret, an email or a token the person hasn't already
+  given the agent.
+- **No script** a background tab Chrome froze MAY need the script once more
+  after it wakes. When the script fails, the message MUST give the tab's
+  full URL and the text to type in Ctrl+Shift+A.
+- **Message** the message MUST quote the exact title, say to find it with
+  Ctrl+Shift+A, and name the Chrome profile when the agent knows it.
+- **After** once the person's step is done, the agent MAY reload the tab to
+  restore its title, or close it as "Close the tab" says.
 
 ## Rules
 

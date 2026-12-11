@@ -154,10 +154,10 @@ Spec: [rewrite-repo-skill](../specs/rewrite-repo-skill.md).
 
 ## Help on a site
 
-- **What it gives** `guide-on-site` does the whole site task in the person's Chrome, unasked. It fills the known fields, presses each consent, accept, permission and Save button, and stops only at a login, a CAPTCHA, a secret or a payment. A step it can't reach goes in one script, `scripts/person-steps/<task>.ps1`, rerun safe, and the person gets one PowerShell line that runs it. Each page in it, in `TODO.md` or in the answer comes as a full deep link with its account, developer and app ids, opened once by the agent to check it, and each step names the button by its label and place, what to type and what the person sees once it worked.
+- **What it gives** `guide-on-site` does the whole site task in the person's Chrome, unasked. It fills the known fields, presses each consent, accept, permission and Save button, and stops only at a login, a CAPTCHA, a secret or a payment. A step it can't reach goes in one script, `scripts/person-steps/<task>.ps1`, rerun safe, and the person gets one PowerShell line that runs it. Each page in it, in `TODO.md` or in the answer comes as a full deep link with its account, developer and app ids, opened once by the agent to check it, and each step names the button by its label and place, what to type and what the person sees once it worked. A tab where the person acts gets a title such as `>>> Claude Code: sign in as account-02 <<<`, kept against page resets, and the message quotes it for Chrome tab search, Ctrl+Shift+A.
 - **Limits** the person types passwords and card numbers.
 
-Spec: [move-from-private](../specs/move-from-private.md).
+Spec: [move-from-private](../specs/move-from-private.md), [tab-titles](../specs/tab-titles.md).
 
 ## Hung runs
 
