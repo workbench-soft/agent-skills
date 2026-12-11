@@ -30,6 +30,19 @@ class ProseBudget(unittest.TestCase):
     def test_fence_inside_a_list_item_is_free(self):
         self.assertEqual(budget.count_prose_lines("- a\n  ```markdown\n  x\n  ```\n"), 1)
 
+    def test_longer_closing_fence_restores_prose(self):
+        self.assertEqual(budget.count_prose_lines("a\n```sh\nx\n````\nb\n"), 2)
+
+    def test_inner_markers_do_not_change_the_active_fence(self):
+        text = "a\n````markdown\n```\n~~~\n````text\nx\n````\nb\n"
+        self.assertEqual(budget.count_prose_lines(text), 2)
+
+    def test_tilde_fence_is_free(self):
+        self.assertEqual(budget.count_prose_lines("a\n~~~sh\n```\nx\n~~~~\nb\n"), 2)
+
+    def test_invalid_backtick_opener_is_prose(self):
+        self.assertEqual(budget.count_prose_lines("a\n```bad`info\nb\n"), 3)
+
 
 class DescriptionBudget(unittest.TestCase):
     def test_description_length_boundary(self):
