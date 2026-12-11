@@ -62,7 +62,6 @@ class RepoSkillCopies(unittest.TestCase):
             (copy / "add-skill" / "SKILL.md").write_text("new")
             self.assertEqual(skills.check_repo_skill_copies(source, copy), [])
 
-
     def test_missing_or_extra_copy_fails(self):
         for side in ("agents", "claude"):
             with self.subTest(side=side), tempfile.TemporaryDirectory() as root:
