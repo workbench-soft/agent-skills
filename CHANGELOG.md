@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Prose budget** count fenced examples with matching marker types and valid closing lengths, so prose after a closing fence is counted correctly.
+
 - **Skill checks** detect missing and extra repository skill copies as well as changed content, with regression coverage for both directions.
 
 - guide-on-site: a tab where the person acts gets a title such as `>>> Claude Code: sign in as account-02 <<<`, the agent and the step, kept with a 500 ms timer since single-page apps reset it. The message quotes the title for Ctrl+Shift+A tab search and names the Chrome profile. A `>>> SIGN IN HERE <<<` tab was found at once among 100 tabs in 5 profiles.

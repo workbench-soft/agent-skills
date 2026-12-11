@@ -14,7 +14,7 @@ from pathlib import Path
 
 PROSE_LIMITS = {"SKILL.md": 300, "reference": 60}
 # A fence may sit indented inside a list item.
-FENCE = re.compile(r"^[ \t]*(`{3,})")
+FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
 
 
 def main(names: list[str]) -> int:
@@ -32,16 +32,22 @@ def main(names: list[str]) -> int:
 
 
 def count_prose_lines(text: str) -> int:
-    open_fences: list[str] = []
+    open_fence: str | None = None
     prose = 0
     for line in text.splitlines():
-        if fence := FENCE.match(line):
-            marker = fence.group(1)
-            if open_fences and open_fences[-1] == marker:
-                open_fences.pop()
-            else:
-                open_fences.append(marker)
-        elif not open_fences and line.strip():
+        fence = FENCE.match(line)
+        if open_fence is not None:
+            if fence:
+                marker, suffix = fence.groups()
+                if marker[0] == open_fence[0] and len(marker) >= len(open_fence) and not suffix.strip():
+                    open_fence = None
+            continue
+        if fence:
+            marker, suffix = fence.groups()
+            if marker[0] == "~" or "`" not in suffix:
+                open_fence = marker
+                continue
+        if line.strip():
             prose += 1
     return prose
 
