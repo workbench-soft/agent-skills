@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Accessibility test fixtures** stop accepting connections before forcibly closing existing connections, with a regression test for shutdown ordering.
+
 - **Keyword checks** reject malformed backtick fence openers as prose and resume checking only after a valid matching closer.
 
 - **Prose budget** count fenced examples with matching marker types and valid closing lengths, so prose after a closing fence is counted correctly.
