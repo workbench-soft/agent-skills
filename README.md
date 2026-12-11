@@ -508,7 +508,9 @@ without asking first. It clicks to the exact screen, fills the fields it
 knows, and presses each consent, permission and Save button. It stops only
 at a login, a CAPTCHA, a secret or a payment, then finishes and checks the
 result. A step it can't reach goes in one script, `scripts/person-steps/<task>.ps1`,
-and you get one PowerShell line that runs it.
+and you get one PowerShell line that runs it. A tab where you act gets a
+title such as `>>> Claude Code: sign in as account-02 <<<`, so Ctrl+Shift+A
+finds it among all your tabs.
 
 **`hung-process`** frees a stuck run on Windows: a command silent for 5
 minutes, a busy port, a file lock. It stops only the dev tools of its own
