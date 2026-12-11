@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Keyword checks** reject malformed backtick fence openers as prose and resume checking only after a valid matching closer.
+
 - **Prose budget** count fenced examples with matching marker types and valid closing lengths, so prose after a closing fence is counted correctly.
 
 - **Skill checks** detect missing and extra repository skill copies as well as changed content, with regression coverage for both directions.
