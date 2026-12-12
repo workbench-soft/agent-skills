@@ -29,12 +29,16 @@ for (const name of ["ordinary path", "owner's skills", "a'b'c", "literal $value;
       timeout: 30_000,
       env: { ...process.env, RELINK_TEST_LOG: native(log), AGENT_SKILLS_HOOK: "" },
     };
+    // Pass the script and paths without native Windows command-line quote processing.
     const setup =
-      relink +
-      `\nroot=$1; hooks_dir=$2; git_hooks_path() { printf "%s\\n" "$hooks_dir"; }\n` +
-      `hook_names="post-merge post-checkout"; hook_marker="# managed hook"; install_relink_hooks`;
-    const args = ["-c", setup, "relink-test", native(root), native(hooks)];
-    const create = spawnSync("sh", args, options);
+      relink.replaceAll("\r\n", "\n") +
+      `\nroot=$RELINK_TEST_ROOT; hooks_dir=$RELINK_TEST_HOOKS; git_hooks_path() { printf "%s\\n" "$hooks_dir"; }\n` +
+      `hook_names="post-merge post-checkout"; hook_marker="# managed hook"; install_relink_hooks\n`;
+    const create = spawnSync("sh", [], {
+      ...options,
+      input: setup,
+      env: { ...options.env, RELINK_TEST_ROOT: native(root), RELINK_TEST_HOOKS: native(hooks) },
+    });
     assert.equal(create.status, 0, create.stderr);
     assert.equal(readFileSync(foreign, "utf8"), "#!/bin/sh\n# foreign hook\n");
     const syntax = spawnSync("sh", ["-n", native(managed)], options);
