@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** pass relink hook fixture scripts over stdin and paths through environment variables to avoid native Windows command-line quote processing without weakening the hook assertions.
+
 - **CI** correct relink hook regression test formatting so the required lint gate can run all existing tests.
 
 - **Installer** quote apostrophes in checkout paths when generating Git relink hooks, so the hooks still invoke the exact installer.
