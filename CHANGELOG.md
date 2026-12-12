@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **CI** correct relink hook regression test formatting so the required lint gate can run all existing tests.
+
 - **Installer** quote apostrophes in checkout paths when generating Git relink hooks, so the hooks still invoke the exact installer.
 
 - **Accessibility test fixtures** stop accepting connections before forcibly closing existing connections, with a regression test for shutdown ordering.
