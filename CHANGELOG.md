@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Installer** quote apostrophes in checkout paths when generating Git relink hooks, so the hooks still invoke the exact installer.
+
 - **Accessibility test fixtures** stop accepting connections before forcibly closing existing connections, with a regression test for shutdown ordering.
 
 - **Keyword checks** reject malformed backtick fence openers as prose and resume checking only after a valid matching closer.
