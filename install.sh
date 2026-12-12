@@ -324,7 +324,7 @@ git_hooks_path() {
 install_relink_hooks() {
   dir=$(git_hooks_path) || return 0
   mkdir -p "$dir"
-  quoted=$(printf '%s' "$root/install.sh" | sed "s/'/'\\''/g")
+  quoted=$(printf '%s' "$root/install.sh" | sed "s/'/'\\\\''/g")
   for name in $hook_names; do
     file="$dir/$name"
     if [ -f "$file" ] && ! grep -qF "$hook_marker" "$file"; then
