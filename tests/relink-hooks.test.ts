@@ -22,19 +22,19 @@ for (const name of ["ordinary path", "owner's skills", "a'b'c", "literal $value;
     const foreign = join(hooks, "post-checkout");
     mkdirSync(root);
     mkdirSync(hooks);
-    writeFileSync(installer, '#!/bin/sh\nprintf \'%s\' "$0" > "$RELINK_TEST_LOG"\n');
+    writeFileSync(installer, `#!/bin/sh\nprintf '%s' "$0" > "$RELINK_TEST_LOG"\n`);
     writeFileSync(foreign, "#!/bin/sh\n# foreign hook\n");
     const options = {
       encoding: "utf8" as const,
       timeout: 30_000,
       env: { ...process.env, RELINK_TEST_LOG: native(log), AGENT_SKILLS_HOOK: "" },
     };
-    const create = spawnSync("sh", [
-      "-c",
-      relink + '\nroot=$1; hooks_dir=$2; git_hooks_path() { printf "%s\\n" "$hooks_dir"; }\n' +
-        'hook_names="post-merge post-checkout"; hook_marker="# managed hook"; install_relink_hooks',
-      "relink-test", native(root), native(hooks),
-    ], options);
+    const setup =
+      relink +
+      `\nroot=$1; hooks_dir=$2; git_hooks_path() { printf "%s\\n" "$hooks_dir"; }\n` +
+      `hook_names="post-merge post-checkout"; hook_marker="# managed hook"; install_relink_hooks`;
+    const args = ["-c", setup, "relink-test", native(root), native(hooks)];
+    const create = spawnSync("sh", args, options);
     assert.equal(create.status, 0, create.stderr);
     assert.equal(readFileSync(foreign, "utf8"), "#!/bin/sh\n# foreign hook\n");
     const syntax = spawnSync("sh", ["-n", native(managed)], options);
@@ -44,7 +44,8 @@ for (const name of ["ordinary path", "owner's skills", "a'b'c", "literal $value;
     assert.equal(readFileSync(log, "utf8"), native(installer));
     rmSync(log);
     const guarded = spawnSync("sh", [native(managed)], {
-      ...options, env: { ...options.env, AGENT_SKILLS_HOOK: "1" },
+      ...options,
+      env: { ...options.env, AGENT_SKILLS_HOOK: "1" },
     });
     assert.equal(guarded.status, 0, guarded.stderr);
     assert.equal(existsSync(log), false);
