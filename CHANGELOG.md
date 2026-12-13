@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **MCP tests** keep the file permission regression tests within the formatter's line width.
+
 - **MCP copy** create new configuration files with owner-only read and write access on POSIX. Existing permissions stay unchanged.
 
 - **Voice test** reject non-string voice filters before constructing playback process arguments.
