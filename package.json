@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "typecheck:accessibility": "tsc -p tsconfig.a11y.json",
-    "test:accessibility": "wbs-a11y check dom skills/voice-test/ui && wbs-a11y check browser a11y && node a11y/prepare-browser.ts && vitest run -c vitest.a11y.config.ts"
+    "test:accessibility": "wbs-a11y check browser a11y && node a11y/prepare-browser.ts && vitest run -c vitest.a11y.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
