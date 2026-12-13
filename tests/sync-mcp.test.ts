@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 const script = fileURLToPath(new URL("../agents/sync-mcp.mts", import.meta.url));
 
 for (const existing of [false, true]) {
-  test(existing ? "MCP sync retains existing file modes" : "MCP sync creates private files", (t) => {
+  const name = existing ? "MCP sync retains existing file modes" : "MCP sync creates private files";
+  test(name, (t) => {
     const root = mkdtempSync(join(tmpdir(), "sync-mcp-"));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const claude = join(root, "claude.json");
