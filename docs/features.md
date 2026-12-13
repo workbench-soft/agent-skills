@@ -327,6 +327,7 @@ Spec: [agent-instructions](../specs/agent-instructions.md).
 
 - **What it gives** the time on each prompt, the Chrome only hook, the archive block and the `TODO.md` reminder in Claude Code, and the time hook in Codex and Kimi Code.
 - **MCP copy** the user MCP servers of Claude Code go to Codex and Kimi Code.
+  New configuration files are private to the owner on POSIX.
 - **Limits** needs Node 24. An install from `agent-skills-private` left its own markers, and the install takes those blocks over.
 
 Spec: [claude-hooks](../specs/claude-hooks.md), [any-agent](../specs/any-agent.md).

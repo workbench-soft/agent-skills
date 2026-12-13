@@ -26,7 +26,7 @@ const servers: Record<string, Server> = JSON.parse(read(claudeFile) || "{}").mcp
 function write(file: string, text: string, what: string): void {
   if (read(file) === text.trimStart()) return console.log(`MCP servers already ${what} ${file}`);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, text);
+  writeFileSync(file, text, { mode: 0o600 });
   console.log(`MCP servers ${uninstall ? "removed from" : "written to"} ${file}`);
 }
 

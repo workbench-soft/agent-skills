@@ -47,7 +47,8 @@ mempalace and the MCP gateway connected.
 - **`agents/sync-mcp.mts`** reads the user servers of `~/.claude.json`. It
   writes them between marker lines at the end of `~/.codex/config.toml`, and
   merges them by name into `~/.kimi-code/mcp.json`. A server the person defined
-  outside the markers stays theirs.
+  outside the markers stays theirs. New MCP configuration files use owner-only
+  read and write access on POSIX. Existing file permissions stay unchanged.
 - **`agents/kimi-hooks.mts`** writes the Kimi `[[hooks]]` tables between
   marker lines at the end of `config.toml`. Kimi rejects any key past
   `event`, `matcher`, `command` and `timeout`. It takes the time hook from

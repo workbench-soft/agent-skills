@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **MCP copy** create new configuration files with owner-only read and write access on POSIX. Existing permissions stay unchanged.
+
 - **Voice test** reject non-string voice filters before constructing playback process arguments.
 
 - **CI** pass relink hook fixture scripts over stdin and paths through environment variables to avoid native Windows command-line quote processing without weakening the hook assertions.
