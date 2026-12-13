@@ -6,11 +6,11 @@ import { request, type IncomingMessage } from "node:http";
 import { Readable } from "node:stream";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { body } from "./server-http.ts";
+import { body } from "../ui/server-http.ts";
 
 const server = spawn(
   process.execPath,
-  [fileURLToPath(new URL("server.ts", import.meta.url)), "--no-open"],
+  [fileURLToPath(new URL("../ui/server.ts", import.meta.url)), "--no-open"],
   { env: { ...process.env, VOICE_TEST_SERVER: "1" }, stdio: ["ignore", "pipe", "ignore"] },
 );
 let base = "";
