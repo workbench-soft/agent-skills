@@ -2,9 +2,11 @@
 //   mise run test
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { request } from "node:http";
+import { request, type IncomingMessage } from "node:http";
+import { Readable } from "node:stream";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { body } from "./server-http.ts";
 
 const server = spawn(
   process.execPath,
@@ -77,3 +79,11 @@ test("invalid filters fail before a player starts", async () => {
   const state = await fetch(`${base}api/state`).then((result) => result.json());
   assert.equal(state.playing, false);
 });
+
+for (const invalid of [{ groups: [["female"]] }, { line: ["en"] }, { lang: ["en"] }]) {
+  test(`rejects non-string voice filters: ${Object.keys(invalid).join(",")}`, async () => {
+    const payload = { groups: ["female"], line: "en", lang: "en", ...invalid };
+    const request = Readable.from([JSON.stringify(payload)]) as unknown as IncomingMessage;
+    await assert.rejects(body(request), /Choose valid voice filters/);
+  });
+}

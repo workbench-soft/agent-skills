@@ -28,9 +28,13 @@ export async function body(request: IncomingMessage): Promise<Pick> {
   if (
     !Array.isArray(pick.groups) ||
     !pick.groups.length ||
-    !pick.groups.every((group) => ["female", "male", "child"].includes(String(group))) ||
-    !["", "en", "ru", "mix", "chunks"].includes(String(pick.line)) ||
-    !["en,ru", "en", "ru", "all"].includes(String(pick.lang))
+    !pick.groups.every(
+      (group) => typeof group === "string" && ["female", "male", "child"].includes(group),
+    ) ||
+    typeof pick.line !== "string" ||
+    !["", "en", "ru", "mix", "chunks"].includes(pick.line) ||
+    typeof pick.lang !== "string" ||
+    !["en,ru", "en", "ru", "all"].includes(pick.lang)
   )
     throw new Error("Choose valid voice filters.");
   if (
