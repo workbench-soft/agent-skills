@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Accessibility test fixtures** cover tracked HTTP response termination and release ordering during service shutdown.
+
 - **Rules installer** cover literal marker lookalikes and preserve user text across LF and CRLF files.
 
 - **CI** pin mise-action v5.6.0 to its verified release commit.
