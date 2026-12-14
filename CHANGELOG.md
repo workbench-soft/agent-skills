@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Keyword checks** cover independent list items and lowercase keywords in prose, inline code and quoted examples.
+
 - **Voice test** cover pitch limits and explicit voice ID validation with regression tests.
 
 - **MCP tests** keep the file permission regression tests within the formatter's line width.
