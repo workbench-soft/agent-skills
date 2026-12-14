@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Skill catalog** cover exact metadata length limits, empty descriptions and invalid skill names with regression tests.
+
 - **Keyword checks** cover front matter on CRLF files and managed block boundaries with regression tests.
 
 - **Accessibility tests** wait for playback status recovery before checking that Play and Stop return to their idle states.
