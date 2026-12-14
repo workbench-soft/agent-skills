@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Keyword checks** cover front matter on CRLF files and managed block boundaries with regression tests.
+
 - **Accessibility tests** wait for playback status recovery before checking that Play and Stop return to their idle states.
 
 - **Legal check** cover use restrictions, permissive alternatives and missing or custom licenses with regression tests.
