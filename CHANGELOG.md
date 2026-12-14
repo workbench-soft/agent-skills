@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Voice test** cover pitch limits and explicit voice ID validation with regression tests.
+
 - **MCP tests** keep the file permission regression tests within the formatter's line width.
 
 - **MCP copy** create new configuration files with owner-only read and write access on POSIX. Existing permissions stay unchanged.
