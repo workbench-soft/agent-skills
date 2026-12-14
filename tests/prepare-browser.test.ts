@@ -15,9 +15,11 @@ function fixture(t: TestContext) {
   writeFileSync(join(pkg, "package.json"), '{"name":"playwright"}');
   writeFileSync(
     join(pkg, "cli.js"),
-    "console.log(JSON.stringify(process.argv.slice(2))); process.exitCode = Number(process.env.FAKE_EXIT);",
+    "console.log(JSON.stringify(process.argv.slice(2)));\n" +
+      "if (process.env.FAKE_EXIT === 'signal') process.kill(process.pid, 'SIGTERM');\n" +
+      "else process.exitCode = Number(process.env.FAKE_EXIT);",
   );
-  return (executable = "", exit = 0) =>
+  return (executable = "", exit: number | "signal" = 0) =>
     spawnSync(process.execPath, [script], {
       env: {
         ...process.env,
@@ -46,3 +48,13 @@ test("a failed browser install still fails preparation", (t) => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Chromium installation failed \(7\)/);
 });
+
+test(
+  "a terminated Chromium installer fails preparation",
+  { skip: process.platform === "win32" },
+  (t) => {
+    const result = fixture(t)("", "signal");
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Chromium installation failed/);
+  },
+);

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Accessibility test setup** cover failure when Chromium installation is terminated by a signal.
+
 - **Accessibility test fixtures** cover tracked HTTP response termination and release ordering during service shutdown.
 
 - **Rules installer** cover literal marker lookalikes and preserve user text across LF and CRLF files.
