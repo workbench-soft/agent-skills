@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Rules installer** cover literal marker lookalikes and preserve user text across LF and CRLF files.
+
 - **CI** pin mise-action v5.6.0 to its verified release commit.
 
 - **Skill checks** cover local link fragments, missing references and ignored example or external links with regression tests.
