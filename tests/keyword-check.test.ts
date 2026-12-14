@@ -58,8 +58,7 @@ test("allows lowercase keywords in inline code and quoted examples", () => {
 
 test("front matter ends at its closing delimiter on CRLF files", () => {
   const result = check(
-    ["---", "description: generated metadata", "---", "", "Unqualified prose."].join("\r
-"),
+    ["---", "description: generated metadata", "---", "", "Unqualified prose."].join("\r\n"),
   );
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:5 no MUST/);
