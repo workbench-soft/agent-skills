@@ -37,3 +37,21 @@ test("tilde fence info strings allow backticks and restore prose checking", () =
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:4 no MUST/);
 });
+
+test("checks each list item independently", () => {
+  const result = check(["- MUST pass.", "- Missing a keyword.", "- SHOULD pass."].join("\n"));
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /sample\.md:2 no MUST/);
+  assert.doesNotMatch(result.stderr, /sample\.md:(1|3) /);
+});
+
+test("rejects lowercase keywords in prose even with an uppercase keyword", () => {
+  const result = check("The agent MUST check and should report.");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /sample\.md:1 lowercase key word/);
+});
+
+test("allows lowercase keywords in inline code and quoted examples", () => {
+  const result = check('The agent MUST use `should` and "may" only as examples.');
+  assert.equal(result.status, 0, result.stderr);
+});
