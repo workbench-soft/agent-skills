@@ -1,5 +1,9 @@
 # Workflow rules
 
+**MERGE NOW — DO NOT WAIT FOR PR CI.** The agent MUST attempt a guarded merge
+of each ready change in the current turn, without waiting for optional CI.
+GitHub-required protections MUST stay enforced.
+
 These rules MUST set how each change gets planned, run, shipped and reported.
 The writing rules MUST come from `writing-style.instructions.md` and the code
 rules from `code.instructions.md`, both beside this file. A private rules file
@@ -91,10 +95,16 @@ names MUST win.
 - **Safety** force push, `--no-verify` and `gh pr merge --admin` MUST NOT be
   used. Direct pushes to the default branch MUST NOT bypass the PR.
   Tests MUST NOT touch a shared or production environment.
-- **Checks** pending, missing, failed or cancelled optional PR checks MUST NOT
-  delay the merge request. The agent MUST NOT wait for CI on the PR branch.
+- **Checks** pending, missing, skipped, failed or cancelled optional PR checks
+  MUST NOT delay the merge request. The agent MUST NOT wait, poll, sleep or
+  defer a ready merge for optional CI. Unavailable local checks MUST be
+  recorded as unverified, not treated as a merge blocker.
   GitHub-required reviews and checks MUST NOT be bypassed; a rejected merge
   MUST report the exact blocker. The merge MUST guard the expected head SHA.
+- **Before answering** the agent MUST refresh main and its branch, review the
+  diff, mark a coherent draft ready and call the guarded merge immediately.
+  The agent MUST report the actual merge result or exact rejection; an open
+  PR with no specific blocker MUST NOT be a stopping point.
 - **Delivery** the agent MUST verify main checks and the release or deployment
   for the merged change. Local deployments MUST wait for those checks and
   MUST NOT compete with an active CI deployment.

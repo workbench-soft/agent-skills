@@ -176,7 +176,9 @@ rules file of yours MAY add to it, and its line wins.
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
 - **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
-  for optional branch CI. It respects GitHub-required reviews and guards the SHA.
+  for optional branch CI, including unavailable or pending local checks.
+  Before answering, the agent MUST mark a ready draft ready and attempt the
+  guarded merge. GitHub-required protections MUST stay enforced.
   Main checks and the release or deployment MUST be verified afterward.
   The agent picks a new branch itself before the first edit and doesn't ask
   you, so the app's `propose_branch` card stays away. A branch you name wins.
