@@ -55,3 +55,28 @@ test("allows lowercase keywords in inline code and quoted examples", () => {
   const result = check('The agent MUST use `should` and "may" only as examples.');
   assert.equal(result.status, 0, result.stderr);
 });
+
+test("front matter ends at its closing delimiter on CRLF files", () => {
+  const result = check(
+    ["---", "description: generated metadata", "---", "", "Unqualified prose."].join("\r\n"),
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /sample\.md:5 no MUST/);
+  assert.doesNotMatch(result.stderr, /sample\.md:2 /);
+});
+
+test("managed blocks do not suppress checks before or after them", () => {
+  const result = check(
+    [
+      "Unqualified prose before.",
+      "<!-- BEGIN: generated -->",
+      "Unqualified generated content.",
+      "<!-- END: generated -->",
+      "Unqualified prose after.",
+    ].join("\n"),
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /sample\.md:1 no MUST/);
+  assert.match(result.stderr, /sample\.md:5 no MUST/);
+  assert.doesNotMatch(result.stderr, /sample\.md:3 /);
+});
