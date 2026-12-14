@@ -14,3 +14,21 @@ test("a license kept at a URL stays flagged", () => {
   assert.equal(riskOf("SEE LICENSE IN LICENSE.md"), "no clear license");
   assert.equal(riskOf("SEE LICENSE IN https://example.com/eula"), "no clear license");
 });
+
+test("use restrictions are flagged for review", () => {
+  assert.equal(riskOf("BUSL-1.1"), "use limits");
+  assert.equal(riskOf("CC-BY-NC-4.0"), "use limits");
+  assert.equal(riskOf("MIT AND BUSL-1.1"), "use limits");
+});
+
+test("an unrestricted alternative clears the restriction", () => {
+  assert.equal(riskOf("BUSL-1.1 OR MIT"), undefined);
+  assert.equal(riskOf("MIT OR CC-BY-NC-4.0"), undefined);
+});
+
+test("missing and custom licenses stay flagged", () => {
+  assert.equal(riskOf(""), "no clear license");
+  assert.equal(riskOf("unknown"), "no clear license");
+  assert.equal(riskOf("UNLICENSED"), "no clear license");
+  assert.equal(riskOf("custom"), "no clear license");
+});
