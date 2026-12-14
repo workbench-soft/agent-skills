@@ -33,8 +33,8 @@ export async function exerciseFailures(theme: "light" | "dark") {
     fixture.api.errors.add("/api/play");
     await fixture.page.locator("#play").click();
     await fixture.page.locator("#log").filter({ hasText: "Could not play:" }).waitFor();
-    expect(await fixture.page.locator("#play").isEnabled()).toBe(true);
-    expect(await fixture.page.locator("#stop").isDisabled()).toBe(true);
+    await expect.poll(() => fixture.page.locator("#play").isEnabled()).toBe(true);
+    await expect.poll(() => fixture.page.locator("#stop").isDisabled()).toBe(true);
     await audit(fixture, "playback service failure");
 
     fixture.api.errors.delete("/api/play");

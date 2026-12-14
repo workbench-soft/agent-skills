@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Accessibility tests** wait for playback status recovery before checking that Play and Stop return to their idle states.
+
 - **Legal check** cover use restrictions, permissive alternatives and missing or custom licenses with regression tests.
 
 - **Keyword checks** cover independent list items and lowercase keywords in prose, inline code and quoted examples.
