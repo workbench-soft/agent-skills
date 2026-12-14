@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Prose budget** cover exact line limits and mixed-file failure status with regression tests.
+
 - **Skill catalog** cover exact metadata length limits, empty descriptions and invalid skill names with regression tests.
 
 - **Keyword checks** cover front matter on CRLF files and managed block boundaries with regression tests.
