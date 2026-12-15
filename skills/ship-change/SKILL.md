@@ -20,8 +20,13 @@ permit a direct push to the default branch.
 3. **Record** the change MUST follow the repo's spec and changelog rules.
    Missing changelogs MUST get `CHANGELOG.md` with `## Unreleased`.
    Feature changes MUST update their docs in the same PR.
-4. **Validate** the agent MAY run targeted checks that catch immediate risks.
-   Full lint, build and test suites MUST run after merge on main; optional
+4. **Commit quality** before every commit, the agent MUST run repository-pinned
+   formatting and lint on applicable changed files. It MUST fix or isolate
+   known violations and rerun affected checks. Cloud/API agents MUST explicitly
+   attempt both through approved tools; unavailable checks MUST be recorded as
+   unverified, not passed. Unrelated edits MUST remain untouched.
+5. **Validate** the agent MAY run other targeted checks that catch immediate
+   risks. Full builds and test suites MUST run after merge on main; optional
    branch CI MUST NOT gate a GitHub-permitted merge.
 5. **Publish** the agent MUST open a draft PR after the first commit and push
    later commits to it. Before marking it ready, the agent MUST update its
