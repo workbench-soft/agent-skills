@@ -11,7 +11,7 @@ For each slice, the agent MUST run relevant targeted checks before merge where a
 
 ## Build
 
-- **Production** the agent MUST build the output with the repo's own command.
+- **Production** the agent MUST verify the merged slice's build with the repo's own command or CI result.
 - **Size or speed claims** a fix that claims a gain MUST give the before and
   after numbers, in its commit or in the report.
 - **Stable output** what two builds of the same code are meant to share, such
@@ -19,7 +19,7 @@ For each slice, the agent MUST run relevant targeted checks before merge where a
 
 ## Run it
 
-The agent MUST start the built app the way users receive it: the static output
+After merge, the agent MUST exercise the built app the way users receive it: the static output
 behind a local server, the API on its dev database, the CLI with real
 arguments. It MUST run from the worktree with its own free port, database and
 emulator, and the user's copy keeps running.
@@ -36,8 +36,8 @@ emulator, and the user's copy keeps running.
 
 ## A part with its own toolchain
 
-- **Own tool** the agent MUST build and test it with Gradle, Xcode, cargo or
-  whatever it uses.
+- **Own tool** the agent MUST verify the relevant build and test results with
+  Gradle, Xcode, cargo or the repo's other toolchain.
 - **No SDK here** the agent MUST compile and test the parts it can, such as
   `javac` against the stub jars in the Gradle cache, and say so in the report.
 - **Needs a device** unavailable device or account checks MUST be reported as

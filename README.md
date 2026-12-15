@@ -329,12 +329,10 @@ finding before it goes on:
 - **The person** speed, UX and accessibility, reliability offline.
 - **Mobile** the platform and its store.
 
-Each agent proves its findings and fixes the safe ones, one commit each. The
-main agent checks each commit as soon as its report lands and picks it onto the
-audit branch, so a slow angle holds up no fix. Then it runs the checks, a
-build and the app itself, and has a fresh reviewer read the diff. It opens the
-PR and immediately requests merge, then verifies main CI. Migrations, product calls and anything touching money or
-keys go in `TODO.md` with the reason.
+Each agent proves its findings and fixes the safe ones. The main agent
+MUST ship each independently safe fix through its own PR as reports arrive.
+It MUST request merge immediately and verify main checks and delivery.
+Other findings and optional reviews MUST NOT delay a ready fix.
 
 **`git-worktrees`** puts isolated work in its own folder, and your
 checkout stays as it is. It copies the ignored files the app needs, such as
