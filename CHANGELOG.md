@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Installer** document how to refresh a context-only installation without adding hooks, permission rules or MCP copies.
+
 - Require repository-pinned formatting and lint on affected files before every coding-agent commit, including explicit cloud/API attempts and honest unverified results.
 
 - **Accessibility test setup** cover failure when Chromium installation is terminated by a signal.
