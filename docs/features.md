@@ -88,7 +88,7 @@ Spec: [app-audit](../specs/app-audit.md).
 ## Specs first
 
 - **Skill** `specs`.
-- **What it gives** one spec per feature in `specs/<feature>.md`, written before the code. A change adds a dated entry, and a bug fix gets none unless it changes the design, the data or several modules.
+- **What it gives** one canonical spec per feature, committed and published before implementation. Each slice has a stable task ID, acceptance criteria, dependencies and evidence. Each implementation PR updates the checklist. Merged and verified states stay separate. A new agent can resume from the spec without chat history.
 
 Spec: [specs-skill](../specs/specs-skill.md).
 

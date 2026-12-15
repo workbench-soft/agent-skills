@@ -80,3 +80,23 @@ None written down yet.
 - **Why** features shipped with a spec that no doc pointed to, so a reader of `docs/features.md` could not find the plan behind a feature.
 - **Changes** `skills/specs/SKILL.md` asks for a `Spec:` link at the end of the feature's section in `docs/features.md`.
 - **Docs** `docs/features.md` of this repo links each spec the same way.
+
+### 2026-12-16 Spec first and resumable delivery
+
+- **Why** every feature needs a durable plan before implementation. A different agent must be able to resume from GitHub without chat history.
+- **Decision** extend the existing `specs` skill. Keep one canonical spec per feature and give each slice a stable ID, dependencies, acceptance criteria and evidence.
+- **Delivery** commit the plan before implementation. Publish an early PR or merge an independent plan. Update the checklist in each implementation PR and record post-merge verification separately. Keep incomplete work visible.
+- **Scope** shared workflow, spec and ship skills, catalog, README, feature docs and changelog. Private rules, cloud worker paths and GPT sync templates follow in the private repository.
+
+#### Acceptance checklist
+
+- [x] S01: Shared spec format and resume rules cover new and existing specs, small fixes, cross-repo work and concurrent agents.
+- [x] S02: Shared workflow and shipping rules require a committed plan and matching progress updates for local, remote and delegated agents.
+- [x] S03: Catalog and docs match the changed skill. Main and applicable release checks remain recorded separately.
+
+#### Continuation
+
+- Baseline: `41b2c8a0a332e1f0d125186e2d7d5494fef61a1f` in `workbench-soft/agent-skills`.
+- Implementation: PR [#191](https://github.com/workbench-soft/agent-skills/pull/191) contains S01-S03. The checklist marks implemented scope, not merged or verified delivery.
+- Next: merge PR #191, verify main and update Workbench-specific cloud and account rules.
+- Verification: pending. Pinned Oxfmt and markdownlint-cli2 were requested; registry DNS failed. The catalog entry and skill metadata were compared. Full skill checks, main and release remain unverified. Account adoption is separate.

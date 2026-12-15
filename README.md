@@ -197,8 +197,9 @@ rules file of yours MAY add to it, and its line wins.
   before repository edits. Each independently safe slice MUST have its own PR
   and immediate guarded merge attempt. This MUST apply to local and cloud
   agents in any repository, including dependent stacks.
-- **Plan** each feature gets a spec in `specs/` before the code. Each change
-  updates the docs it makes stale, and each command runs through mise.
+- **Plan** each feature MUST start from a committed and published spec.
+  Each implementation PR MUST update stable task IDs and progress evidence.
+  Local and cloud agents MUST be able to resume from the spec alone.
 - **Commit quality** before every commit, agents MUST run repo-pinned formatting and lint on changed files, including explicit cloud/API attempts; unavailable checks MUST be reported as unverified.
 - **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
   for optional branch CI, including unavailable or pending local checks.
@@ -281,11 +282,11 @@ shipping rules. It MUST plan with split-work and ship each independently safe
 slice in its own immediately merged PR with the ticket key. A completion status
 MUST wait for all required slices and verified delivery.
 
-**`specs`** keeps one spec per feature in `specs/<feature>.md`, written before
-the code. Work on a feature with a spec adds a dated entry to that file, and a
-further tweak in the same session extends the entry. A bug fix gets no spec,
-unless it changes the design, the data or several modules. Each spec opens
-with a one-pager.
+**`specs`** keeps one canonical spec per feature. The agent MUST publish the
+plan before implementation. Each task MUST have an ID and acceptance
+criteria. Each implementation PR MUST update the checklist and evidence.
+A new agent MUST be able to resume from the spec without chat history.
+A narrow fix MAY skip a new spec but MUST correct affected existing specs.
 
 **`one-pager`** writes a spec, a design doc or a write-up in 2 passes. The
 full text comes first, with every fact and decision. Then a one-pager on top

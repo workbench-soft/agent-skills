@@ -34,22 +34,26 @@ independently testable and safe slice MUST have its own PR and an immediate
 guarded merge attempt when ready. A stack MUST NOT hold back a ready parent.
 GitHub-required protections MUST remain enforced.
 
-## A spec per feature
+## Spec first and resumable delivery
 
-A feature or a change to one MUST start as a spec under `specs/` at the repo
-root. The agent MUST load the `specs` skill before the first edit, and the
-work MUST then follow the spec.
+Every coding agent MUST load [specs](skills/specs/SKILL.md) before the first
+edit of a new or resumed task. This rule MUST apply to local, cloud,
+connector-only, scheduled and delegated workers.
 
-- **One per feature** each feature MUST have one `specs/<feature>.md`, such as
-  `specs/photo-upload.md`. Work on a feature that has a spec MUST add an entry
-  to that file.
-- **Same session** a further tweak to the same feature SHOULD extend the entry
-  the session already wrote.
-- **Bug fix** a bug fix MAY skip the spec, unless it changes the design, the
-  data or several modules.
-- **First commit** the spec MUST land before any code, and the agent SHOULD go
-  on without asking.
-- **Kept** a spec MUST remain in the repo after the work is done.
+- **Plan first** each feature and behavior change MUST have one canonical
+  spec. The agent MUST commit and publish its plan before implementation.
+  An existing adequate committed plan MAY be reused for unchanged scope.
+- **Handoff** each spec MUST have stable task IDs, acceptance criteria,
+  dependencies, current evidence and the next action. Chat history MUST NOT
+  be required to continue.
+- **Progress** every feature implementation PR MUST update the spec or
+  linked cross-repo record and identify its task IDs. The agent MUST tick
+  only implemented tasks with evidence and keep verification separate.
+- **Resume** the agent MUST read the current spec, ownership and main before
+  editing. A missing required spec or skill MUST block new feature edits.
+- **Close** the agent MUST reconcile progress with main and required delivery
+  evidence. Small fixes and maintenance MAY skip a new spec under the
+  `specs` skill but MUST correct affected existing specs.
 
 ## Commands through mise
 

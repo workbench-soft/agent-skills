@@ -168,7 +168,7 @@
     },
     {
       "name": "specs",
-      "description": "Use before the first edit of any change: a feature, a follow-up tweak, a refactor, a bug fix. Also on \"write a spec\", \"plan this feature\", \"напиши спеку\", \"спланируй фичу\". Decides whether a spec is needed: features yes, bug fixes only when they rework design, data or several modules. Keeps one specs/<feature>.md per feature, adds a dated entry or creates the file, and lands it in the first commit before the code.",
+      "description": "Use before any feature, change, refactor, migration or resumed implementation, in every local, cloud or delegated coding agent: \"write a spec\", \"implement a spec\", \"напиши спеку\", \"доделай фичу\". Finds one canonical spec per feature, commits and publishes the plan before code, tracks stable task IDs and acceptance evidence, and updates progress with each slice so another agent can resume without chat history.",
       "path": "skills/specs/SKILL.md"
     },
     {
