@@ -45,33 +45,51 @@ Each planned slice MUST have a stable ID and a testable outcome.
 
 The agent MUST use this structure or map these fields into the existing spec:
 
-```markdown
+```text
 # <Feature>
+
 ## One-pager
+
 - Problem, target outcome, current state and next task.
+
 ## Scope and non-goals
+
 ## Current behavior and baseline
+
 - Repo, revision, entry points, existing limitations.
+
 ## Target behavior and user flows
+
 - Inputs, outputs, platform parity, UI states and failure paths.
+
 ## Design and decisions
+
 - Modules, files, data/API contracts, alternatives and trade-offs.
+
 ## Acceptance and verification
+
 - Observable criteria, relevant test commands, release checks.
+
 ## Implementation checklist
+
 - [ ] F01: <outcome>. Depends on: none. Paths: <paths>.
   Acceptance: <observable result>. Tests: <commands or checks>.
   State: planned. Evidence: none.
 - [ ] F02: <outcome>. Depends on: F01. Paths: <paths>.
   Acceptance: <observable result>. Tests: <commands or checks>.
   State: planned. Evidence: none.
+
 ## Continuation
+
 - Updated: <date>. Baseline: <repo and SHA>.
 - Active ownership: <claim or PR, or none>.
 - Next: <unclaimed task ID and concrete action>.
 - Blockers: <exact reason and resolution condition, or none>.
+
 ## Changes
+
 ### <date> <request or ticket>
+
 - Why, decisions, changed scope, docs and evidence.
 ```
 
