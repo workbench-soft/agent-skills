@@ -67,6 +67,26 @@ discovery without hooks, permission rules or MCP changes. Windows callers MAY
 use `install.ps1 -ContextOnly -Lang English` with Git Bash already installed.
 Removal MUST use the same option with `--uninstall --yes` or `-Uninstall -Yes`.
 
+To pick up new or removed skills after updating that clone, context-only users
+MUST rerun the installer in the same mode. This mode does not install the Git
+relink hooks described below. From the existing clone, the user MAY run:
+
+```sh
+git pull --ff-only
+./install.sh --context-only
+```
+
+On Windows, from the same clone in PowerShell, the user MAY run:
+
+```powershell
+git pull --ff-only
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -ContextOnly
+```
+
+The rerun keeps the last review language unless `--lang` or `-Lang` is supplied.
+Users SHOULD keep the context-only flag on later reruns to avoid adding hooks,
+permission rules or MCP copies.
+
 ### What it does
 
 The installer MUST keep one source folder and link supported local agents to it.
