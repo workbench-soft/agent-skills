@@ -1,12 +1,13 @@
 ---
 name: implement-ticket
-description: 'Use when there is a ticket to do or pick up, in any language: "do PROJ-123", "implement this ticket", "сделай тикет", a Jira link plus "do it". Reads the ticket, writes the plan to specs/, follows the repo checkout rules, makes the smallest clean change, updates the docs, commits each step with the ticket key, and moves the ticket to the matching status.'
+description: 'Use when asked to implement a ticket: "do PROJ-123", "implement this ticket", "сделай тикет", a Jira link plus "do it". Reads acceptance criteria, plans independently safe slices, merges each ready PR immediately with the ticket key, verifies delivery and moves the ticket to its matching status.'
 ---
 
 # Implement a ticket
 
-The agent MUST read the ticket, make the smallest change that meets it, ship
-that as a PR, then move the ticket to In Review.
+The agent MUST read the ticket, load [split-work](../split-work/SKILL.md)
+and deliver each independently safe slice through its own PR. The agent MUST
+keep the ticket open until its acceptance criteria and verification are complete.
 
 ## 1. Read the ticket
 
@@ -29,9 +30,9 @@ MUST save the URLs, since the PR MUST link them.
 - **Clear ask** it MUST be clear before the first edit. If it isn't, the
   agent MUST take the likeliest reading, write it in the spec and go on. The
   final answer MUST name it, and a question MAY come only at the end.
-- **Too big** a ticket that needs a redesign or covers several features
-  SHOULD get split. The agent SHOULD build the first part and propose the
-  rest in the final answer.
+- **Split** the agent MUST divide large tickets into independently testable
+  outcomes and deliver each ready PR immediately. It MUST continue with the
+  remaining in-scope slices rather than stop at a proposal.
 
 ## 2. Read the repo rules
 
@@ -48,10 +49,10 @@ The repo rules MUST beat this skill. The agent MUST read whichever exist:
 
 ## 3. Choose the checkout
 
-The agent MUST claim its files through `feature-queue` and use an isolated
-branch and worktree through `ship-change`. When another session holds those
-files, the agent MUST wait and check again. Existing local edits MUST stay
-untouched.
+The agent MUST claim its files through `feature-queue` and isolate each slice
+in its own branch and worktree through `ship-change`. If another session holds
+a slice's files, the agent MUST select independent unblocked work when possible.
+Existing local edits MUST stay untouched.
 
 - **Branch name** a worktree branch MUST hold the ticket key and follow the
   repo's pattern. With no pattern, it SHOULD be `proj-123-short-slug`.
@@ -159,10 +160,13 @@ process. It MUST NOT be reported as a successful verification.
 
 ## 8. Ship the change
 
-The agent MUST follow `ship-change` through a PR. It MUST load `create-pr` and
-put the ticket key first in the body. The agent MUST request immediate SHA-guarded merge without waiting for
-optional PR CI. Required GitHub protections MUST stay enforced. Main checks
-and delivery MUST be verified afterward.
+Each independently safe slice MUST follow `ship-change` through its own PR.
+The agent MUST load `create-pr` and put the ticket key first in each body.
+The agent MUST attempt a SHA-guarded merge immediately when a slice is ready.
+Optional PR CI and unfinished sibling slices MUST NOT delay merge. Required
+GitHub protections MUST stay enforced. Main checks and delivery MUST be
+verified afterward. The agent MUST refresh main and continue with the next
+slice until the ticket is complete.
 
 ## 9. Move the ticket to its shipped status
 
@@ -176,8 +180,9 @@ status by name:
 acli jira workitem transition --key PROJ-123 --status "In Review"
 ```
 
-An open PR MUST use the project's review status, such as "In Review" or
-"Code Review". Verified delivery MUST use its completion status. The agent
+A ticket with unfinished slices MUST remain in progress. A fully implemented
+ticket with outstanding review MUST use the project's review status. Verified
+delivery of every required slice MUST use its completion status. The agent
 MUST choose an available transition by name from the list.
 
 - **Not offered** when the current status doesn't offer it, the agent MUST
@@ -188,7 +193,7 @@ MUST choose an available transition by name from the list.
 
 ## 10. Report back
 
-1. The report MUST give the PR link and title with the verified revision.
+1. The report MUST give each slice's PR, merge state and verification evidence.
 2. It MUST give the ticket key and the status it now has.
 3. It MUST give the worktree path when it used one.
 4. It MUST list the commits, a line each.

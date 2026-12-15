@@ -78,7 +78,7 @@
     },
     {
       "name": "implement-ticket",
-      "description": "Use when there is a ticket to do or pick up, in any language: \"do PROJ-123\", \"implement this ticket\", \"сделай тикет\", a Jira link plus \"do it\". Reads the ticket, writes the plan to specs/, follows the repo checkout rules, makes the smallest clean change, updates the docs, commits each step with the ticket key, and moves the ticket to the matching status.",
+      "description": "Use when asked to implement a ticket: \"do PROJ-123\", \"implement this ticket\", \"сделай тикет\", a Jira link plus \"do it\". Reads acceptance criteria, plans independently safe slices, merges each ready PR immediately with the ticket key, verifies delivery and moves the ticket to its matching status.",
       "path": "skills/implement-ticket/SKILL.md"
     },
     {

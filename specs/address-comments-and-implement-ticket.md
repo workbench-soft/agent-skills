@@ -2,11 +2,9 @@
 
 ## One-pager
 
-- **Problem** `implement-ticket` always creates a worktree and PR.
-- **Fix** it follows the repo's checkout and shipping rules.
-- **How** a repo may allow clean, conflict free work on its default branch.
-- **Risk** repositories without such a rule keep the isolated worktree path.
-- **Next** ship the skill and update its README description.
+- **Contract** each independently safe ticket slice ships through its own PR.
+- **Delivery** merge ready slices immediately and verify main afterward.
+- **Status** the ticket remains open until all required slices are verified.
 
 ## What it does for the person
 
@@ -15,8 +13,8 @@ Answering review threads and carrying a ticket from plan to shipped code were ma
 ## User flows
 
 - **Address comments** one small commit and one reply per thread.
-- **Do a ticket** follows the repo's checkout rules, then moves to the status
-  that matches its direct push or PR.
+- **Do a ticket** follows split-work and repository rules. Each ready slice
+  ships independently; the ticket status reflects the whole task.
 - **Review** each comment is tagged C1 with its explanation E1.
 
 ## How it works: modules, files, data
@@ -25,8 +23,7 @@ Each entry below names the files it changed.
 
 ## Limits
 
-Ticket status transitions vary by project. Repositories without checkout
-instructions keep using a worktree and PR.
+Ticket status transitions vary by project. Required protections remain active.
 
 ## Changes
 
@@ -79,3 +76,9 @@ Answering review threads and doing a ticket from start to PR were manual every t
 - **Files** `skills/implement-ticket/SKILL.md`, `README.md` and this spec.
 - **Steps** update this spec first, then the skill, README and changelog.
 - **Docs** `README.md`, `CHANGELOG.md` and this spec.
+
+### 2026-12-15 Deliver each ticket slice independently
+
+- **Why** a large ticket is not a reason to delay ready fixes.
+- **Changes** apply split-work to planning, ownership, PRs and ticket status.
+- **Docs** update the README and feature description.
