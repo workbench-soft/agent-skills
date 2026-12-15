@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require repository-pinned formatting and lint on affected files before every coding-agent commit, including explicit cloud/API attempts and honest unverified results.
+
 - **Accessibility test setup** cover failure when Chromium installation is terminated by a signal.
 
 - **Accessibility test fixtures** cover tracked HTTP response termination and release ordering during service shutdown.
