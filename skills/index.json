@@ -18,7 +18,7 @@
     },
     {
       "name": "app-audit",
-      "description": "Use for an audit of a whole app, site or repo rather than one PR, in any language: \"audit the app\", \"what can be improved\", \"review the codebase from different angles\", \"проверь приложение\", \"что можно улучшить\". Starts one subagent per lens (bugs, security, architecture, libraries, performance, UX, legal, SEO) in its own worktree. Each proves findings and commits safe fixes. The main agent cherry-picks, verifies, merges the PR and writes TODO.md.",
+      "description": "Use for an audit of a whole app, site or repo rather than one PR: \"audit the app\", \"what can be improved\", \"проверь приложение\", \"что можно улучшить\". Parallel reviewers prove findings and commit safe fixes. The main agent ships independent fixes in separate PRs as reports arrive, verifies main and records remaining work.",
       "path": "skills/app-audit/SKILL.md"
     },
     {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ship independent app-audit fixes in separate PRs as findings arrive.
+
 - Require split-work before repository changes across coding agents. Each
   independently testable safe slice gets its own immediate-merge PR.
 

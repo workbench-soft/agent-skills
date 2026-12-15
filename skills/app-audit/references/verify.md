@@ -1,17 +1,17 @@
 # Verify the branch
 
-After the last fix, the agent MUST run every step below inside the worktree.
+For each slice, the agent MUST run relevant targeted checks before merge where available. Full checks MUST run on main after merge; optional checks MUST NOT delay delivery.
 
 ## Checks
 
-- **CI's checks** the agent MUST run each one CI runs: lint, the type check,
-  the full test suite.
+- **CI's checks** the agent MUST verify the applicable main lint, type check
+  and test results for each merged slice.
 - **Already red** a check that also fails on the default branch SHOULD be
   named in the report, and is left as it is.
 
 ## Build
 
-- **Production** the agent MUST build the output with the repo's own command.
+- **Production** the agent MUST verify the merged slice's build with the repo's own command or CI result.
 - **Size or speed claims** a fix that claims a gain MUST give the before and
   after numbers, in its commit or in the report.
 - **Stable output** what two builds of the same code are meant to share, such
@@ -19,7 +19,7 @@ After the last fix, the agent MUST run every step below inside the worktree.
 
 ## Run it
 
-The agent MUST start the built app the way users receive it: the static output
+After merge, the agent MUST exercise the built app the way users receive it: the static output
 behind a local server, the API on its dev database, the CLI with real
 arguments. It MUST run from the worktree with its own free port, database and
 emulator, and the user's copy keeps running.
@@ -36,12 +36,12 @@ emulator, and the user's copy keeps running.
 
 ## A part with its own toolchain
 
-- **Own tool** the agent MUST build and test it with Gradle, Xcode, cargo or
-  whatever it uses.
+- **Own tool** the agent MUST verify the relevant build and test results with
+  Gradle, Xcode, cargo or the repo's other toolchain.
 - **No SDK here** the agent MUST compile and test the parts it can, such as
   `javac` against the stub jars in the Gradle cache, and say so in the report.
-- **Needs a device** a part that takes a device, an account or a drive to test
-  MUST get a TODO.md line.
+- **Needs a device** unavailable device or account checks MUST be reported as
+  unverified, not as a passed check.
 
 ## CI
 
