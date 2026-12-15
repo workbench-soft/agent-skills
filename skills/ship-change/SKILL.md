@@ -9,6 +9,10 @@ Every change MUST use a branch and PR. The agent MUST request merge immediately
 when ready, without waiting for optional CI, then verify main and release. A clean checkout MUST NOT
 permit a direct push to the default branch.
 
+Before any edit, the agent MUST load [split-work](../split-work/SKILL.md)
+and apply this delivery workflow to each independently safe slice. The agent
+MUST NOT batch ready slices into one PR or wait for an unfinished sibling.
+
 ## Prepare the PR
 
 1. **Queue** the agent MUST claim planned files through `feature-queue` and

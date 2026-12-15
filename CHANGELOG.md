@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require split-work before repository changes across coding agents. Each
+  independently testable safe slice gets its own immediate-merge PR.
+
 - **Installer** document how to refresh a context-only installation without adding hooks, permission rules or MCP copies.
 
 - Require repository-pinned formatting and lint on affected files before every coding-agent commit, including explicit cloud/API attempts and honest unverified results.

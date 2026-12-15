@@ -40,6 +40,18 @@ Spec: [review-skill](../specs/review-skill.md).
 
 Spec: [reviewer-core](../specs/reviewer-core.md).
 
+## Split work
+
+- **Skill** `split-work`.
+- **What it gives** each safe and independently testable outcome has its own
+  PR. Ready slices merge immediately, even while the remaining task is open.
+- **Where** shared workflow instructions require the skill for every coding
+  agent and repository, including cloud and delegated work.
+- **Limits** coupled changes stay atomic when no safe intermediate state
+  exists. Required protections and post-merge verification remain active.
+
+Spec: [split-work](../specs/split-work.md).
+
 ## Pull requests
 
 - **Skill** `create-pr`.
