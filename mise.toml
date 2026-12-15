@@ -34,6 +34,10 @@ run = [
 
 [tasks.test]
 description = "Check the skills, run the unit tests, install and uninstall in a temp home"
+run = "mise run --jobs 1 test:core ::: e2e"
+
+[tasks."test:core"]
+description = "Check the skills and run the unit and accessibility tests"
 depends = ["install"]
 run = [
   "python scripts/check-skills.py",
@@ -42,8 +46,11 @@ run = [
   "python -B -m unittest discover -s skills/icon-styles/scripts",
   "node --test tests/*.test.ts skills/voice-test/backend/*.test.ts",
   "pnpm test:accessibility",
-  "sh scripts/install-in-temp-home.sh",
 ]
+
+[tasks.e2e]
+description = "Install, refresh and uninstall in disposable homes and Git clones"
+run = "sh scripts/install-in-temp-home.sh"
 
 [tasks.install]
 description = "Install the locked development tools"

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **CI** expose the existing isolated installer journeys as `mise run e2e` and
+  run the task in main Checks without removing the core or PowerShell tests.
+
 - Add regression checks for mandatory split-work activation and safe delivery rules.
 
 - Deliver independent ticket slices in separate immediately merged PRs.
