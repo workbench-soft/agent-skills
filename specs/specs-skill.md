@@ -90,12 +90,13 @@ None written down yet.
 
 #### Acceptance checklist
 
-- [ ] S01: Shared spec format and resume rules cover new and existing specs, small fixes, cross-repo work and concurrent agents.
-- [ ] S02: Shared workflow and shipping rules require a committed plan and matching progress updates for local, remote and delegated agents.
-- [ ] S03: Catalog and docs match the changed skill. Main and applicable release checks remain recorded separately.
+- [x] S01: Shared spec format and resume rules cover new and existing specs, small fixes, cross-repo work and concurrent agents.
+- [x] S02: Shared workflow and shipping rules require a committed plan and matching progress updates for local, remote and delegated agents.
+- [x] S03: Catalog and docs match the changed skill. Main and applicable release checks remain recorded separately.
 
 #### Continuation
 
 - Baseline: `41b2c8a0a332e1f0d125186e2d7d5494fef61a1f` in `workbench-soft/agent-skills`.
-- Next: implement S01-S03 in a focused PR, then update Workbench-specific rules and account rollout in the private repository.
-- Verification: pending. Run pinned formatting, lint, skill and catalog checks when available. Record actual merge and main evidence; do not infer account adoption from a repository merge.
+- Implementation: PR [#191](https://github.com/workbench-soft/agent-skills/pull/191) contains S01-S03. The checklist marks implemented scope, not merged or verified delivery.
+- Next: merge PR #191, verify main and update Workbench-specific cloud and account rules.
+- Verification: pending. Pinned Oxfmt and markdownlint-cli2 were requested; registry DNS failed. The catalog entry and skill metadata were compared. Full skill checks, main and release remain unverified. Account adoption is separate.

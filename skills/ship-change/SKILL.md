@@ -21,9 +21,10 @@ MUST NOT batch ready slices into one PR or wait for an unfinished sibling.
    branch. Another session's edits MUST stay untouched. The agent MUST pick
    the new branch itself, without a question, unless the person named one.
    Claude Code MUST NOT call `mcp__ccd_directory__propose_branch`.
-3. **Record** the change MUST follow the repo's spec and changelog rules.
+3. **Record** the agent MUST load `specs`. The agent MUST commit and publish
+   a feature plan before implementation or reuse an adequate committed plan.
    Missing changelogs MUST get `CHANGELOG.md` with `## Unreleased`.
-   Feature changes MUST update their docs in the same PR.
+   Each feature slice MUST update its spec checklist and docs in the PR.
 4. **Commit quality** before every commit, the agent MUST run repository-pinned
    formatting and lint on applicable changed files. It MUST fix or isolate
    known violations and rerun affected checks. Cloud/API agents MUST explicitly
@@ -50,6 +51,10 @@ failed, missing or cancelled optional PR checks MUST NOT delay this request.
   without weakening tests, and re-run release verification on the fix.
 - **No wait** optional branch CI MUST NOT become a pre-merge wait, including
   in background retries or when the PR is marked ready.
+- **Spec gate** before marking a feature PR ready, the agent MUST verify the
+  pre-implementation plan commit or recorded main spec revision. The agent
+  MUST verify task IDs and matching spec progress in the diff. A missing
+  plan or progress update MUST be repaired before the merge attempt.
 
 ## Merge and verify delivery
 
@@ -65,6 +70,7 @@ failed, missing or cancelled optional PR checks MUST NOT delay this request.
    the change. It MUST inspect the actual artifact or live app and its smoke
    check. A legitimate docs-only release skip MAY be reported with its reason.
 4. **Failure** a failed main check or release MUST stay active work. The agent
+   MUST reconcile the feature spec with actual merged and verification evidence. The agent
    MUST repair it through another immediate-merge PR and verify delivery again.
 5. **Cleanup** after verification, the agent MUST remove its worktree and
    branches through `git-worktrees` and release any remaining queue claim.

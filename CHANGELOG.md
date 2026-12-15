@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require a published feature plan before implementation and durable task
+  progress in every feature PR, including cloud and delegated sessions.
+
 - **CI** expose the existing isolated installer journeys as `mise run e2e` and
   run the task in main Checks without removing the core or PowerShell tests.
 
