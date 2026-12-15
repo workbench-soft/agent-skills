@@ -108,11 +108,12 @@ None written down yet.
 
 #### Acceptance checklist
 
-- [ ] S08: The spec skill requires registry reconciliation when publishing or updating a spec, including handoffs and post-merge verification.
-- [ ] S09: Shared workflow and shipping rules retain the registry evidence and prevent unverified completion. Documentation remains aligned.
+- [x] S08: The spec skill requires registry reconciliation when publishing or updating a spec, including handoffs and post-merge verification.
+- [x] S09: Shared workflow and shipping rules retain the registry evidence and prevent unverified completion. Documentation remains aligned.
 
 #### Continuation
 
 - Baseline: `a6120c5e12d9e169854b7d066a48e63e30881628`.
-- Next: implement S08-S09 and link the organization-specific rule. Keep unrelated register entries untouched.
+- Implementation: [PR #192](https://github.com/workbench-soft/agent-skills/pull/192) adds shared registry upkeep to specs, workflow and ship-change. Existing registry rows and ownership remain protected. Merge and verification are separate.
+- Next: merge the shared rule, wire the private organization register path and update the actual workspace register.
 - Verification: previous spec-first PR [#191](https://github.com/workbench-soft/agent-skills/pull/191) merged as `a6120c5e12d9e169854b7d066a48e63e30881628`. Required checks and release verification are not yet confirmed. Pinned formatter/linter unavailable in this isolated shell (npm EAI_AGAIN).

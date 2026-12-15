@@ -286,7 +286,8 @@ MUST wait for all required slices and verified delivery.
 plan before implementation. Each task MUST have an ID and acceptance
 criteria. Each implementation PR MUST update the checklist and evidence.
 A new agent MUST be able to resume from the spec without chat history.
-A narrow fix MAY skip a new spec but MUST correct affected existing specs.
+An organization specification register MUST track each changed spec when
+applicable. A narrow fix MAY skip a new spec but MUST correct affected existing specs.
 
 **`one-pager`** writes a spec, a design doc or a write-up in 2 passes. The
 full text comes first, with every fact and decision. Then a one-pager on top
