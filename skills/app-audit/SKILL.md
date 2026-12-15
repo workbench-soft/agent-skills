@@ -1,22 +1,22 @@
 ---
 name: app-audit
-description: 'Use for an audit of a whole app, site or repo rather than one PR, in any language: "audit the app", "what can be improved", "review the codebase from different angles", "проверь приложение", "что можно улучшить". Starts one subagent per lens (bugs, security, architecture, libraries, performance, UX, legal, SEO) in its own worktree. Each proves findings and commits safe fixes. The main agent cherry-picks, verifies, merges the PR and writes TODO.md.'
+description: 'Use for an audit of a whole app, site or repo rather than one PR: "audit the app", "what can be improved", "проверь приложение", "что можно улучшить". Parallel reviewers prove findings and commit safe fixes. The main agent ships independent fixes in separate PRs as reports arrive, verifies main and records remaining work.'
 ---
 
 # Audit an app and fix what is worth fixing
 
 Several agents MUST read the whole repo in parallel, each through its own
 lens, and fix the safe findings in a worktree of their own. The main agent MUST
-check each commit as its report lands, pick it onto one branch and merge a
-single PR. It MUST NOT ask the user a question between the request and the
-merge.
+check each commit as its report lands and ship each independently safe
+fix through [split-work](../split-work/SKILL.md). The agent MUST merge a ready
+slice immediately while other lenses continue.
 
 Unless the `writing-style` skill is already in context, the agent MUST load it
 before writing the first line a person reads.
 
 ## 1. Read the project
 
-The repo rules MUST beat this skill everywhere but the branch rule of step 3.
+The agent MUST follow applicable repository rules and split-work.
 The agent MUST read these first:
 
 - The README, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md` and
@@ -64,15 +64,15 @@ core, installed or fetched.
 
 ## 3. Make the worktrees
 
-The work MUST happen on a new branch and ship through a PR using
-`ship-change`. The agent MUST request immediate guarded merge without waiting
-for optional PR CI. GitHub-required protections MUST stay enforced.
+Each independently safe fix MUST ship on a new branch through its own PR
+using `ship-change`. The agent MUST attempt a guarded merge immediately.
+GitHub-required protections MUST stay enforced.
 
 With the `git-worktrees` skill, the agent MUST create these off the latest
 default branch:
 
-- **Audit** branch `audit-<date>`, such as `audit-2025-10-26`. The PR MUST come
-  from it.
+- **Delivery** each fix MUST use a unique branch from fresh main, such as
+  `audit-2025-10-26-bugs-input`. A blocked PR MUST NOT hold other fixes.
 - **One per lens** branch `audit-<date>-<lens>`, such as
   `audit-2025-10-26-bugs`. It MUST stay local, and its agent commits there.
 - **One at a time** the main agent MUST create them in a loop itself, since git
@@ -97,8 +97,9 @@ once, with the fix mode frame of its brief file.
   lens worktrees share one stash.
 - **Triage** the brief MUST point at the absolute path of
   [references/triage.md](references/triage.md).
-- **No subagent tool** the lenses MUST run in turn in the audit worktree. The
-  commits land on the audit branch, and step 5 skips the cherry-pick.
+- **No subagent tool** the lenses MUST run in turn. Each safe fix MUST use
+  its own delivery worktree and PR. The main agent MUST pass split-work to
+  delegated agents.
 
 ## 5. Take each report as it lands
 
@@ -112,8 +113,11 @@ Each commit on the report's Fixed list MUST go through these steps:
 2. The agent MUST check it against the code and the Fix rules. Lens agents
    misread code, so a commit the code fails to back MUST be dropped, and its
    finding goes to Leave.
-3. The agent MUST run `git cherry-pick <sha>` in the audit worktree.
-4. The agent MUST run the checks over the files it touched.
+3. The agent MUST identify the independently safe fix and create its delivery
+   worktree from fresh main. In that worktree it MUST run `git cherry-pick <sha>`
+   for the commit or its coupled commits.
+4. The agent MUST check the affected files and run steps 6–8 for that slice
+   immediately, while other lenses continue.
 
 - **Conflict** a few lines SHOULD be resolved by hand, then `git cherry-pick
   --continue`. A bigger one MUST get `git cherry-pick --abort` and go to the
@@ -137,9 +141,9 @@ Its `git status --short` MUST print empty first.
 
 ### The redo list
 
-After the last report, the agent MUST fix each redo item itself on the audit
-branch, with the fix loop of the lens brief: one finding, its files, its
-checks, one commit. A bug fix SHOULD come with a test that fails without it.
+The agent MUST fix each actionable redo item in its own delivery branch.
+Each ready redo fix MUST go through steps 6–8 without waiting for other
+findings. A bug fix SHOULD come with a test that fails without it.
 When the area has no tests, the report MUST say so.
 
 ### Commit messages
@@ -157,19 +161,16 @@ in one line.
 
 ## 6. Verify
 
-Once the last fix is in, [references/verify.md](references/verify.md) MUST be
-read.
-
-Verifying MUST take the checks, a production build, and a click through every
-changed flow in the running app. A part that can't run here MUST go in the
-report as unverified, and MUST NOT go in `TODO.md`.
+For each slice, the agent MUST use [references/verify.md](references/verify.md).
+The agent MUST run relevant targeted checks and attempt merge without waiting
+for optional full checks. Main CI and applicable release verification MUST run
+after merge. A part that cannot run here MUST remain unverified.
 
 ## 7. Have a fresh reviewer read the branch
 
-Before the PR opens, a new reviewer with no context from this session MUST read
-`git diff <base>...HEAD`, on the strongest model. Its brief is the fresh
-reviewer brief of the `reviewer` core. The agent SHOULD point it at the
-likeliest breaks: new async code, caches, format changes, CI conditions.
+The agent MUST inspect each slice's diff. A fresh reviewer SHOULD read the
+diff when available, using the fresh reviewer brief of the `reviewer` core.
+Optional reviews MUST NOT delay a ready merge.
 
 - **Real findings** each one MUST be fixed and checked like the rest, in a new
   commit.
@@ -180,9 +181,8 @@ likeliest breaks: new async code, caches, format changes, CI conditions.
 
 The agent MUST load the `create-pr` skill and run it in create mode.
 
-- **Size** before the PR, the agent MUST check the branch with the PR size
-  rules of the `reviewer` core. Past their top limit, the fixes MUST go in one
-  PR per group of lenses, each within the limits.
+- **Scope** the agent MUST use one PR per independently safe outcome, not
+  per lens or arbitrary size group. Coupled changes MAY stay together.
 
 - **Changelog** the PR MUST carry an entry in the repo's own way. Commits read
   by the release notes already count.
@@ -199,10 +199,9 @@ The agent MUST load the `create-pr` skill and run it in create mode.
 
 ## 9. Write TODO.md
 
-At the root of the branch, the agent MUST add its lines to `TODO.md`, each
-under its category of "Work left undone" and ending with `[app-audit]`, and
-replace the lines an earlier run left. It MUST commit them before the PR
-opens, and again each time step 8 adds lines. Per "Only a change" of the
+The agent MUST update `TODO.md` for remaining owner-only actions, with
+`[app-audit]` under the appropriate category. It MUST ship the documentation
+as a separate slice if independent. Existing ready fixes MUST NOT wait. Per "Only a change" of the
 workflow rules, they MUST hold only the tasks only a person can do that
 change something: set a secret, settle a product question that leads to a
 change.
@@ -226,8 +225,8 @@ The lines SHOULD read like this:
 
 ## 10. Report back
 
-The answer MUST open with the PR link and its merge state, then the table. Each
-SHA MUST be the commit on the audit branch:
+The answer MUST open with the PR links and their merge and verification
+states. Each SHA MUST identify its delivered slice:
 
 | #   | Lens         | Finding                             | Result                                |
 | --- | ------------ | ----------------------------------- | ------------------------------------- |

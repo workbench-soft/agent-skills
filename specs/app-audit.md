@@ -6,17 +6,17 @@ This file holds it from 2026-10-31 on.
 ## What it does for the person
 
 The person asks to audit a whole app. The agent reviews it through several
-lenses, fixes the safe findings and merges one PR, with no question in between.
+lenses, fixes safe findings and merges each independently safe slice immediately.
 
 ## User flows
 
 1. The person asks "audit the app" or "что можно улучшить".
 2. The agent reads the repo and picks the lenses.
 3. One agent per lens reviews and fixes, each in its own worktree.
-4. The main agent checks each commit as its report lands and picks it onto the
-   audit branch.
-5. The agent verifies the branch, has a fresh reviewer read it, opens the PR
-   and merges it on green CI.
+4. The main agent reviews each finding and picks the safe fix onto its own
+   branch from fresh main.
+5. Each ready PR merges immediately through split-work. Main checks and
+   applicable release evidence follow each merge.
 6. `TODO.md` gets what was left and why.
 
 ## How it works: modules, files, data
@@ -31,7 +31,7 @@ lenses, fixes the safe findings and merges one PR, with no question in between.
 ## Limits
 
 - **Conflicts** two lenses can touch the same lines. A large conflict goes to
-  the redo list, and the main agent fixes it on the audit branch at the end.
+  the redo list. Each actionable redo fix ships on its own delivery branch.
 - **Disk and installs** each lens worktree installs its own dependencies.
 
 ## Changes
@@ -51,3 +51,9 @@ lenses, fixes the safe findings and merges one PR, with no question in between.
 - **Steps** this spec, then the skill and its references, then the README and
   the changelog.
 - **Docs** `README.md`, `CHANGELOG.md`.
+
+### 2026-12-15 Ship independent findings immediately
+
+- **Why** a slow or blocked finding delayed unrelated ready fixes.
+- **Changes** require split-work for each audit slice, with fresh main and a guarded merge.
+- **Docs** update audit instructions, verification reference and feature description.

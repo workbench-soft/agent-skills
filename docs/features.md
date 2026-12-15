@@ -81,7 +81,7 @@ Spec: [address-comments-and-implement-ticket](../specs/address-comments-and-impl
 
 - **Skill** `app-audit`.
 - **What it gives** a check of a whole app in one go. Through `reviewer`, one agent per lens works in its own worktree, proves its findings and commits the safe fixes.
-- **Where** "audit the app". The main agent picks each fix onto one branch, runs the checks and the app, and merges the PR. The rest goes to `TODO.md` with the reason.
+- **Where** "audit the app". The main agent ships each independently safe fix in its own PR as reports arrive. Main checks and release verification follow each merge.
 
 Spec: [app-audit](../specs/app-audit.md).
 

@@ -1,11 +1,11 @@
 # Verify the branch
 
-After the last fix, the agent MUST run every step below inside the worktree.
+For each slice, the agent MUST run relevant targeted checks before merge where available. Full checks MUST run on main after merge; optional checks MUST NOT delay delivery.
 
 ## Checks
 
-- **CI's checks** the agent MUST run each one CI runs: lint, the type check,
-  the full test suite.
+- **CI's checks** the agent MUST verify the applicable main lint, type check
+  and test results for each merged slice.
 - **Already red** a check that also fails on the default branch SHOULD be
   named in the report, and is left as it is.
 
@@ -40,8 +40,8 @@ emulator, and the user's copy keeps running.
   whatever it uses.
 - **No SDK here** the agent MUST compile and test the parts it can, such as
   `javac` against the stub jars in the Gradle cache, and say so in the report.
-- **Needs a device** a part that takes a device, an account or a drive to test
-  MUST get a TODO.md line.
+- **Needs a device** unavailable device or account checks MUST be reported as
+  unverified, not as a passed check.
 
 ## CI
 
