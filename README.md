@@ -42,10 +42,14 @@ It needs `git` and a POSIX shell, and a Mac comes with both.
 
 ### Take only one skill
 
-Each skill is a folder with a `SKILL.md`. Copy `skills/<name>` into your
-agent's skills folder, such as `~/.claude/skills/`, and it works alone.
-`review`, `create-pr` and a few more load `writing-style`, so that skill MUST
-be copied too.
+For manual installation, the user MAY copy the whole `skills/<name>` folder
+into their agent's skills folder, such as `~/.claude/skills/`. Keep its
+references and scripts with `SKILL.md`.
+
+The user MUST read that skill's instructions and copy every required skill,
+including their dependencies. For example, `review` requires both
+`writing-style` and `reviewer`. For workflows that use several skills, the
+full local installer is the simpler option.
 
 ### ChatGPT, Claude Desktop and other sessions
 

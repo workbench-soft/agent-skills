@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Manual installation** clarify how to copy a single skill with its required
+  dependencies and supporting files.
+
 - Require delegated coding briefs to name and load Split Work before repository edits.
 
 - Require applicable organization specification register updates with plans,
