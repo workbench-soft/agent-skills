@@ -88,7 +88,7 @@ Spec: [app-audit](../specs/app-audit.md).
 ## Specs first
 
 - **Skill** `specs`.
-- **What it gives** one canonical spec per feature, committed and published before implementation. Each slice has a stable task ID, acceptance criteria, dependencies and evidence. Each implementation PR updates the checklist. Merged and verified states stay separate. A new agent can resume from the spec without chat history.
+- **What it gives** one canonical spec per feature, committed and published before implementation. Each slice has a stable task ID, acceptance criteria, dependencies and evidence. Each implementation PR updates the checklist. Merged and verified states stay separate. A new agent can resume from the spec without chat history. The agent also updates the organization specification register when one exists.
 
 Spec: [specs-skill](../specs/specs-skill.md).
 

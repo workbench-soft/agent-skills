@@ -120,7 +120,27 @@ The agent MUST use this structure or map these fields into the existing spec:
   spec or its linked active PR. The agent MUST reread the latest spec and
   preserve concurrent updates. Chat-only progress MUST NOT count.
 
-## 5. Verify and close
+## 5. Maintain the organization register
+
+If applicable organization rules define a shared specification register, the
+agent MUST read its current revision when creating, reviewing or updating a
+spec. The agent MUST update the affected register entry with each published
+plan, partial delivery, handoff or verification change.
+
+- **Entry** the agent MUST link the canonical spec, owning repository,
+  remaining task IDs or scope, actual state and exact evidence. A new plan
+  MUST get an entry; a partially delivered spec MUST stay open.
+- **Shared file** the agent MUST reread fresh main and preserve other
+  agents' rows. A cross-repo register change MUST use its own authorized
+  claim and linked PR. The agent MUST record the PR in the spec or feature PR.
+- **Close** the agent MUST move an entry to completed only when the
+  canonical spec and applicable delivery gates are verified. A blocked
+  register update MUST remain a named outstanding task, not prevent an
+  otherwise ready independent implementation merge.
+- **No recursion** a register-only update MUST NOT create another feature
+  spec or a register entry about itself.
+
+## 6. Verify and close
 
 - **After merge** the agent MUST reconcile the spec with fresh main and
   record the merged PR and main/check/release evidence. Pending or

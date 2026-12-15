@@ -51,8 +51,8 @@ connector-only, scheduled and delegated workers.
   only implemented tasks with evidence and keep verification separate.
 - **Resume** the agent MUST read the current spec, ownership and main before
   editing. A missing required spec or skill MUST block new feature edits.
-- **Close** the agent MUST reconcile progress with main and required delivery
-  evidence. Small fixes and maintenance MAY skip a new spec under the
+- **Close** the agent MUST reconcile progress with main, required delivery
+  evidence and any organization specification register. Small fixes and maintenance MAY skip a new spec under the
   `specs` skill but MUST correct affected existing specs.
 
 ## Commands through mise

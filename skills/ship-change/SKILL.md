@@ -54,7 +54,9 @@ failed, missing or cancelled optional PR checks MUST NOT delay this request.
 - **Spec gate** before marking a feature PR ready, the agent MUST verify the
   pre-implementation plan commit or recorded main spec revision. The agent
   MUST verify task IDs and matching spec progress in the diff. A missing
-  plan or progress update MUST be repaired before the merge attempt.
+  plan or progress update MUST be repaired before the merge attempt. The
+  agent MUST link any required organization register update or record its
+  exact outstanding blocker. Independent safe merges MUST remain immediate.
 
 ## Merge and verify delivery
 

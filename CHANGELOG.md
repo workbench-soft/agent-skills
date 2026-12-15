@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require applicable organization specification register updates with plans,
+  implementation progress, handoffs and verified closure.
+
 - Require a published feature plan before implementation and durable task
   progress in every feature PR, including cloud and delegated sessions.
 
