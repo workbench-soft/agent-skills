@@ -15,14 +15,14 @@ The agent MUST read current main, the spec index or directory and relevant
 existing specs before planning. The agent MUST use authorized repository
 reads in a cloud or connector-only session.
 
-| Change                                      | Spec                          |
-| ------------------------------------------- | ----------------------------- |
-| New feature or new app                      | New canonical spec            |
-| Feature addition, removal or behavior change | Extend the existing spec      |
-| Refactor, migration or rewrite              | Existing or new work spec     |
-| Big fix across design, data or modules      | Extend the feature spec       |
-| Small fix restoring documented behavior     | Correct affected existing spec |
-| Docs, config or version-only maintenance    | Correct affected spec if any  |
+| Change                                       | Spec                           |
+| -------------------------------------------- | ------------------------------ |
+| New feature or new app                       | New canonical spec             |
+| Feature addition, removal or behavior change | Extend the existing spec       |
+| Refactor, migration or rewrite               | Existing or new work spec      |
+| Big fix across design, data or modules       | Extend the feature spec        |
+| Small fix restoring documented behavior      | Correct affected existing spec |
+| Docs, config or version-only maintenance     | Correct affected spec if any   |
 
 - **Reuse** the agent MUST find the canonical spec before creating one. A
   repository's existing naming and location MUST take precedence. A new
