@@ -14,4 +14,7 @@ mise run lint
 mise run test
 ```
 
-CI runs the same checks on every PR.
+Run `mise run e2e` separately to exercise the real installer in temporary
+homes and Git clones. The full test task includes this suite.
+
+Main CI runs the same checks. Optional PR checks follow the repository setting.
