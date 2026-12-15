@@ -28,7 +28,7 @@ permit a direct push to the default branch.
 5. **Validate** the agent MAY run other targeted checks that catch immediate
    risks. Full builds and test suites MUST run after merge on main; optional
    branch CI MUST NOT gate a GitHub-permitted merge.
-5. **Publish** the agent MUST open a draft PR after the first commit and push
+6. **Publish** the agent MUST open a draft PR after the first commit and push
    later commits to it. Before marking it ready, the agent MUST update its
    description through `create-pr` with the changes and validation evidence.
 
