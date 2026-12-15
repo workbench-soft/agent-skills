@@ -25,6 +25,15 @@ skill. The agent MUST load the skill in a job's row before that job:
 | Any step on a site or a console, Google Play included | `guide-on-site` |
 | A hung command, a busy port, a file lock              | `hung-process`  |
 
+## Split work before edits
+
+Every coding agent MUST load [split-work](skills/split-work/SKILL.md) before
+any repository change, including fixes and resumed tasks. The rule MUST apply
+to all repositories, local and cloud clients, and delegated workers. Each
+independently testable and safe slice MUST have its own PR and an immediate
+guarded merge attempt when ready. A stack MUST NOT hold back a ready parent.
+GitHub-required protections MUST remain enforced.
+
 ## A spec per feature
 
 A feature or a change to one MUST start as a spec under `specs/` at the repo

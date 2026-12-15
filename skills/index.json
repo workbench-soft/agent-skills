@@ -172,6 +172,11 @@
       "path": "skills/specs/SKILL.md"
     },
     {
+      "name": "split-work",
+      "description": "Use before every repository change, in any repo or coding agent, including fixes, features, refactors, review fixes, cloud and delegated tasks: \"split work\", \"small PRs\", \"stacked PRs\", \"разбей работу\". Split into independently testable and shippable outcomes; merge each ready PR immediately without waiting for optional checks or other slices.",
+      "path": "skills/split-work/SKILL.md"
+    },
+    {
       "name": "store-media",
       "description": "Use when the screenshots, video, feature graphic or icon of an app need updating in Google Play, AdMob, AdSense, the site or elsewhere: \"upload the screenshots to Google Play\", \"change the icon everywhere\", \"залей скрины в гугл плей\", \"обнови иконку везде\". Takes media from docs/screenshots/ and design/icons/, makes each size, uploads in the browser with the person logged in, sends the listing for review itself, ends with a table of places and states.",
       "path": "skills/store-media/SKILL.md"

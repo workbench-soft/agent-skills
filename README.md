@@ -193,6 +193,10 @@ through the Atlassian MCP server or `acli`.
 `workflow.instructions.md` loads on every turn of every agent. A private
 rules file of yours MAY add to it, and its line wins.
 
+- **Split work** every coding agent MUST load [split-work](skills/split-work/SKILL.md)
+  before repository edits. Each independently safe slice MUST have its own PR
+  and immediate guarded merge attempt. This MUST apply to local and cloud
+  agents in any repository, including dependent stacks.
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
 - **Commit quality** before every commit, agents MUST run repo-pinned formatting and lint on changed files, including explicit cloud/API attempts; unavailable checks MUST be reported as unverified.

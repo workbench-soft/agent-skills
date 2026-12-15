@@ -38,6 +38,10 @@ The catalog contains names, descriptions and source paths. CI checks it against
 the skill sources. `mise run skill-catalog` regenerates it after metadata edits.
 Read a remote catalog and its selected sources at the same repository revision.
 
+For any repository change, the session MUST load [split-work](../skills/split-work/SKILL.md)
+before editing. Delegated agents MUST receive the same rule. A cloud client
+without a local install MUST load the skill through its configured source.
+
 ## Configure cloud sessions
 
 An enabled context skill or a project's instructions can point to the shared
