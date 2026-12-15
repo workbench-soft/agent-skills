@@ -76,6 +76,12 @@ An agent doc is `AGENTS.md`, an `*.instructions.md` file, or a skill's
 - **Free** each tool, library and service MUST be free, or stay in its free
   tier. A paid one MUST have the owner's yes in the spec.
 
+## Commit quality
+
+- **Before commit** every coding agent MUST run the repository-pinned formatter and linter on all applicable changed files before every commit. Local Git hooks MUST run automatically where installed; the agent MUST explicitly run any applicable adapters not covered by the hook.
+- **After fixes** the agent MUST rerun the affected formatter and lint checks. It MUST preserve unrelated staged and unstaged edits and MUST NOT use unsafe automatic fixes or suppress diagnostics to force a pass.
+- **Cloud and API edits** agents MUST attempt both operations through an approved available tool. A local Git hook MUST NOT be claimed to cover an API or web commit. Missing tools, unsupported scopes and unrun checks MUST be reported separately, never as a pass. Full main Checks and AutoHeal MUST remain enabled.
+
 ## Less code
 
 - **Short** each handwritten source module, script and test MUST stay at or
