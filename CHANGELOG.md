@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Deliver independent ticket slices in separate immediately merged PRs.
+
 - Ship independent app-audit fixes in separate PRs as findings arrive.
 
 - Require split-work before repository changes across coding agents. Each
