@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Release discovery** explain why documentation-only changes do not publish
+  a tag and where to find the latest instructions.
+
 - **Manual installation** clarify how to copy a single skill with its required
   dependencies and supporting files.
 

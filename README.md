@@ -672,7 +672,13 @@ mise run test
 ## Releases
 
 Release starts once the `check` run of a push to `main` passes. A failed
-`check` starts no release. Release tags the commit with the date, such as
+`check` starts no release. The workflow MUST skip publication when changes
+since the last tag affect only Markdown and docs. To find the latest
+instructions, users MAY read the [main branch](https://github.com/workbench-soft/agent-skills/tree/main)
+without waiting for a new tag. Existing installations can be refreshed using
+the install instructions above.
+
+When publication is needed, Release tags the commit with the date, such as
 `v2026.10.30.1`, and publishes it on the
 [Releases page](https://github.com/workbench-soft/agent-skills/releases). Its
 notes list the commits since the release before. The release carries no
