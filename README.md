@@ -175,6 +175,7 @@ rules file of yours MAY add to it, and its line wins.
 
 - **Plan** each feature gets a spec in `specs/` before the code. Each change
   updates the docs it makes stale, and each command runs through mise.
+- **Commit quality** before every commit, agents MUST run repo-pinned formatting and lint on changed files, including explicit cloud/API attempts; unavailable checks MUST be reported as unverified.
 - **Ship** `ship-change` MUST open a PR and request merge immediately without waiting
   for optional branch CI, including unavailable or pending local checks.
   Before answering, the agent MUST mark a ready draft ready and attempt the
