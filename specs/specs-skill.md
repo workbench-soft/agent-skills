@@ -100,3 +100,19 @@ None written down yet.
 - Implementation: PR [#191](https://github.com/workbench-soft/agent-skills/pull/191) contains S01-S03. The checklist marks implemented scope, not merged or verified delivery.
 - Next: merge PR #191, verify main and update Workbench-specific cloud and account rules.
 - Verification: pending. Pinned Oxfmt and markdownlint-cli2 were requested; registry DNS failed. The catalog entry and skill metadata were compared. Full skill checks, main and release remain unverified. Account adoption is separate.
+
+### 2026-12-16 Maintain the organization specification register
+
+- **Why** an organization-wide register must track new plans, partial delivery and verified closure without relying on chat history.
+- **Decision** the shared skill follows an organization register when one is configured. The organization-specific rules define its location and ownership. Use linked, independently merged documentation PRs for cross-repository updates; never bypass claims or required protections.
+
+#### Acceptance checklist
+
+- [ ] S08: The spec skill requires registry reconciliation when publishing or updating a spec, including handoffs and post-merge verification.
+- [ ] S09: Shared workflow and shipping rules retain the registry evidence and prevent unverified completion. Documentation remains aligned.
+
+#### Continuation
+
+- Baseline: `a6120c5e12d9e169854b7d066a48e63e30881628`.
+- Next: implement S08-S09 and link the organization-specific rule. Keep unrelated register entries untouched.
+- Verification: previous spec-first PR [#191](https://github.com/workbench-soft/agent-skills/pull/191) merged as `a6120c5e12d9e169854b7d066a48e63e30881628`. Required checks and release verification are not yet confirmed. Pinned formatter/linter unavailable in this isolated shell (npm EAI_AGAIN).
