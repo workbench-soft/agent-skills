@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require delegated coding briefs to name and load Split Work before repository edits.
+
 - Require applicable organization specification register updates with plans,
   implementation progress, handoffs and verified closure.
 

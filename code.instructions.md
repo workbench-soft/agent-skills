@@ -29,8 +29,9 @@ of the person MAY add to these rules, and its line MUST win where both speak.
   Within file guidance, the more specific applicable rule MUST win, subject to
   explicit workspace conventions. Missing sources MUST be reported accurately.
 - **Delegation** each subagent brief MUST include its repository, target scope
-  and applicable rule paths. The brief MUST name required skills and current
-  constraints; it MUST NOT assume another agent inherits the session context.
+  and applicable rule paths. Every code brief MUST name `split-work` and require
+  the worker to load it before edits. The brief MUST include current constraints;
+  it MUST NOT assume another agent inherits the session context.
 
 ## Read skills when needed
 
