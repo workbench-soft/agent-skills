@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add regression checks for mandatory split-work activation and safe delivery rules.
+
 - Deliver independent ticket slices in separate immediately merged PRs.
 
 - Ship independent app-audit fixes in separate PRs as findings arrive.
