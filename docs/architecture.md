@@ -13,16 +13,16 @@ flowchart LR
   codex --> hook
   kimi --> hook
   ci["check: lint, check-skills.py,<br/>check-prose-budget.py, tests"] --> repo
-  ci -->|passes on main, workflow_run| release["Release: tag and notes"]
+  push["Push to main"] --> release["Release: tag and notes"]
 ```
 
-| Part      | Technology                 | Job                                                                 |
-| --------- | -------------------------- | ------------------------------------------------------------------- |
-| Skills    | Markdown with front matter | Instructions the agent loads on a match                             |
-| Installer | POSIX shell, PowerShell    | Links the skills into each agent                                    |
-| Hook      | C#                         | Speaks a line at the end of a turn                                  |
-| Checks    | Python, TypeScript         | Checks the skill format, key words and text length                  |
-| Release   | GitHub Actions, shell      | Tags each push to main once its checks pass and publishes its notes |
+| Part      | Technology                 | Job                                                    |
+| --------- | -------------------------- | ------------------------------------------------------ |
+| Skills    | Markdown with front matter | Instructions the agent loads on a match                |
+| Installer | POSIX shell, PowerShell    | Links the skills into each agent                       |
+| Hook      | C#                         | Speaks a line at the end of a turn                     |
+| Checks    | Python, TypeScript         | Checks the skill format, key words and text length     |
+| Release   | GitHub Actions, shell      | Tags qualifying pushes to main and publishes its notes |
 
 ## Decisions
 
@@ -122,7 +122,7 @@ flowchart LR
 
 ### CI and releases: GitHub runners, date tags
 
-- **Picked** `check.yml` runs on `windows-latest` for the PowerShell install and on `ubuntu-latest` for `sh`. `release.yml` starts on `workflow_run` once `check` passes on a push to `main`, one release at a time, then tags the commit with a date version such as `v2026.10.30.1`. A failed `check` or a PR run starts no release.
+- **Picked** `check.yml` runs on `windows-latest` for the PowerShell install and on `ubuntu-latest` for `sh`. `release.yml` starts independently on a push to `main`, one release at a time, then tags the commit with a date version such as `v2026.10.30.1`. The publisher verifies the current main source before creating its tag.
 - **Why** the repo is public, so GitHub runners cost 0 minutes and fork code stays off the PC. Before the Release workflow a merge left no tagged point to go back to.
 - **Trade-off** a release holds notes only, since the repo builds no file.
 - **Rejected** the self-hosted `[self-hosted, local]` runner: the org keeps it for private repos, and a fork PR would run on the PC.
