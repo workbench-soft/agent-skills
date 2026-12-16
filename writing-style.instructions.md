@@ -23,6 +23,8 @@ These rules MUST hold even before the skill loads:
   A paragraph MUST end within three lines, and a list within five items.
 - The plainest word that does the job MUST win. You SHOULD name the number,
   the file, the event.
+- Each mention of a pull request by number or title MUST link directly to its
+  GitHub page. In plain text the writer MUST include the full GitHub URL.
 - `—`, `–`, `--` and a lone hyphen between words MUST NOT appear. A comma or a
   full stop SHOULD replace them.
 - "Never" and "nothing" MUST go. You SHOULD write "don't do X", "no code reads

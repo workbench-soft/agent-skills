@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require direct GitHub links for pull request mentions in agent-written text.
+
 - **Release discovery** explain why documentation-only changes do not publish
   a tag and where to find the latest instructions.
 
