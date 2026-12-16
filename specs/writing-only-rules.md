@@ -6,7 +6,7 @@ The installed writing rules apply before an agent sends text.
 
 ## User flows
 
-None written down yet.
+The reader opens a pull request from its number or title in the agent's text.
 
 ## How it works: modules, files, data
 
@@ -25,11 +25,15 @@ renders that URL as clickable.
       Acceptance: chat and other linked text use the mention itself as the link.
       Plain text includes the full URL.
       Checks: pinned Markdown tools and installer smoke test.
-      Evidence: [implementation](https://github.com/workbench-soft/agent-skills/pull/199).
-- [ ] WRITE-PR-02. Point Workbench Soft agents that load the private rules
+      Evidence: [PR #199](https://github.com/workbench-soft/agent-skills/pull/199)
+      and [main Checks](https://github.com/workbench-soft/agent-skills/actions/runs/49917606485).
+- [x] WRITE-PR-02. Point Workbench Soft agents that load the private rules
       directly to the shared writing rules before writing. Depends on: WRITE-PR-01.
-      Acceptance: the private rules reference the same canonical file.
+      Acceptance: the private rules and scheduled bootstrap reference the same
+      canonical file.
       Checks: pinned Markdown tools and a readback from private main.
+      Evidence: the checked instruction files matched private main. The
+      organization register holds the rollout links.
 
 ## Changes
 
@@ -37,7 +41,8 @@ renders that URL as clickable.
 
 - **Why** a bare pull request reference makes the reader find its repository
   and number before opening it.
-- **Next** verify the shared rule on main. Link the private rules to it.
+- **Delivery** the checked rule is on main. The installer uses it from the
+  shared writing instructions. The release workflow skips Markdown-only pushes.
 
 ### 2026-10-30 The rules file holds only the writing rules
 
