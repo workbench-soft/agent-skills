@@ -19,12 +19,13 @@ renders that URL as clickable.
 
 ## Implementation checklist
 
-- [ ] WRITE-PR-01. Require a direct GitHub link for each pull request mention
+- [x] WRITE-PR-01. Require a direct GitHub link for each pull request mention
       by title or number in the rules that load every turn. Depends on: none.
       Paths: `writing-style.instructions.md`, README, feature docs and changelog.
       Acceptance: chat and other linked text use the mention itself as the link.
       Plain text includes the full URL.
       Checks: pinned Markdown tools and installer smoke test.
+      Evidence: [implementation](https://github.com/workbench-soft/agent-skills/pull/199).
 - [ ] WRITE-PR-02. Point Workbench Soft agents that load the private rules
       directly to the shared writing rules before writing. Depends on: WRITE-PR-01.
       Acceptance: the private rules reference the same canonical file.
@@ -36,8 +37,7 @@ renders that URL as clickable.
 
 - **Why** a bare pull request reference makes the reader find its repository
   and number before opening it.
-- **Next** publish this plan before touching the shared rule. The private
-  rules will point to the shared rule once main contains it.
+- **Next** verify the shared rule on main. Link the private rules to it.
 
 ### 2026-10-30 The rules file holds only the writing rules
 

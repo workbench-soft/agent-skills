@@ -20,6 +20,8 @@ Skills for a coding agent. Each skill is a folder in `skills/` with a `SKILL.md`
 - **Skill** `writing-style`.
 - **What it gives** every text the agent writes comes out short and plain: chat, commits, PRs, docs, UI copy. Answer first, one idea per sentence, no em dash, no AI filler.
 - **Where** the short rules in `writing-style.instructions.md` load on every turn. The full skill loads before the first piece of text.
+- **Pull requests** the agent links each title or number it mentions directly
+  to the pull request on GitHub. Plain text includes the full URL.
 
 Spec: [writing-only-rules](../specs/writing-only-rules.md), [agent-doc-keywords](../specs/agent-doc-keywords.md), [agent-instructions](../specs/agent-instructions.md), [token-budget](../specs/token-budget.md).
 

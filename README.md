@@ -105,7 +105,8 @@ Codex's instructions MUST use `CODEX_HOME` when set, or the user home's `.codex`
 Each entry point MUST refer to these shared files:
 
 - **`writing-style.instructions.md`** the short version of `writing-style`,
-  so each answer follows it before the skill loads.
+  so each answer follows it before the skill loads. The writer MUST link each
+  pull request mention to its GitHub page.
 - **`workflow.instructions.md`** how each change gets planned, shipped and
   reported. [Workflow rules](#workflow-rules) below sums them up.
 - **`code.instructions.md`** the rules for code and agent docs: a key word in
