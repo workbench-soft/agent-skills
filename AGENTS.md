@@ -38,20 +38,20 @@ Tighter wording SHOULD be the second resort.
 
 ## Key words
 
-Each paragraph and list item MUST hold MUST, MUST NOT, SHOULD, SHOULD NOT or
-MAY, steps and descriptions included. A file MUST NOT spend a line on what the
-words mean, since the reader knows.
+A rule names how hard it is with MUST, MUST NOT, SHOULD, SHOULD NOT or MAY.
+A file MUST NOT spend a line on what the words mean, since the reader knows.
 
-- **MUST, MUST NOT** breaking it ruins the output or the repo.
+- **MUST, MUST NOT** breaking it ruins the output or the repo. Other rules
+  SHOULD use SHOULD or MAY, since a page full of MUST hides the hard limits.
 - **SHOULD, SHOULD NOT** the default, which the agent MAY break only with a
   reason given in the answer.
 - **MAY** a real choice where either branch is fine.
-- **Steps** a step MUST name who acts and carry the key word: "The agent MUST
-  sort by severity", not "Sort by severity".
+- **Reasons** a rule SHOULD carry its reason when it isn't obvious. A reason,
+  a description or an example MAY be plain prose with no key word.
+- **Steps** a step SHOULD name who acts: "The agent sorts by severity", not
+  "Sort by severity".
 - **Lowercase** "must", "should" and "may" MUST NOT appear outside code and
   quotes. A softer rule MUST use SHOULD or MAY.
-- **Examples** a fenced block, a quote and table rows MAY hold no key word.
-  The line above them MUST hold the key word that covers them.
 
 `scripts/keyword-check.mts` MUST pass on each file in scope. `mise run lint`
 runs it.
@@ -105,8 +105,8 @@ since a Windows clone without `core.symlinks` turns a link into a text file.
 
 1. `scripts/check-prose-budget.py`, `scripts/check-skills.py` and
    `scripts/keyword-check.mts` MUST exit 0.
-2. Each paragraph and list item MUST hold a key word, and no line MAY explain
-   the key words.
+2. Each rule SHOULD hold a key word, and no line SHOULD explain the key
+   words.
 3. Each MUST SHOULD hold up as "breaking this ruins the output". Others
    SHOULD drop to SHOULD or MAY.
 4. A rule from `writing-style` MUST NOT be repeated.

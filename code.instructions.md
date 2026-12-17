@@ -38,10 +38,12 @@ of the person MAY add to these rules, and its line MUST win where both speak.
 An agent doc is `AGENTS.md`, an `*.instructions.md` file, or a skill's
 `SKILL.md` with its references. Each one MUST follow the lines below.
 
-- **Key word in each rule** each paragraph and list item MUST hold MUST,
-  MUST NOT, SHOULD, SHOULD NOT or MAY, in capitals.
-- **Tables and code** a table or a code block MUST follow a line with a key
-  word that covers each row in it.
+- **Hard limits** MUST and MUST NOT mark only a rule whose breach ruins the
+  output or the repo, such as a protection, a secret or a merge. Other rules
+  SHOULD use SHOULD or MAY, so the hard limits stand out.
+- **Reasons** a rule SHOULD give its reason when it isn't obvious, so the
+  agent can judge a case the rule doesn't name. A reason, a description or an
+  example MAY be plain prose with no key word.
 - **Lowercase** "must", "should" and "may" MUST NOT appear in an agent doc.
   A softer rule MUST use SHOULD or MAY.
 - **Check** a repo that holds agent docs SHOULD run `scripts/keyword-check.mts`

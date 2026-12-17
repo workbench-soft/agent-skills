@@ -1,11 +1,10 @@
-// Fails when a paragraph or list item of an agent doc holds no BCP 14 key word,
-// or holds one in lowercase outside code and quotes.
+// Fails when a paragraph or list item of an agent doc holds a BCP 14 key word
+// in lowercase outside code and quotes. Plain prose with no key word passes.
 // Headings, tables, code blocks, quotes, front matter and tool managed blocks are left out.
 import { globSync, readFileSync } from "node:fs";
 
 // Takes globs, since cmd on Windows passes them through unexpanded.
 const files = process.argv.slice(2).flatMap((arg) => globSync(arg));
-const keyword = /\b(MUST|SHOULD|MAY|REQUIRED|SHALL|RECOMMENDED|OPTIONAL)\b/;
 const lowercase = /\b(must|should|may|shall)\b/;
 let failed = 0;
 
@@ -17,9 +16,7 @@ for (const file of files) {
   let front = lines[0] === "---";
   const flush = () => {
     const prose = block?.text.replace(/`[^`]*`|"[^"]*"/g, "") ?? "";
-    if (block && !keyword.test(block.text))
-      report(block.start, "no MUST, SHOULD or MAY", block.text);
-    else if (block && lowercase.test(prose)) report(block.start, "lowercase key word", block.text);
+    if (block && lowercase.test(prose)) report(block.start, "lowercase key word", block.text);
     block = null;
   };
   const report = (line: number, why: string, text: string) => {

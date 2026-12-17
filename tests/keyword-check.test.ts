@@ -17,29 +17,34 @@ function check(markdown: string) {
   }
 }
 
+test("plain prose with no key word passes", () => {
+  const result = check(["A reason for the rule.", "", "- A description."].join("\n"));
+  assert.equal(result.status, 0, result.stderr);
+});
+
 test("malformed backtick info strings do not hide subsequent prose", () => {
-  const result = check(["```MUST `bad`", "", "Unqualified prose."].join("\n"));
+  const result = check(["```MUST `bad`", "", "Prose that should fail."].join("\n"));
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:3 no MUST/);
 });
 
 test("valid fences ignore examples until a matching sufficiently long closer", () => {
   const result = check(
-    ["````markdown", "```", "~~~", "````not a closer", "unqualified", "`````", "MUST pass."].join(
-      "\n",
-    ),
+    ["````markdown", "```", "~~~", "````not a closer", "should", "`````", "MUST pass."].join("\n"),
   );
   assert.equal(result.status, 0, result.stderr);
 });
 
 test("tilde fence info strings allow backticks and restore prose checking", () => {
-  const result = check(["~~~ `example`", "unqualified", "~~~", "Unqualified prose."].join("\n"));
+  const result = check(["~~~ `example`", "should", "~~~", "Prose that should fail."].join("\n"));
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:4 no MUST/);
 });
 
 test("checks each list item independently", () => {
-  const result = check(["- MUST pass.", "- Missing a keyword.", "- SHOULD pass."].join("\n"));
+  const result = check(
+    ["- MUST pass.", "- An item that should fail.", "- SHOULD pass."].join("\n"),
+  );
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:2 no MUST/);
   assert.doesNotMatch(result.stderr, /sample\.md:(1|3) /);
@@ -58,7 +63,7 @@ test("allows lowercase keywords in inline code and quoted examples", () => {
 
 test("front matter ends at its closing delimiter on CRLF files", () => {
   const result = check(
-    ["---", "description: generated metadata", "---", "", "Unqualified prose."].join("\r\n"),
+    ["---", "description: generated metadata", "---", "", "Prose that should fail."].join("\r\n"),
   );
   assert.equal(result.status, 1);
   assert.match(result.stderr, /sample\.md:5 no MUST/);
@@ -68,11 +73,11 @@ test("front matter ends at its closing delimiter on CRLF files", () => {
 test("managed blocks do not suppress checks before or after them", () => {
   const result = check(
     [
-      "Unqualified prose before.",
+      "Prose that should fail before.",
       "<!-- BEGIN: generated -->",
-      "Unqualified generated content.",
+      "Generated content that should pass.",
       "<!-- END: generated -->",
-      "Unqualified prose after.",
+      "Prose that should fail after.",
     ].join("\n"),
   );
   assert.equal(result.status, 1);

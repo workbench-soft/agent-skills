@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Key words** MUST marks hard limits only, and agent docs MAY give reasons in
+  plain prose. `keyword-check` now fails only on a lowercase key word.
 - **Codex and Kimi Code** the installed pointer tells the agent to read each rules
   file before its first task, since neither client imports files.
 - **Shorter rules** `workflow.instructions.md` and `code.instructions.md` keep
