@@ -25,7 +25,7 @@ test("plain prose with no key word passes", () => {
 test("malformed backtick info strings do not hide subsequent prose", () => {
   const result = check(["```MUST `bad`", "", "Prose that should fail."].join("\n"));
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /sample\.md:3 no MUST/);
+  assert.match(result.stderr, /sample\.md:3 lowercase key word/);
 });
 
 test("valid fences ignore examples until a matching sufficiently long closer", () => {
@@ -38,7 +38,7 @@ test("valid fences ignore examples until a matching sufficiently long closer", (
 test("tilde fence info strings allow backticks and restore prose checking", () => {
   const result = check(["~~~ `example`", "should", "~~~", "Prose that should fail."].join("\n"));
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /sample\.md:4 no MUST/);
+  assert.match(result.stderr, /sample\.md:4 lowercase key word/);
 });
 
 test("checks each list item independently", () => {
@@ -46,7 +46,7 @@ test("checks each list item independently", () => {
     ["- MUST pass.", "- An item that should fail.", "- SHOULD pass."].join("\n"),
   );
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /sample\.md:2 no MUST/);
+  assert.match(result.stderr, /sample\.md:2 lowercase key word/);
   assert.doesNotMatch(result.stderr, /sample\.md:(1|3) /);
 });
 
@@ -66,7 +66,7 @@ test("front matter ends at its closing delimiter on CRLF files", () => {
     ["---", "description: generated metadata", "---", "", "Prose that should fail."].join("\r\n"),
   );
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /sample\.md:5 no MUST/);
+  assert.match(result.stderr, /sample\.md:5 lowercase key word/);
   assert.doesNotMatch(result.stderr, /sample\.md:2 /);
 });
 
@@ -81,7 +81,7 @@ test("managed blocks do not suppress checks before or after them", () => {
     ].join("\n"),
   );
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /sample\.md:1 no MUST/);
-  assert.match(result.stderr, /sample\.md:5 no MUST/);
+  assert.match(result.stderr, /sample\.md:1 lowercase key word/);
+  assert.match(result.stderr, /sample\.md:5 lowercase key word/);
   assert.doesNotMatch(result.stderr, /sample\.md:3 /);
 });
