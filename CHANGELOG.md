@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Shorter rules** `workflow.instructions.md` and `code.instructions.md` keep
+  only what every job needs, with a size test. `person-steps` is a new skill
+  for steps only the person can take, and `git-worktrees` holds how to start a
+  session. `feature-queue` no longer asks to wait for checks before a merge.
+
 - Require direct GitHub links for pull request mentions in agent-written text.
 
 - **Release discovery** explain why documentation-only changes do not publish

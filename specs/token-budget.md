@@ -14,3 +14,18 @@ The unit suite must exercise the real frontmatter checker with descriptions of
 479, 480 and 481 characters, both quoted and unquoted. The first two lengths
 pass, and the last fails with the description budget diagnostic. Quote delimiters
 do not count toward the budget. No installer or skill behavior changes.
+
+## 2026-12-17 Shorter rules in every session
+
+- **Problem** the shared rule files grew to 66 KB in every session. They
+  repeated the merge and split rules, and rules for one job loaded for all of
+  them. `feature-queue` asked to finish checks before a merge, against
+  `ship-change`.
+- **Guidance** Anthropic's notes for Opus 5.5 and OpenAI's for GPT-6.2 both ask
+  for lean instruction files that hold only what the agent can't infer.
+- **Change** [x] TB01: `workflow.instructions.md` and `code.instructions.md`
+  state each rule once. Detail for one job moved to `person-steps` and
+  `git-worktrees`. `tests/rules-budget.test.ts` caps each file.
+- **Kept** merge first, GitHub protections, the advance yes and its limits,
+  the markers and the key words.
+- **Unverified** no run on GPT-6.2 Sol, since its workspace had no credits.

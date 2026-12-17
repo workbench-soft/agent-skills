@@ -81,7 +81,8 @@ while [ -e "$board/<blocker>.md" ]; do touch "$board/<session>.md"; sleep 120; d
 ## 5. Open the PR
 
 The agent MUST open a draft PR after the first commit through `ship-change`,
-so other sessions see the work. Checks and review MUST finish before merge.
+so other sessions see the work. Optional checks and reviews MUST NOT delay the
+merge, as `ship-change` says.
 
 - **Dropped** work the person drops MUST close its PR.
 
@@ -125,7 +126,7 @@ Once the PR merges or closes, the agent MUST delete its claim and drop stale
 claims from step 2. A branch push MUST NOT release the claim.
 
 - **Release** the agent MUST verify main checks and the release through
-  `ship-change`. Required builds and launch checks MUST finish before merging.
+  `ship-change`, after the merge. Only checks GitHub requires MUST pass first.
 - **Phone test** optional batch tests MAY follow the verified CI release.
   They MUST NOT replace required device checks or release verification.
 - **Cleanup** the agent MUST remove its worktree only after delivery is
