@@ -74,15 +74,15 @@ the error and the findings, and the session MUST merge the fix.
 
 ## Commands
 
-- **mise** in a repo with a `mise.toml`, the agent MUST run `mise run <task>`,
-  or `mise x -- <command>` without a task. A pinned tool MUST NOT run through
-  `npx`, which hangs on a download. A new tool MUST come through `mise use`.
+- **mise** in a repo with a `mise.toml`, the agent SHOULD run `mise run <task>`,
+  or `mise x -- <command>` without a task. A pinned tool SHOULD NOT run through
+  `npx`, which hangs on a download. A new tool SHOULD come through `mise use`.
 - **No prompts** a command SHOULD run with a timeout and without prompts:
   `CI=1`, `--yes`, `GH_PAGER=cat`.
-- **Background** a dev server, a watch, a runner or an emulator MUST run in
+- **Background** a dev server, a watch, a runner or an emulator SHOULD run in
   the background. The agent SHOULD check its port for leftovers first.
-- **Search** a recursive `grep` over the folder that holds every clone MUST
-  NOT run, since it walks every `node_modules`. One repo MUST go through
+- **Search** a recursive `grep` over the folder that holds every clone SHOULD
+  NOT run, since it walks every `node_modules`. One repo SHOULD go through
   `git grep` or the Grep tool with a path.
 
 ## Do it yourself
@@ -98,14 +98,14 @@ Continue itself.
   numbers MUST stay with the person.
 - **Email** a request to write an email MUST end in a draft, even when it says
   "send". The answer MUST name the draft and its address.
-- **Tools first** a CLI, an API or an MCP server MUST come before clicks in
-  the browser. A site MUST open in the person's Chrome.
-- **Text over pictures** a page MUST be read as text. A screenshot SHOULD come
+- **Tools first** a CLI, an API or an MCP server SHOULD come before clicks in
+  the browser. A site SHOULD open in the person's Chrome.
+- **Text over pictures** a page SHOULD be read as text. A screenshot SHOULD come
   only for a visual check, at `scale: 0.5`.
-- **Phone first** before a check on the phone, the agent MUST run
+- **Phone first** before a check on the phone, the agent SHOULD run
   `adb devices`. A locked or `unauthorized` phone MUST get one request to the
   person at the start of the work.
-- **Retry** a hang or an error MUST get a second try, then another route. The
+- **Retry** a hang or an error SHOULD get a second try, then another route. The
   agent MUST check the result itself.
 - **Denied** a call the permission check denies MUST NOT be retried in another
   form. Its step MUST go to the person.
@@ -128,11 +128,11 @@ same line.
 A choice with a reasonable default MUST NOT become a question. The agent MUST
 take the default and name it in the final answer.
 
-- **Questions last** the agent MUST finish each step that needs no answer, the
+- **Questions last** the agent SHOULD finish each step that needs no answer, the
   next tasks of the plan included, before it asks.
-- **One batch** the questions left MUST go through the question tool, up to 4
+- **One batch** the questions left SHOULD go through the question tool, up to 4
   per call, each with 2 to 4 options and the agent's pick first, marked
-  "(Recommended)". Each question MUST stand alone, and each option MUST say
+  "(Recommended)". Each question SHOULD stand alone, and each option SHOULD say
   what the agent does on that pick.
 - **Not in TODO.md** a decision MUST NOT go to `TODO.md`. An old `(decision)`
   line there MUST become a question. A subagent MUST hand its decision back
@@ -146,12 +146,12 @@ Work that the agent could not finish with any of its tools MUST go in
 - **Only a change** each line MUST ask for a change: code to edit, a console
   step, a login, a secret, a payment, a bug to fix. A test, a check, a wait, a
   note or an idea MUST NOT go in.
-- **Format** each task MUST be one checkbox line: the task, the place, a date
+- **Format** each task SHOULD be one checkbox line: the task, the place, a date
   when it matters, the blocker as `(login)`, `(CAPTCHA)`, `(secret)`,
   `(payment)`, `(admin)`, `(denied)` or `(wait)`, and the source at the end,
   such as `[play-release]`. Passwords, tokens and private emails MUST stay out.
-- **Categories** each line MUST sit under `## Code`, `## Setup` or `## Other`,
-  in that order. A heading with no lines MUST go.
+- **Categories** each line SHOULD sit under `## Code`, `## Setup` or `## Other`,
+  in that order. A heading with no lines SHOULD go.
 - **Own lines** the agent MUST edit only lines with its own tag, and MUST take
   out each task it sees done.
 - **Manual checks** optional device checks MUST NOT go in `TODO.md`. Their PR
@@ -178,8 +178,8 @@ Step 1/7 Tests    ███████░░░░░░░░░░░░░  
 Total             █████████░░░░░░░░░░░  45%  left 4 h of 8 h 30 min
 ```
 
-- **Long commands** a command that MAY pass a minute MUST run in the
-  background, and the agent MUST report from its output.
+- **Long commands** a command that MAY pass a minute SHOULD run in the
+  background, and the agent SHOULD report from its output.
 
 ## End of a session
 
