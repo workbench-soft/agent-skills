@@ -234,7 +234,7 @@ rule_line() { # agent name
   case $1 in
     claude) echo "@~/.agents/$2" ;;
     opencode) echo "The agent MUST read ~/.agents/$2 once unless already in context: $what" ;;
-    *) echo "Follow ~/.agents/$2: $what" ;;
+    *) echo "Follow ~/.agents/$2: $what The agent MUST read it before its first task unless already in context." ;;
   esac
 }
 

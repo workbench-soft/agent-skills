@@ -56,6 +56,7 @@ for name in $rule_names; do
   has_rules_file "$home/AppData/Roaming/Code/User/prompts/$name"
   grep -qxF "@~/.agents/$name" "$home/.claude/CLAUDE.md"
   grep -qF "Follow ~/.agents/$name" "$home/.codex/AGENTS.md"
+  grep -F "Follow ~/.agents/$name" "$home/.codex/AGENTS.md" | grep -qF "MUST read it"
 done
 test -f "$home/.codex/AGENTS.md"
 cp "$home/.claude/CLAUDE.md" "$scratch/claude-first-run"
