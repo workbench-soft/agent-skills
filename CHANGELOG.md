@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Codex and Kimi Code** the installed pointer tells the agent to read each rules
+  file before its first task, since neither client imports files.
 - **Shorter rules** `workflow.instructions.md` and `code.instructions.md` keep
   only what every job needs, with a size test. `person-steps` is a new skill
   for steps only the person can take, and `git-worktrees` holds how to start a
