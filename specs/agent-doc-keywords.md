@@ -9,18 +9,26 @@ MUST follow MUST, SHOULD follow SHOULD, and MAY pick either branch of MAY.
 
 - **Scope** `AGENTS.md`, `writing-style.instructions.md`, each `SKILL.md`
   and each file under `references/`.
-- **Rule** each paragraph and list item MUST hold MUST, MUST NOT, SHOULD,
-  SHOULD NOT or MAY in capitals. Lowercase forms MUST NOT appear outside code
-  and quotes.
+- **Rule** MUST and MUST NOT mark hard limits only. Other rules use SHOULD or
+  MAY. Reasons, descriptions and examples MAY be plain prose. Lowercase forms
+  MUST NOT appear outside code and quotes.
 - **Check** `scripts/keyword-check.mts`, copied from the workspace repo, runs
   in `mise run lint`.
 
 ## Limits
 
-- **Left out** headings, tables, fenced code, quotes and front matter. The
-  line above a table or a block MUST hold the key word for it.
+- **Left out** headings, tables, fenced code, quotes and front matter.
+- **Not checked** whether a MUST is a real hard limit. Review catches that.
 
 ## Changes
+
+### 2026-12-17 Key words for rules, plain prose for reasons
+
+- **Why** Opus 5.5 and GPT-6.2 Sol follow text closely. A MUST on every line
+  hides the hard limits and pushes reasons out. Anthropic's prompting notes and
+  OpenAI's AGENTS.md guide both advise fewer absolute words and more reasons.
+- **Changes** the check fails only on a lowercase key word. `AGENTS.md` and
+  `code.instructions.md` keep MUST for hard limits and allow plain reasons.
 
 ### 2026-11-01 Every rule gets a key word
 
