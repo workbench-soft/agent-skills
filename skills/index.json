@@ -127,6 +127,11 @@
       "path": "skills/one-pager/SKILL.md"
     },
     {
+      "name": "person-steps",
+      "description": "Use when a step is left that only the person can take: a login, a CAPTCHA, a secret, a payment, an admin prompt, a denied call, or when a TODO.md line or an answer sends the person to a page: \"what do I have to do\", \"give me the script\", \"что мне сделать\", \"дай скрипт\". Writes one script per task that does the rest itself, is safe to rerun, opens each page at its exact link, and hands over one line to run.",
+      "path": "skills/person-steps/SKILL.md"
+    },
+    {
       "name": "play-release",
       "description": "Use when the user asks to publish an Android app on Google Play, upload an AAB, set up internal testing or testers, make an upload key, wrap a PWA with Bubblewrap, fix assetlinks.json, or upload from CI: \"put the app on Google Play\", \"выложи в гугл плей\", \"залей на интернал тест\". Builds a signed AAB with a new version code, keeps the key outside the repo, rolls out to internal testing, returns the tester link, writes TODO.md.",
       "path": "skills/play-release/SKILL.md"

@@ -130,8 +130,7 @@ a bare `cd` in Claude Code moves the session to that folder:
   archived. Once it goes early, the app keeps a record of the gone git dir and
   refuses each new session from that folder. The script stops on it.
   A session for another repo MUST start with `use_worktree: false` and make
-  its worktree here, per "Each session MUST start" in
-  `workflow.instructions.md`.
+  its worktree here, per "Start a session" below.
 
 - **Flags** `--dropped` MUST be added only when the user dropped the work.
   `--keep-remote` MUST be added for someone else's branch.
@@ -204,7 +203,22 @@ powershell -NoProfile -Command "Start-Process cmd -WindowStyle Hidden -ArgumentL
 - **Untracked files** the move skips the check of `git worktree remove`, so
   the status check above MUST print empty first. A file it lists MUST stay.
 
-## 7. Report back
+## 7. Start a session
+
+Claude Code MUST start each session in the main checkout of its repo, with
+`cwd` set to it and `use_worktree: false`. The Claude app keeps a record of
+each folder's git dir. Once that record points at a gone worktree, the app
+refuses each `use_worktree: true` start there with "could not anchor this
+repository".
+
+- **Brief** it MUST tell the session to make its own worktree through this
+  skill before the first edit, and to leave the main checkout as it is.
+- **Card** a proposal card can't set `cwd`, so its brief MAY move the session
+  once with `change_directory` before the first step.
+- **Failed start** the agent MUST retry once at once, with the same settings.
+  Only a second failure MAY go to the person, through `person-steps`.
+
+## 8. Report back
 
 The answer MUST give a line for each worktree: its path, and whether it was
 removed or kept, with the reason.

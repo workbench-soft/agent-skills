@@ -195,8 +195,10 @@ through the Atlassian MCP server or `acli`.
 
 ## Workflow rules
 
-`workflow.instructions.md` loads on every turn of every agent. A private
-rules file of yours MAY add to it, and its line wins.
+`workflow.instructions.md` loads in every session of every agent, so it holds
+only the rules each job needs. Detail for one job sits in a skill, and
+`tests/rules-budget.test.ts` caps the size. A private rules file of yours MAY
+add to it, and its line wins.
 
 - **Split work** every coding agent MUST load [split-work](skills/split-work/SKILL.md)
   before repository edits. Each independently safe slice MUST have its own PR
@@ -221,8 +223,9 @@ rules file of yours MAY add to it, and its line wins.
 - **Do it yourself** the agent runs each step it has a tool for, with your
   yes taken as given. It presses each consent and Save on a site, and stops
   only for a login, a CAPTCHA, a secret or a payment.
-- **One script for you** what is left comes as one script per task, safe to
-  rerun, started by one line: `.ps1` on Windows, `.sh` on macOS and Linux.
+- **One script for you** `person-steps` turns what is left into one script per
+  task, safe to rerun, started by one line: `.ps1` on Windows, `.sh` on macOS
+  and Linux.
   Each page in it comes as a full deep link with its account and app ids,
   checked to open, and each button gets its label and its place on the page.
 - **Every turn** each message starts with the time, and long work shows
@@ -543,6 +546,10 @@ result. A step it can't reach goes in one script, `scripts/person-steps/<task>.p
 and you get one PowerShell line that runs it. A tab where you act gets a
 title such as `>>> Claude Code: sign in as account-02 <<<`, so Ctrl+Shift+A
 finds it among all your tabs.
+
+**`person-steps`** hands you the steps only you can take, such as a login or a
+payment, as one script. You run one line. The script does the rest, opens each
+page at its exact link and skips steps already done.
 
 **`hung-process`** frees a stuck run on Windows: a command silent for 5
 minutes, a busy port, a file lock. It stops only the dev tools of its own

@@ -365,7 +365,7 @@ Spec: [feature-queue](../specs/feature-queue.md).
 ## Workflow and code rules
 
 - **What it gives** every change MUST use a PR with passing checks on its current head and required reviews. Agents verify main checks and actual delivery before reporting completion. Specs, progress reports and one script for remaining user steps keep the work visible.
-- **Where** `workflow.instructions.md` and `code.instructions.md`. The installer links them into `.agents` and VS Code prompts. It wires Claude Code's `CLAUDE.md` and the Codex, Kimi Code and OpenCode `AGENTS.md` files. `ship-change`, `feature-queue` and `mcp-setup` hold the rules of one job each.
+- **Where** `workflow.instructions.md` and `code.instructions.md`. The installer links them into `.agents` and VS Code prompts. It wires Claude Code's `CLAUDE.md` and the Codex, Kimi Code and OpenCode `AGENTS.md` files. `ship-change`, `feature-queue`, `person-steps` and `mcp-setup` hold the rules of one job each.
 - **Limits** loaded instructions consume context. A private rules file MAY add lines within the client's instruction priority. Cloud account setup remains separate.
 
 Spec: [move-from-private](../specs/move-from-private.md).

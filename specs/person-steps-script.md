@@ -15,9 +15,8 @@ of clicks or several commands to copy no longer comes from the site skills.
 - **Hook** the `PostToolUse` reminder on each `TODO.md` write says that a
   step for the person goes in that script, and the line holds the command
   that runs it.
-- **Rules** the full rule sits in "Steps for the person" of the private
-  `workflow.instructions.md`. A person with other rules gets the script
-  shape from the skills alone.
+- **Rules** "Steps for the person" of `workflow.instructions.md` names the
+  `person-steps` skill, and the skill holds the full rule.
 
 ## Changes
 
