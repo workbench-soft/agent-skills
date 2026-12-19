@@ -75,7 +75,7 @@ Spec: [address-comments-and-implement-ticket](../specs/address-comments-and-impl
 
 - **Skill** `implement-ticket`.
 - **What it gives** a Jira ticket goes from plan to merge. The plan lands in `specs/`, each independently safe slice gets an immediate-merge PR with the ticket key, and the ticket moves to the matching status after verification.
-- **Where** "do PROJ-123". It reads Jira through the Atlassian MCP server or `acli`. Each slice MUST use an isolated branch and guarded PR merge.
+- **Where** "do PROJ-123". It reads and moves the ticket with the `twg` CLI, or with the Jira tool the agent has. Each slice MUST use an isolated branch and guarded PR merge.
 
 Spec: [address-comments-and-implement-ticket](../specs/address-comments-and-implement-ticket.md).
 
