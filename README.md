@@ -191,7 +191,7 @@ Comments for the PR MUST stay in English, since the whole team reads them.
 
 `review`, `create-pr`, `address-comments`, `implement-ticket` and `app-audit`
 also read pull requests through `gh`. `implement-ticket` reads Jira as well,
-through the Atlassian MCP server or `acli`.
+through the `twg` CLI, or the Jira tool the agent has.
 
 ## Workflow rules
 

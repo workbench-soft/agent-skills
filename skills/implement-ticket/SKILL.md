@@ -14,11 +14,11 @@ keep the ticket open until its acceptance criteria and verification are complete
 The agent MUST take the key, such as `PROJ-123`, from the user's message or
 link. Without a key, it MUST ask for one.
 
-It MUST fetch the ticket with its Jira tool, the Atlassian MCP server or
-`acli`, such as:
+It MUST fetch the ticket with the `twg` CLI, or with the Jira tool it has:
 
 ```bash
-acli jira workitem view PROJ-123 --fields summary,description,status,comment
+twg jira workitem get PROJ-123 -o json
+twg jira workitem comment query --issue-id PROJ-123 -o json
 ```
 
 The agent MUST go through the summary, the description, the acceptance
@@ -170,14 +170,14 @@ slice until the ticket is complete.
 
 ## 9. Move the ticket to its shipped status
 
-Through the Atlassian MCP server, the agent MUST list the transitions the
-ticket allows right now. The agent MUST choose a status that matches how the
+The agent MUST list the transitions the ticket allows right now. The first
+command below lists them, and the second one moves the ticket. The agent MUST choose a status that matches how the
 change shipped: a review status while the PR is open, or a completion status
-after the merge and delivery are verified. With `acli`, it MUST give the target
-status by name:
+after the merge and delivery are verified.
 
 ```bash
-acli jira workitem transition --key PROJ-123 --status "In Review"
+twg jira workitem transition --id PROJ-123
+twg jira workitem transition --id PROJ-123 --transition-id "In Review"
 ```
 
 A ticket with unfinished slices MUST remain in progress. A fully implemented

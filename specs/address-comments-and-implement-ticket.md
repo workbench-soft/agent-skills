@@ -82,3 +82,10 @@ Answering review threads and doing a ticket from start to PR were manual every t
 - **Why** a large ticket is not a reason to delay ready fixes.
 - **Changes** apply split-work to planning, ownership, PRs and ticket status.
 - **Docs** update the README and feature description.
+
+### 2026-12-19 twg in place of acli
+
+- **Why** Atlassian's `twg` CLI covers Jira and Confluence in one binary, and the owner's PC has it.
+- **Changes** `implement-ticket` views the ticket, reads its comments, lists its transitions and moves it with `twg`. An agent without `twg` uses the Jira tool it has.
+- **Files** `skills/implement-ticket/SKILL.md`, `README.md`, `docs/features.md` and this spec.
+- **Checked** each command against the help of `twg` 1.6.1. A run on a live ticket waits for the first Jira project.
