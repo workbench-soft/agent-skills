@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **100-line modules** plan the split before drafting and count the full module
+  before each write or handoff.
+
 - **implement-ticket** reads and moves the ticket with `twg`, the Atlassian CLI, in place of `acli`.
 - **Fewer MUSTs** defaults in the workflow and code rules, such as tool choice,
   retries, the `TODO.md` format and question batching, are SHOULD now. Hard
