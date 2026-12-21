@@ -1,7 +1,7 @@
 # Code rules
 
 These rules MUST hold in each repo the agent works in. A repo's `AGENTS.md`
-MAY override a line here, and it MUST state the reason. A private rules file
+MAY override a line here except the 100-line limit, and it MUST state the reason. A private rules file
 of the person MAY add to these rules, and its line MUST win where both speak.
 
 - **Key words** MUST, MUST NOT, SHOULD, SHOULD NOT and MAY in agent docs MUST
@@ -74,12 +74,22 @@ on the changed files, and again after a fix.
 
 ## Less code
 
-- **Short** each handwritten source module, script and test MUST stay at or
-  below 100 physical lines, counting comments and blank lines. Existing larger
-  files MUST NOT grow; split them by responsibility as work proceeds. Generated
-  and vendored files MAY exceed the limit; handwritten code MUST NOT evade it.
-- **Enforcement** each repository MUST run a source-line check in CI; a repo
-  rule MUST NOT weaken the 100-line limit without explicit owner approval.
+- **Line limit** every new or edited handwritten source module, script and test
+  MUST fit within 100 physical lines in every language and repository. Count
+  comments and blank lines. Genuine generated and vendored files MAY exceed
+  the limit. Handwritten files MUST NOT use those exceptions.
+- **Before drafting** the agent MUST assign each planned module one responsibility
+  and a line budget of at most 100. It MUST count existing lines and account
+  for the intended additions and formatting. It MUST split the plan before
+  drafting when the work will exceed the budget.
+- **Before each write** the agent MUST count the complete proposed result,
+  including retained lines, before any edit, patch, shell write or code handoff.
+  If the result exceeds 100 lines, the agent MUST split it by responsibility
+  before applying or presenting it. When editing an oversized file, the agent
+  MUST include the split in the edit. It MUST NOT compress code to fit.
+- **Enforcement** the agent MUST apply the limit during implementation and pass
+  it to delegated coding agents. Each repository MUST run a source-line check
+  in CI. A repository rule MUST NOT weaken the limit.
 - **Libraries first** a maintained library that does the job SHOULD win over
   code written by hand.
 - **Reuse** the agent SHOULD search the repo and its packages before writing.

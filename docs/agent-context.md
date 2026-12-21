@@ -32,7 +32,11 @@ This mode requires an existing clone and leaves hooks, permissions and MCP alone
    folders or the remote [catalog](../skills/index.json).
 4. Read the matching skill bodies and required references. Reuse unchanged
    context instead of rereading or concatenating every skill.
-5. Give delegated agents their scope, instruction paths and required skills.
+5. Before drafting code, budget at most 100 physical lines for each handwritten
+   module. Before each write or handoff, count the entire proposed file.
+   Split by responsibility first if the result would exceed the cap.
+6. Give delegated agents their scope, instruction paths, required skills and
+   the 100-line limit.
 
 The catalog contains names, descriptions and source paths. CI checks it against
 the skill sources. `mise run skill-catalog` regenerates it after metadata edits.
