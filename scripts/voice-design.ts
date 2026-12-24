@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const names = ["tokens.css"];
+const names = ["tokens.css", "web-button.css"];
 const at = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
 for (const name of names) {

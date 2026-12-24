@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Voice page buttons** Play, Stop, All, None and the two retry buttons use the shared button.
+  A disabled button keeps readable text, and Stop has a red border while it works.
 - **Voice page with large text** the page fits a narrow window at 200% text. It scrolled sideways before.
 - **Voice page sizes** 21 gaps, sizes, corners and weights come from the shared design tokens. The page looks the same.
 - **Design snapshot** the repo holds the pinned Workbench Soft design files for the

@@ -112,6 +112,7 @@ These rules MUST hold for the pages in `skills/voice-test/ui/`.
   `mise run design-sync -- <source> <approved-sha>` to move the snapshot.
   Files under `design/vendor/wbs/` and `skills/voice-test/ui/vendor/` MUST stay
   as the sync wrote them.
+- `docs/design-system.md` MUST list each control that stays local, with its reason.
 - **Public repo** the snapshot is public here, so a new pin MUST carry only
   text that the owner cleared for publication.
 

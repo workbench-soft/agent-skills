@@ -4,26 +4,6 @@
   gap: var(--wbs-layout-control-gap);
   align-items: center;
 }
-.actions button {
-  padding: 8px 22px;
-  font-weight: var(--wbs-weight-semibold);
-}
-#play {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-#play:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-#stop {
-  color: var(--danger);
-}
-#stop:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
 #status {
   color: var(--muted);
   margin-left: auto;

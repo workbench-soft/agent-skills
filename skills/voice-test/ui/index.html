@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Voice test</title>
     <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/web-button.css" />
     <link rel="stylesheet" href="/base.css" />
     <link rel="stylesheet" href="/form.css" />
     <link rel="stylesheet" href="/picker.css" />
@@ -55,7 +56,12 @@
               <label for="voices-search" class="search-label">Find a voice</label>
               <input type="search" id="voices-search" placeholder="Search by name or id" />
               <div class="bulk">
-                <button id="voices-all">All</button><button id="voices-none">None</button>
+                <button class="wbs-button" id="voices-all">
+                  <span class="wbs-button-label">All</span>
+                </button>
+                <button class="wbs-button" id="voices-none">
+                  <span class="wbs-button-label">None</span>
+                </button>
               </div>
               <div class="list" id="voices-list">
                 <p id="voices-empty" role="status"></p>
@@ -64,13 +70,21 @@
             </div>
           </div>
           <p id="list-error" role="alert"></p>
-          <button id="retry-list" hidden>Retry loading voices</button>
+          <button class="wbs-button" id="retry-list" hidden>
+            <span class="wbs-button-label">Retry loading voices</span>
+          </button>
         </div>
         <div class="actions">
-          <button id="play" disabled>Play</button>
-          <button id="stop" disabled>Stop</button>
+          <button class="wbs-button" data-variant="primary" id="play" disabled>
+            <span class="wbs-button-label">Play</span>
+          </button>
+          <button class="wbs-button" data-variant="danger" id="stop" disabled>
+            <span class="wbs-button-label">Stop</span>
+          </button>
           <span id="status" role="status">Connecting…</span>
-          <button id="recheck" hidden>Check playback status</button>
+          <button class="wbs-button" id="recheck" hidden>
+            <span class="wbs-button-label">Check playback status</span>
+          </button>
         </div>
       </section>
       <section class="card">
