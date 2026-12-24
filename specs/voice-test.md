@@ -189,3 +189,10 @@
   - [ ] DF06.4-AGENTSKILLS-05 shared button styles on the voice page.
 - **Checks** a second codemod pass reports zero changes. Element bounds and styles match before and after in 32 states: 4 widths, 100% and 200% text, both themes, panel open and playing.
 - **Docs** `AGENTS.md`, `CHANGELOG.md`.
+
+### 2026-12-24 large text in a narrow window
+
+- **Why** at 200% text the language list grew past its card, so the page scrolled sideways by 203 px at 320 px and by 133 px at 390 px.
+- **Changes** the page, card, field and voice panel columns can shrink to the window.
+- **Checks** no sideways scroll at 320, 390, 768 and 1280 px at 100% and 200% text, in both themes. At 100% each element keeps its place from 390 px up. At 320 px the cards lose the 4 px that ran into the margin.
+- **Docs** `CHANGELOG.md`.

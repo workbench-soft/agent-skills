@@ -16,6 +16,7 @@
   border-radius: var(--wbs-radius-panel);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto minmax(0, 1fr);
   max-height: 560px;
 }
