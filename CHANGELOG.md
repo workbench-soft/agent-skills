@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Voice page checks** each interaction has its own accessibility suite and runs in
+  both themes, as version 0.2.9 of the checker asks.
 - **100-line modules** plan the split before drafting and count the full module
   before each write or handoff.
 

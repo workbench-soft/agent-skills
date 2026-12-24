@@ -2,15 +2,15 @@ import { closeServices } from "./service-close.ts";
 import { createServer, type ServerResponse } from "node:http";
 import { filteredVoices, voices } from "./service-data.ts";
 import type { Playback } from "../skills/voice-test/ui/types.ts";
-export async function startServices(pageOrigin: string, holdList = false) {
+export async function startServices(pageOrigin: string) {
   const streams = new Set<ServerResponse>();
   const calls: { path: string; body: Record<string, unknown> }[] = [];
   const errors = new Set<string>();
-  const listReady = Promise.withResolvers<void>();
+  let listReady = Promise.withResolvers<void>();
   const connected = Promise.withResolvers<void>();
   let reconnect = Promise.withResolvers<void>();
   reconnect.resolve();
-  if (!holdList) listReady.resolve();
+  listReady.resolve();
   let list = voices;
   let state: Playback = {
     session: "fixture",
@@ -89,6 +89,7 @@ export async function startServices(pageOrigin: string, holdList = false) {
     },
     finishSilently: () => update(false),
     reconnect: () => reconnect.resolve(),
+    holdList: () => (listReady = Promise.withResolvers<void>()),
     releaseList: () => listReady.resolve(),
     setVoices: (value: typeof voices) => (list = value),
     close: () => {

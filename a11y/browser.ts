@@ -1,7 +1,19 @@
-import { chromium, type Browser } from "playwright";
-import { afterAll, beforeAll } from "vitest";
+import { chromium, type Browser, type Page } from "playwright";
+import { afterAll, afterEach, beforeAll, beforeEach, expect, inject } from "vitest";
 import { startPageServer } from "./server.ts";
 import { startServices } from "./services.ts";
+
+export type Services = Awaited<ReturnType<typeof startServices>>;
+
+declare module "vitest" {
+  interface ProvidedContext {
+    theme: "light" | "dark";
+  }
+  interface TestContext {
+    page: Page;
+    api: Services;
+  }
+}
 
 let browser: Browser;
 let server: Awaited<ReturnType<typeof startPageServer>>;
@@ -16,11 +28,23 @@ afterAll(async () => {
   server?.close();
 });
 
-export async function openVoicePage(colorScheme: "light" | "dark", holdList = false) {
-  const api = await startServices(server.origin, holdList);
-  const context = await browser.newContext({ colorScheme, reducedMotion: "reduce" });
-  const errors: string[] = [];
-  const page = await context.newPage();
+let errors: string[] = [];
+let close = async () => {};
+// Each test gets its own blank page and services. The suite opens the page itself.
+beforeEach(async (context) => {
+  errors = [];
+  const api = await startServices(server.origin);
+  close = api.close;
+  const browserContext = await browser.newContext({
+    baseURL: server.origin,
+    colorScheme: inject("theme"),
+    reducedMotion: "reduce",
+  });
+  close = async () => {
+    await browserContext.close();
+    await api.close();
+  };
+  const page = await browserContext.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() !== "error") return;
@@ -41,32 +65,14 @@ export async function openVoicePage(colorScheme: "light" | "dark", holdList = fa
   await page.route("**/api/**", (route) =>
     route.continue({ url: api.origin + new URL(route.request().url()).pathname }),
   );
+  context.page = page;
+  context.api = api;
+});
+afterEach(async () => {
   try {
-    await page.goto(server.origin);
-    let timeout: NodeJS.Timeout;
-    await Promise.race([
-      api.connected,
-      new Promise<never>((_, reject) => {
-        timeout = setTimeout(() => reject(new Error("The EventSource did not connect")), 10_000);
-      }),
-    ]).finally(() => clearTimeout(timeout));
-    return {
-      page,
-      api,
-      errors,
-      ready: async () => {
-        await page.waitForFunction(
-          () => document.querySelector("#voices-summary")?.textContent !== "Loading…",
-        );
-      },
-      close: async () => {
-        await context.close();
-        await api.close();
-      },
-    };
-  } catch (error) {
-    await context.close();
-    await api.close();
-    throw error;
+    expect(errors).toEqual([]);
+  } finally {
+    await close();
+    close = async () => {};
   }
-}
+});

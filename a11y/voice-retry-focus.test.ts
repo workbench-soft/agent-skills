@@ -1,95 +1,43 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { openVoicePage } from "./browser.ts";
+import { beforeEach, describe, expect, it } from "vitest";
+import { openPicker, voicesLoaded } from "./voice-steps.ts";
 
-type Fixture = Awaited<ReturnType<typeof openVoicePage>>;
-
-async function retry(fixture: Fixture, recover: boolean) {
-  const { page, api } = fixture;
-  api.errors.add("/api/voices");
-  api.releaseList();
-  await fixture.ready();
-  const button = page.locator("#retry-list");
-  await button.waitFor({ state: "visible" });
-  if (recover) api.errors.delete("/api/voices");
-  await button.press("Enter");
-  await fixture.ready();
-  expect(await button.isVisible()).toBe(!recover);
-  expect(await page.locator("#play").isEnabled()).toBe(recover);
-}
-
-async function expectPickerFocus(fixture: Fixture) {
-  const picker = fixture.page.locator("#voices-button");
-  expect(await picker.evaluate((node) => node === document.activeElement)).toBe(true);
-}
-
-describe("Recover voice loading in light theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("light", true);
-    await retry(fixture, true);
+describe("Recover voice loading", () => {
+  beforeEach(async ({ page, api }) => {
+    api.errors.add("/api/voices");
+    await openPicker(page, api);
+    await page.locator("#retry-list").waitFor({ state: "visible" });
+    api.errors.delete("/api/voices");
+    await page.locator("#retry-list").press("Enter");
+    await voicesLoaded(page);
   });
-  afterEach(async () => {
-    await fixture?.close();
+  it("returns keyboard focus to the voice picker", async ({ page }) => {
+    expect(await page.locator("#voices-button:focus").count()).toBe(1);
   });
-  it("returns keyboard focus to the voice picker", async () => {
-    await expectPickerFocus(fixture);
+  it("hides the retry button and enables Play", async ({ page }) => {
+    expect(await page.locator("#retry-list").isVisible()).toBe(false);
+    expect(await page.locator("#play").isEnabled()).toBe(true);
   });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
+  it("is accessible", async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
 
-describe("Recover voice loading in dark theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("dark", true);
-    await retry(fixture, true);
+describe("Retry still fails", () => {
+  beforeEach(async ({ page, api }) => {
+    api.errors.add("/api/voices");
+    await openPicker(page, api);
+    await page.locator("#retry-list").waitFor({ state: "visible" });
+    await page.locator("#retry-list").press("Enter");
+    await voicesLoaded(page);
   });
-  afterEach(async () => {
-    await fixture?.close();
+  it("keeps keyboard focus at the voice picker", async ({ page }) => {
+    expect(await page.locator("#voices-button:focus").count()).toBe(1);
   });
-  it("returns keyboard focus to the voice picker", async () => {
-    await expectPickerFocus(fixture);
+  it("keeps the retry button and disables Play", async ({ page }) => {
+    expect(await page.locator("#retry-list").isVisible()).toBe(true);
+    expect(await page.locator("#play").isEnabled()).toBe(false);
   });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
-  });
-});
-
-describe("Retry still fails in light theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("light", true);
-    await retry(fixture, false);
-  });
-  afterEach(async () => {
-    await fixture?.close();
-  });
-  it("keeps keyboard focus at the voice picker", async () => {
-    await expectPickerFocus(fixture);
-  });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
-  });
-});
-
-describe("Retry still fails in dark theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("dark", true);
-    await retry(fixture, false);
-  });
-  afterEach(async () => {
-    await fixture?.close();
-  });
-  it("keeps keyboard focus at the voice picker", async () => {
-    await expectPickerFocus(fixture);
-  });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
+  it("is accessible", async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
