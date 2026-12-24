@@ -23,8 +23,9 @@ The voice picker retains readable controls and usable names as its filters or pl
 ## How it works: modules, files, data
 
 - **Page** `skills/voice-test/ui/index.html` and `app.ts` remain the production interface. Tests stub voice and playback service responses without replacing its markup or styles.
-- **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each rendered suite has its own asynchronous `is accessible` test.
-- **Dependencies** commit the official `accessibility-checks-v0.1.7` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
+- **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each interaction has its own `describe`, with its setup in `beforeEach` and one asynchronous `is accessible` test.
+- **Themes** `vitest.a11y.config.ts` runs each scenario in a `light` and a `dark` project.
+- **Dependencies** commit the official `accessibility-checks-v0.2.9` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
 - **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
 - **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
 
@@ -50,11 +51,18 @@ Claude Code's official test documentation states that `drawn()` and `find()` val
 
 - Browser evidence covers the web voice picker. It does not cover Claude Code's terminal or desktop rendering.
 - Readiness comes from loaded data and settled DOM, fonts and animations. Timeouts remain failures.
-- Keep setup and interaction behavior in the existing tests. The dedicated audit builds its own fixture.
+- Keep each interaction in the `beforeEach` of its own `describe`. The behavior tests and the audit read the same fresh state.
 - Request a guarded merge without waiting for optional PR checks; verify lint, formatting, skill checks, tests, frozen installation and CI on main. Required GitHub protections remain enforced.
 - The repository remains partly outstanding while a required renderer platform has no real audit result.
 
 ## Changes
+
+### 2026-12-24 One interaction per suite (WBS-5)
+
+- **Why** the checker in `accessibility-checks-v0.2.9` wants each interaction in the `beforeEach` of its own `describe`. The older suites clicked and typed inside tests, so `check` failed on main.
+- **Changes** `a11y/browser.ts` gives each test a blank page and its own services. `a11y/voice-steps.ts` holds the shared steps. Each state the long scenario audited is a suite of its own.
+- **Errors** a page error or an unexpected request now fails the behavior tests too, since the shared `afterEach` checks for them.
+- **Acceptance** `wbs-a11y check browser a11y` and the browser run pass in both themes with the checker version unchanged.
 
 ### 2026-12-04 Retain mutable exports and bound discovery
 

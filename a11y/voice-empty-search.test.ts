@@ -1,63 +1,61 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { openVoicePage } from "./browser.ts";
+import type { Page } from "playwright";
+import { beforeEach, describe, expect, it } from "vitest";
+import { openPicker } from "./voice-steps.ts";
 
-type Fixture = Awaited<ReturnType<typeof openVoicePage>>;
-
-async function emptySearch(fixture: Fixture) {
-  await fixture.ready();
-  await fixture.page.locator("#voices-button").press("Enter");
-  await fixture.page.getByRole("searchbox").fill("unmatched voice");
+async function searchMissingVoice(page: Page) {
+  await page.locator("#voices-button").press("Enter");
+  await page.getByRole("searchbox").fill("unmatched voice");
 }
 
-async function expectEmptySearch(fixture: Fixture) {
-  const { page } = fixture;
-  const status = page.locator("#voices-empty");
-  const search = page.getByRole("searchbox");
-  expect(await status.getAttribute("role")).toBe("status");
-  expect(await status.textContent()).toBe("No voice matches this search.");
-  expect(await search.evaluate((node) => node === document.activeElement)).toBe(true);
-  const original = await status.elementHandle();
-  await search.fill("");
-  expect(await status.textContent()).toBe("");
-  expect(await page.locator("input[data-id]").count()).toBe(5);
-  await search.fill("unmatched voice");
-  expect(await status.textContent()).toBe("No voice matches this search.");
-  expect(await status.evaluate((node, previous) => node === previous, original)).toBe(true);
-  expect(await search.evaluate((node) => node === document.activeElement)).toBe(true);
-}
-
-describe("Empty voice search in light theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("light");
-    await emptySearch(fixture);
+describe("Empty voice search", () => {
+  beforeEach(async ({ page, api }) => {
+    await openPicker(page, api);
+    await searchMissingVoice(page);
   });
-  afterEach(async () => {
-    await fixture?.close();
+  it("announces no matches and keeps focus in the search", async ({ page }) => {
+    const status = page.locator("#voices-empty");
+    expect(await status.getAttribute("role")).toBe("status");
+    expect(await status.textContent()).toBe("No voice matches this search.");
+    expect(await page.locator("#voices-search:focus").count()).toBe(1);
   });
-  it("announces no matches without replacing the status region or moving focus", async () => {
-    await expectEmptySearch(fixture);
-  });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
+  it("is accessible", async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
 
-describe("Empty voice search in dark theme", () => {
-  let fixture: Fixture;
-  beforeEach(async () => {
-    fixture = await openVoicePage("dark");
-    await emptySearch(fixture);
+describe("Clear an empty voice search", () => {
+  beforeEach(async ({ page, api }) => {
+    await openPicker(page, api);
+    await searchMissingVoice(page);
+    await page.getByRole("searchbox").fill("");
   });
-  afterEach(async () => {
-    await fixture?.close();
+  it("clears the status and lists every voice", async ({ page }) => {
+    expect(await page.locator("#voices-empty").textContent()).toBe("");
+    expect(await page.locator("input[data-id]").count()).toBe(5);
   });
-  it("announces no matches without replacing the status region or moving focus", async () => {
-    await expectEmptySearch(fixture);
+  it("is accessible", async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
-  it("is accessible", async () => {
-    await expect(fixture.page).toBeAccessible();
-    expect(fixture.errors).toEqual([]);
+});
+
+describe("Repeat an empty voice search", () => {
+  let original: Awaited<ReturnType<Page["waitForSelector"]>>;
+  beforeEach(async ({ page, api }) => {
+    await openPicker(page, api);
+    await searchMissingVoice(page);
+    original = await page.waitForSelector("#voices-empty");
+    await page.getByRole("searchbox").fill("");
+    await page.getByRole("searchbox").fill("unmatched voice");
+  });
+  it("announces again in the same status region without moving focus", async ({ page }) => {
+    expect(await page.locator("#voices-empty").textContent()).toBe("No voice matches this search.");
+    await page.waitForFunction(
+      (node) => node === document.querySelector("#voices-empty"),
+      original,
+    );
+    expect(await page.locator("#voices-search:focus").count()).toBe(1);
+  });
+  it("is accessible", async ({ page }) => {
+    await expect(page).toBeAccessible();
   });
 });
