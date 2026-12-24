@@ -94,3 +94,21 @@ edits `settings.json` by hand.
   Code.
 - **Docs** `README.md`, `docs/features.md`, `docs/user-flows.md`,
   `CHANGELOG.md`.
+
+### 2026-12-25 sessions start without a question (WBS-27)
+
+- **Why** an agent that found follow-up work showed a card and waited for a
+  click. The owner wants each such session started at once, in every repo.
+- **Rule** "New sessions" in `workflow.instructions.md` gives the owner's
+  yes in advance. In Claude Code the agent passes `initiation: "user_asked"`
+  to `start_session`, since a call with `own_initiative` shows a card.
+- **Permission** `claude/permissions.json` allows
+  `mcp__ccd_session__start_session` and
+  `mcp__ccd_session__hand_off_to_session`. `--uninstall` takes both out.
+- **Limits** the app refuses a direct start on a turn that another session's
+  message or an automated event began. The agent then leaves a card.
+- **Tasks**
+  - [ ] SS01: the rule, the permission, a test and the docs. Acceptance: the
+        install adds both rules once and keeps the person's own. State: planned.
+- **Docs** `README.md`, `docs/features.md`, `skills/git-worktrees/SKILL.md`,
+  `CHANGELOG.md`.
