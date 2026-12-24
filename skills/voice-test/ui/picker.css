@@ -37,10 +37,6 @@
   padding: 8px 14px;
   border-bottom: 1px solid var(--line);
 }
-.bulk button {
-  padding: 3px 10px;
-  font-size: 12px;
-}
 .list {
   overflow: auto;
   padding: 6px 0;

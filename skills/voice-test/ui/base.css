@@ -10,6 +10,21 @@
   --on-accent: #ffffff;
   --danger: #dc2626;
 }
+/* The shared button in the colors and the round corner of this page. */
+.wbs-button {
+  --wbs-color-surface: var(--card);
+  --wbs-color-text: var(--text);
+  --wbs-color-muted: var(--muted);
+  --wbs-color-border: var(--line);
+  --wbs-color-accent: var(--accent);
+  --wbs-color-on-accent: var(--on-accent);
+  --wbs-color-focus: var(--accent);
+  --wbs-color-danger: var(--danger);
+  --wbs-component-button-radius: var(--wbs-radius-pill);
+}
+.wbs-button[hidden] {
+  display: none;
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f1115;

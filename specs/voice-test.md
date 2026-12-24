@@ -186,7 +186,7 @@
 - **Copy in the skill** `skills/voice-test/ui/vendor/tokens.css` is a copy, since a person can install this skill folder alone. `scripts/voice-design.ts` writes it after a sync, and `mise run design-check` fails when it differs.
 - **Tasks**
   - [x] DF02-AGENTSKILLS-02 and DF06.4-AGENTSKILLS-04 token values on the voice page.
-  - [ ] DF06.4-AGENTSKILLS-05 shared button styles on the voice page.
+  - [x] DF06.4-AGENTSKILLS-05 shared button styles on the voice page, in the entry below.
 - **Checks** a second codemod pass reports zero changes. Element bounds and styles match before and after in 32 states: 4 widths, 100% and 200% text, both themes, panel open and playing.
 - **Docs** `AGENTS.md`, `CHANGELOG.md`.
 
@@ -196,3 +196,12 @@
 - **Changes** the page, card, field and voice panel columns can shrink to the window.
 - **Checks** no sideways scroll at 320, 390, 768 and 1280 px at 100% and 200% text, in both themes. At 100% each element keeps its place from 390 px up. At 320 px the cards lose the 4 px that ran into the margin.
 - **Docs** `CHANGELOG.md`.
+
+### 2026-12-24 shared button on the voice page
+
+- **Why** the page drew its command buttons with its own rules. A disabled Stop button was at 40% opacity, too faint to read.
+- **Changes** Play is the primary button, Stop the danger one, and All, None and the two retry buttons the secondary one. The page's colors and round corners stay. `docs/design-system.md` lists the controls that stay local.
+- **Tasks**
+  - [x] DF06.4-AGENTSKILLS-05 shared button styles on the voice page.
+- **Checks** the accessibility suite, no sideways scroll in the 32 states above, and each button at least 44 px high and 8 px from the next.
+- **Docs** `docs/design-system.md`, `AGENTS.md`, `CHANGELOG.md`.

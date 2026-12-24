@@ -1,4 +1,4 @@
-button {
+button:not(.wbs-button) {
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -7,7 +7,7 @@ button {
   border: 1px solid var(--line);
   background: transparent;
 }
-button:hover {
+button:not(.wbs-button):hover {
   border-color: var(--accent);
 }
 button[aria-pressed="true"] {
@@ -40,10 +40,6 @@ select {
   outline: 2px solid var(--accent);
   outline-offset: var(--wbs-border-focus);
 }
-button:disabled {
-  cursor: default;
-}
-
 button[aria-disabled="true"] {
   cursor: not-allowed;
   border-style: dashed;

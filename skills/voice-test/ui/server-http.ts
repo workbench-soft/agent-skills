@@ -65,7 +65,7 @@ const scripts = new Set([
 ]);
 const styles = new Set(["base", "form", "picker", "player"]);
 // Copies of design files, kept equal to the snapshot by scripts/voice-design.ts.
-const shared = new Set(["tokens"]);
+const shared = new Set(["tokens", "web-button"]);
 export function file(response: ServerResponse, path: string): boolean {
   const script = /^\/([\w-]+)\.js$/.exec(path)?.[1];
   const style = /^\/([\w-]+)\.css$/.exec(path)?.[1];
