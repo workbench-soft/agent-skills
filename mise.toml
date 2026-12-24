@@ -17,7 +17,7 @@ shfmt = "3.14.1"
 
 [tasks.lint]
 description = "Lint and format check the scripts, the skills and the docs"
-depends = ["install"]
+depends = ["install", "design-check"]
 run = [
   "actionlint",
   "markdownlint-cli2",
@@ -55,6 +55,18 @@ run = "sh scripts/install-in-temp-home.sh"
 [tasks.install]
 description = "Install the locked development tools"
 run = "pnpm install --frozen-lockfile"
+
+[tasks.design-check]
+description = "Verify the pinned design snapshot and the raw-color baseline"
+run = ["node design/vendor/wbs/verify.mjs", "node design/vendor/wbs/raw-values.mjs"]
+
+[tasks.design-sync]
+description = "Sync the design snapshot from the approved canonical source"
+usage = '''
+arg "<source>" help="Path to the canonical repository checkout"
+arg "<sha>" help="Approved full source commit SHA"
+'''
+run = 'node "{{usage.source}}/design/sync.mjs" . web "{{usage.sha}}"'
 
 [tasks.skill-catalog]
 description = "Refresh the metadata catalog used by remote agent sessions"

@@ -167,4 +167,14 @@
 - **Why** the buttons and voice rows were 32 to 38 px high with 6 px gaps. The [public design guide](https://workbench-soft.com/docs/design-system/) asks for 44 px touch targets and 8 px between controls.
 - **Changes** buttons, the language list and voice rows are at least 44 px high, and the button groups have 8 px gaps. The voice panel grows from 420 to 560 px, so the taller rows stay in view. Colors and fonts stay.
 - **Checks** measured heights, gaps and sideways overflow at 320, 390 and 768 px in both themes, then the accessibility suite.
-- **Source** the page copies the public values by hand. This public repo holds no copy of the design files.
+- **Source** the page copied the public values by hand until the entry below.
+
+### 2026-12-24 pinned design snapshot and its checks
+
+- **Why** the page copied design values by hand, so no check caught a drift from the design system.
+- **Changes** `design/vendor/wbs/` holds the web snapshot at `fd8fa469`, byte for byte the one that [langflip](https://github.com/workbench-soft/langflip) and [local-ci](https://github.com/workbench-soft/local-ci) publish. `mise run design-check` verifies the hashes and the raw-color baseline, and `mise run lint` runs it. The page itself stays the same.
+- **Tasks**
+  - [x] DF02-AGENTSKILLS-01 install the snapshot, the checks and the agent entry points.
+  - [ ] DF02-AGENTSKILLS-02 take the first shared gap from the snapshot.
+- **Checks** both checks pass, an edited snapshot file fails, and a new raw color fails.
+- **Docs** `AGENTS.md`, `CHANGELOG.md`. This entry replaces the "holds no copy" line of the entry above.
