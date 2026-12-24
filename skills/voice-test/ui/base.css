@@ -41,6 +41,7 @@ main {
   margin: 0 auto;
   padding: 24px 16px 32px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--wbs-layout-section-gap);
 }
 h1 {
@@ -54,10 +55,12 @@ h1 {
   border-radius: 14px;
   padding: var(--wbs-layout-panel-padding);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 .label {
