@@ -205,3 +205,12 @@
   - [x] DF06.4-AGENTSKILLS-05 shared button styles on the voice page.
 - **Checks** the accessibility suite, no sideways scroll in the 32 states above, and each button at least 44 px high and 8 px from the next.
 - **Docs** `docs/design-system.md`, `AGENTS.md`, `CHANGELOG.md`.
+
+### 2026-12-24 current design snapshot
+
+- **Why** the snapshot stayed at `fd8fa469` until the owner agreed to publish the newer design text here.
+- **Changes** `design/vendor/wbs/` and the page's own copies move to `45b9b1a4`. The page keeps its look, since each value it reads is the same.
+- **Tasks**
+  - [x] DF06.4-agent-skills-03 move the pin.
+- **Checks** the snapshot and raw-color checks, a second codemod pass with no change, and the accessibility suite.
+- **Docs** `CHANGELOG.md`.
