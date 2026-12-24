@@ -161,3 +161,10 @@
 - **Changes** keep the existing empty-result message in a persistent polite status region, outside the replaced checkbox results. Clear it when matches return. Preserve focus and the existing visible text.
 - **Checks** search for an unmatched voice and restore results in both themes; verify the status region persists, the search retains focus and the page passes accessibility checks.
 - **Docs** `docs/features.md`, `CHANGELOG.md`.
+
+### 2026-12-24 control sizes and gaps from the design guide
+
+- **Why** the buttons and voice rows were 32 to 38 px high with 6 px gaps. The [public design guide](https://workbench-soft.com/docs/design-system/) asks for 44 px touch targets and 8 px between controls.
+- **Changes** buttons, the language list and voice rows are at least 44 px high, and the button groups have 8 px gaps. The voice panel grows from 420 to 560 px, so the taller rows stay in view. Colors and fonts stay.
+- **Checks** measured heights, gaps and sideways overflow at 320, 390 and 768 px in both themes, then the accessibility suite.
+- **Source** the page copies the public values by hand. This public repo holds no copy of the design files.
