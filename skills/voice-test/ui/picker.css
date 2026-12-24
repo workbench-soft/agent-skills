@@ -13,7 +13,7 @@
   margin-top: 6px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--wbs-radius-panel);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
   display: grid;
   grid-template-rows: auto auto auto minmax(0, 1fr);
@@ -32,7 +32,7 @@
 }
 .bulk {
   display: flex;
-  gap: 8px;
+  gap: var(--wbs-layout-control-gap);
   padding: 8px 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -46,7 +46,7 @@
 }
 .list small {
   color: var(--muted);
-  margin-left: 12px;
+  margin-left: var(--wbs-spacing-md);
   font-family: ui-monospace, Consolas, monospace;
   font-size: 11px;
 }
@@ -57,14 +57,14 @@ fieldset {
   min-width: 0;
 }
 legend {
-  font-weight: 600;
+  font-weight: var(--wbs-weight-semibold);
 }
 .voice-choice,
 legend label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  gap: var(--wbs-layout-control-gap);
+  min-height: var(--wbs-size-control-minimum);
   cursor: pointer;
 }
 .voice-choice small {
@@ -72,8 +72,8 @@ legend label {
 }
 input[type="checkbox"] {
   accent-color: var(--accent);
-  min-width: 20px;
-  min-height: 20px;
+  min-width: var(--wbs-size-icon);
+  min-height: var(--wbs-size-icon);
 }
 .search-label {
   padding: 8px 14px 0;

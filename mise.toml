@@ -58,7 +58,11 @@ run = "pnpm install --frozen-lockfile"
 
 [tasks.design-check]
 description = "Verify the pinned design snapshot and the raw-color baseline"
-run = ["node design/vendor/wbs/verify.mjs", "node design/vendor/wbs/raw-values.mjs"]
+run = [
+  "node design/vendor/wbs/verify.mjs",
+  "node design/vendor/wbs/raw-values.mjs",
+  "node scripts/voice-design.ts --check",
+]
 
 [tasks.design-sync]
 description = "Sync the design snapshot from the approved canonical source"
@@ -66,7 +70,10 @@ usage = '''
 arg "<source>" help="Path to the canonical repository checkout"
 arg "<sha>" help="Approved full source commit SHA"
 '''
-run = 'node "{{usage.source}}/design/sync.mjs" . web "{{usage.sha}}"'
+run = [
+  'node "{{usage.source}}/design/sync.mjs" . web "{{usage.sha}}"',
+  "node scripts/voice-design.ts",
+]
 
 [tasks.skill-catalog]
 description = "Refresh the metadata catalog used by remote agent sessions"
