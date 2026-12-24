@@ -110,7 +110,8 @@ These rules MUST hold for the pages in `skills/voice-test/ui/`.
 - The agent MUST load the [design-tools skill](https://github.com/workbench-soft/agent-skills-private/blob/main/skills/design-tools/SKILL.md) before running a design command.
 - The agent MUST run `mise run design-check` after a UI change, and
   `mise run design-sync -- <source> <approved-sha>` to move the snapshot.
-  Files under `design/vendor/wbs/` MUST stay as the sync wrote them.
+  Files under `design/vendor/wbs/` and `skills/voice-test/ui/vendor/` MUST stay
+  as the sync wrote them.
 - **Public repo** the snapshot is public here, so a new pin MUST carry only
   text that the owner cleared for publication.
 

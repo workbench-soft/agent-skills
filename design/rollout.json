@@ -1,0 +1,149 @@
+{
+  "sourceRevision": "fd8fa469dcd279dad3017bf58d643e123474d75f",
+  "plan": {
+    "css": [
+      {
+        "selector": "main",
+        "prop": "gap",
+        "old": "16px",
+        "role": "--wbs-layout-section-gap"
+      },
+      {
+        "selector": "h1",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".card",
+        "prop": "padding",
+        "old": "16px",
+        "role": "--wbs-layout-panel-padding"
+      },
+      {
+        "selector": ".label",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".segmented,\n.chips",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": "button",
+        "prop": "border-radius",
+        "old": "999px",
+        "role": "--wbs-radius-pill"
+      },
+      {
+        "selector": "button,\nselect",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": ":focus-visible",
+        "prop": "outline-offset",
+        "old": "2px",
+        "role": "--wbs-border-focus"
+      },
+      {
+        "selector": ".panel",
+        "prop": "border-radius",
+        "old": "12px",
+        "role": "--wbs-radius-panel"
+      },
+      {
+        "selector": ".bulk",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".list small",
+        "prop": "margin-left",
+        "old": "12px",
+        "role": "--wbs-spacing-md"
+      },
+      {
+        "selector": "legend",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": ".voice-choice,\nlegend label",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".voice-choice,\nlegend label",
+        "prop": "min-height",
+        "old": "44px",
+        "role": "--wbs-size-control-minimum"
+      },
+      {
+        "selector": "input[type=\"checkbox\"]",
+        "prop": "min-width",
+        "old": "20px",
+        "role": "--wbs-size-icon"
+      },
+      {
+        "selector": "input[type=\"checkbox\"]",
+        "prop": "min-height",
+        "old": "20px",
+        "role": "--wbs-size-icon"
+      },
+      {
+        "selector": ".actions",
+        "prop": "gap",
+        "old": "8px",
+        "role": "--wbs-layout-control-gap"
+      },
+      {
+        "selector": ".actions button",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "#now",
+        "prop": "font-weight",
+        "old": "600",
+        "role": "--wbs-weight-semibold"
+      },
+      {
+        "selector": "#log:focus-visible",
+        "prop": "outline-offset",
+        "old": "2px",
+        "role": "--wbs-border-focus"
+      },
+      {
+        "selector": "#log li",
+        "prop": "border-radius",
+        "old": "8px",
+        "role": "--wbs-radius-control"
+      }
+    ]
+  },
+  "skipped": [
+    {
+      "old": "0",
+      "reason": "A reset to zero, not an elevation"
+    },
+    {
+      "prop": "font-size",
+      "reason": "Text size in px, the type roles use rem and the matching px roles are spacing or icon sizes"
+    },
+    {
+      "selector": "#log",
+      "prop": "gap",
+      "old": "2px",
+      "reason": "Hairline gap between log lines, the matching role is a border width"
+    }
+  ]
+}

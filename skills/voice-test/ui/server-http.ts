@@ -64,6 +64,8 @@ const scripts = new Set([
   "events",
 ]);
 const styles = new Set(["base", "form", "picker", "player"]);
+// Copies of design files, kept equal to the snapshot by scripts/voice-design.ts.
+const shared = new Set(["tokens"]);
 export function file(response: ServerResponse, path: string): boolean {
   const script = /^\/([\w-]+)\.js$/.exec(path)?.[1];
   const style = /^\/([\w-]+)\.css$/.exec(path)?.[1];
@@ -74,7 +76,9 @@ export function file(response: ServerResponse, path: string): boolean {
         ? `${script}.ts`
         : style && styles.has(style)
           ? `${style}.css`
-          : "";
+          : style && shared.has(style)
+            ? `vendor/${style}.css`
+            : "";
   if (!name) return false;
   let text = readFileSync(fileURLToPath(new URL(name, import.meta.url)), "utf8");
   if (script) text = stripTypeScriptTypes(text);

@@ -175,6 +175,17 @@
 - **Changes** `design/vendor/wbs/` holds the web snapshot at `fd8fa469`, byte for byte the one that [langflip](https://github.com/workbench-soft/langflip) and [local-ci](https://github.com/workbench-soft/local-ci) publish. `mise run design-check` verifies the hashes and the raw-color baseline, and `mise run lint` runs it. The page itself stays the same.
 - **Tasks**
   - [x] DF02-AGENTSKILLS-01 install the snapshot, the checks and the agent entry points.
-  - [ ] DF02-AGENTSKILLS-02 take the first shared gap from the snapshot.
+  - [x] DF02-AGENTSKILLS-02 take the first shared gap from the snapshot, in the entry below.
 - **Checks** both checks pass, an edited snapshot file fails, and a new raw color fails.
 - **Docs** `AGENTS.md`, `CHANGELOG.md`. This entry replaces the "holds no copy" line of the entry above.
+
+### 2026-12-24 shared sizes from the design snapshot
+
+- **Why** the page repeated the design values as plain numbers.
+- **Changes** the page loads `/tokens.css`, and 21 gaps, sizes, corners and weights read their token. The page keeps its own colors. `design/rollout.json` lists each mapping, and the 15 values that stay with the reason.
+- **Copy in the skill** `skills/voice-test/ui/vendor/tokens.css` is a copy, since a person can install this skill folder alone. `scripts/voice-design.ts` writes it after a sync, and `mise run design-check` fails when it differs.
+- **Tasks**
+  - [x] DF02-AGENTSKILLS-02 and DF06.4-AGENTSKILLS-04 token values on the voice page.
+  - [ ] DF06.4-AGENTSKILLS-05 shared button styles on the voice page.
+- **Checks** a second codemod pass reports zero changes. Element bounds and styles match before and after in 32 states: 4 widths, 100% and 200% text, both themes, panel open and playing.
+- **Docs** `AGENTS.md`, `CHANGELOG.md`.

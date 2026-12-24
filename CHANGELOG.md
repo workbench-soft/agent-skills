@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Voice page sizes** 21 gaps, sizes, corners and weights come from the shared design tokens. The page looks the same.
 - **Design snapshot** the repo holds the pinned Workbench Soft design files for the
   voice page. `mise run lint` checks each file's hash and fails on a new raw color.
 - **Voice page checks** each interaction has its own accessibility suite and runs in
