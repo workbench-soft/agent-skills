@@ -1,0 +1,9 @@
+{
+  "roots": [
+    "skills/voice-test/ui"
+  ],
+  "baseline": {
+    "skills/voice-test/ui/base.css": 18,
+    "skills/voice-test/ui/picker.css": 1
+  }
+}

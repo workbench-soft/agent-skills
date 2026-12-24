@@ -17,6 +17,8 @@
     "**/target/**",
     "**/dist/**",
     "**/build/**",
+    // The design sync writes these files, and a hash check holds each one.
+    "design/vendor/wbs/**",
     "CLAUDE.md",
     "**/CLAUDE.md",
   ],

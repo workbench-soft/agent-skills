@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Design snapshot** the repo holds the pinned Workbench Soft design files for the
+  voice page. `mise run lint` checks each file's hash and fails on a new raw color.
 - **Voice page checks** each interaction has its own accessibility suite and runs in
   both themes, as version 0.2.9 of the checker asks.
 - **100-line modules** plan the split before drafting and count the full module

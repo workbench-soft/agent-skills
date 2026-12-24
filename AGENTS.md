@@ -101,6 +101,19 @@ since a Windows clone without `core.symlinks` turns a link into a text file.
 - **Catalog** a metadata change MUST regenerate `skills/index.json` through
   `mise run skill-catalog`. The catalog MUST contain descriptions and paths only.
 
+## Design system
+
+These rules MUST hold for the pages in `skills/voice-test/ui/`.
+
+- The agent MUST read the [vendored design guide](design/vendor/wbs/DESIGN.md)
+  and the [canonical source](https://github.com/workbench-soft/agent-skills-private/blob/main/DESIGN.md) before changing the page.
+- The agent MUST load the [design-tools skill](https://github.com/workbench-soft/agent-skills-private/blob/main/skills/design-tools/SKILL.md) before running a design command.
+- The agent MUST run `mise run design-check` after a UI change, and
+  `mise run design-sync -- <source> <approved-sha>` to move the snapshot.
+  Files under `design/vendor/wbs/` MUST stay as the sync wrote them.
+- **Public repo** the snapshot is public here, so a new pin MUST carry only
+  text that the owner cleared for publication.
+
 ## Before you commit
 
 1. `scripts/check-prose-budget.py`, `scripts/check-skills.py` and
