@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "name": "@workbench-soft/accessibility-checks",
-  "version": "0.2.9",
-  "sourceCommit": "38ae24a4161fac8ed7e62956f35854f03bc288a7",
-  "packageTree": "1367ac2d73baefc3f7210730b5f3e9bf22ca3763",
+  "version": "0.2.11",
+  "sourceCommit": "6b855ebab49c32092562df944eda166e3bede227",
+  "packageTree": "372d5e01f208ad735f01b8e500a5221828361e37",
   "archive": {
-    "name": "workbench-soft-accessibility-checks-0.2.9.tgz",
-    "bytes": 381756,
-    "sha256": "5d8e640762f0b0d4e1ecc3aebf3bd8bbd555438f53ddb4d939682038e58bd586"
+    "name": "workbench-soft-accessibility-checks-0.2.11.tgz",
+    "bytes": 385552,
+    "sha256": "ddf45b8813782c7a77b1e3142e6f13147b8d58035b59115a49f788e386a1f136"
   },
   "files": [
     {
       "path": "README.md",
-      "bytes": 17775,
+      "bytes": 18398,
       "mode": "100644",
-      "sourceBlob": "b2d98f3778e4a7a2b2547783faa5ef4bb42062e4",
-      "sourceSha256": "b089227942c3025cb7b2c2b3acf5a8c28148051db6a73ec3e9d7864fa6a8e239",
-      "archiveSha256": "b089227942c3025cb7b2c2b3acf5a8c28148051db6a73ec3e9d7864fa6a8e239",
+      "sourceBlob": "f24fcd44bad9d6eed96bac4ea99416c636bbc059",
+      "sourceSha256": "cfaf26cefed64420d415e57ec08e00484f2836d8e4dd06570da199cc395397fb",
+      "archiveSha256": "cfaf26cefed64420d415e57ec08e00484f2836d8e4dd06570da199cc395397fb",
       "transform": "identical"
     },
     {
@@ -525,11 +525,11 @@
     },
     {
       "path": "dist/interaction-calls.js",
-      "bytes": 3321,
+      "bytes": 3642,
       "mode": "100644",
-      "sourceBlob": "7594163d4c569d7140226faf89f4454e502d6798",
-      "sourceSha256": "db3771e644a63c09e9e3db9d8bc50ae1670edbf7f83fa7775140be44457320ba",
-      "archiveSha256": "db3771e644a63c09e9e3db9d8bc50ae1670edbf7f83fa7775140be44457320ba",
+      "sourceBlob": "27cb27b59fe6f845331e8efb573be4aade2fbf4a",
+      "sourceSha256": "cf828373b0f54490fb650b1c495caa7e132498d2e841e9aff00bd72ee29a1a69",
+      "archiveSha256": "cf828373b0f54490fb650b1c495caa7e132498d2e841e9aff00bd72ee29a1a69",
       "transform": "identical"
     },
     {
@@ -543,11 +543,11 @@
     },
     {
       "path": "dist/interaction-framework-imports.js",
-      "bytes": 1927,
+      "bytes": 2900,
       "mode": "100644",
-      "sourceBlob": "15ef1859201816cc40edba107abfb7d9d16e77a8",
-      "sourceSha256": "07ccc7e3922319047b83308d16753fa7fa867059140c7f1b11c081618568d291",
-      "archiveSha256": "07ccc7e3922319047b83308d16753fa7fa867059140c7f1b11c081618568d291",
+      "sourceBlob": "7d7f865aad01cb8c3c6d755967c2d4ac9f030a09",
+      "sourceSha256": "acfd08316917a4ad5c87ee1c3c0150ed3fda0ae2516ce4cdb9a99408e96b92f5",
+      "archiveSha256": "acfd08316917a4ad5c87ee1c3c0150ed3fda0ae2516ce4cdb9a99408e96b92f5",
       "transform": "identical"
     },
     {
@@ -588,11 +588,11 @@
     },
     {
       "path": "dist/interaction-model.js",
-      "bytes": 3331,
+      "bytes": 3347,
       "mode": "100644",
-      "sourceBlob": "04ce8e8c167fa5f601fb8ecb06150edb7f277487",
-      "sourceSha256": "c1388c50aa44ccf25d27182756270d71840ea83c477ae3395e62c69daa3e716f",
-      "archiveSha256": "c1388c50aa44ccf25d27182756270d71840ea83c477ae3395e62c69daa3e716f",
+      "sourceBlob": "d3a3e7d070ffa029cd24c98b1a0bfd043bdd6c7c",
+      "sourceSha256": "347f950c15b4af3a8ce84e5d55ff7d9ed24c8612bb4b8c949f8f666a4d134a5e",
+      "archiveSha256": "347f950c15b4af3a8ce84e5d55ff7d9ed24c8612bb4b8c949f8f666a4d134a5e",
       "transform": "identical"
     },
     {
@@ -624,20 +624,20 @@
     },
     {
       "path": "dist/interaction-suites.js",
-      "bytes": 4371,
+      "bytes": 4687,
       "mode": "100644",
-      "sourceBlob": "973677ee86bdbc152c2c247307bd22e2ea9471a2",
-      "sourceSha256": "91f77287244874e1f6f53d5d4ddb7b6e3f09c29d32a6b598661e6d3ee85f5df5",
-      "archiveSha256": "91f77287244874e1f6f53d5d4ddb7b6e3f09c29d32a6b598661e6d3ee85f5df5",
+      "sourceBlob": "2db295f80fe169ecf4f6a1ffb74b2541d112fcce",
+      "sourceSha256": "819dcc0e23153168231c2bbb0caeee717e70e984534f4e05e9dbca2239349ecc",
+      "archiveSha256": "819dcc0e23153168231c2bbb0caeee717e70e984534f4e05e9dbca2239349ecc",
       "transform": "identical"
     },
     {
       "path": "dist/interactions.js",
-      "bytes": 1079,
+      "bytes": 1085,
       "mode": "100644",
-      "sourceBlob": "89776bde66c806f88dfa09e9e5076f0709b15ec3",
-      "sourceSha256": "44f5896755192ce7ecbda88d37b134fef2b506e196e104f6a1350df3a90936f2",
-      "archiveSha256": "44f5896755192ce7ecbda88d37b134fef2b506e196e104f6a1350df3a90936f2",
+      "sourceBlob": "ee928e4e1cf0b9b320dad0c758750cb880c216ef",
+      "sourceSha256": "58243ddc2cd9a2626b42827028c51a6bfad63e33d6ea0bfcbd6ee9f3e76e50e7",
+      "archiveSha256": "58243ddc2cd9a2626b42827028c51a6bfad63e33d6ea0bfcbd6ee9f3e76e50e7",
       "transform": "identical"
     },
     {
@@ -722,6 +722,33 @@
       "transform": "identical"
     },
     {
+      "path": "dist/module-installed.js",
+      "bytes": 1522,
+      "mode": "100644",
+      "sourceBlob": "c475641ab36f44d4a0d9f82367e639560192c7ce",
+      "sourceSha256": "5e336fb617ab20f300f8d2726d872b46543c84feb6b3998ee39a81bd80d7b966",
+      "archiveSha256": "5e336fb617ab20f300f8d2726d872b46543c84feb6b3998ee39a81bd80d7b966",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/module-matching.js",
+      "bytes": 1358,
+      "mode": "100644",
+      "sourceBlob": "eca8b6fdf52fe1ab929e28672cbba0f2992a3026",
+      "sourceSha256": "a9d8603de9e3aeb6cc125bce10774c6a7429d31de1ebf438e4825c3ed29bd2c3",
+      "archiveSha256": "a9d8603de9e3aeb6cc125bce10774c6a7429d31de1ebf438e4825c3ed29bd2c3",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/module-options.js",
+      "bytes": 1707,
+      "mode": "100644",
+      "sourceBlob": "2d566bd342166f5886cb8a02639c8f47fe25e4e0",
+      "sourceSha256": "4753e7abfb1c68115547cbf7619b9fa459ae1424c587b7c352575c7cb92e06b6",
+      "archiveSha256": "4753e7abfb1c68115547cbf7619b9fa459ae1424c587b7c352575c7cb92e06b6",
+      "transform": "identical"
+    },
+    {
       "path": "dist/module-read.js",
       "bytes": 1404,
       "mode": "100644",
@@ -732,11 +759,11 @@
     },
     {
       "path": "dist/modules.js",
-      "bytes": 6382,
+      "bytes": 2864,
       "mode": "100644",
-      "sourceBlob": "f4f5ea71ebbc0912b3e46bacebd5b6cbcd298ed5",
-      "sourceSha256": "8327a35c0ca8d122210690a86edb2716e7724a6a11b6424d90d5e312952de608",
-      "archiveSha256": "8327a35c0ca8d122210690a86edb2716e7724a6a11b6424d90d5e312952de608",
+      "sourceBlob": "196573a256912faba4e46ad0a32f98f2e8937297",
+      "sourceSha256": "899fcd583fc1eae90a6319fca1b6b46bd31fafba9709e3bf923fb5f8c69c4671",
+      "archiveSha256": "899fcd583fc1eae90a6319fca1b6b46bd31fafba9709e3bf923fb5f8c69c4671",
       "transform": "identical"
     },
     {
@@ -764,6 +791,42 @@
       "sourceBlob": "24fd3fc6a63a688f7460e16583c6b71fdac580ca",
       "sourceSha256": "3f0e17915ea742ac7e98f23e1f5aeaa5d7b87416ebb4d85d7c2ab306ab2d9422",
       "archiveSha256": "3f0e17915ea742ac7e98f23e1f5aeaa5d7b87416ebb4d85d7c2ab306ab2d9422",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/renderer-evidence.js",
+      "bytes": 2013,
+      "mode": "100644",
+      "sourceBlob": "93daa6b04f75b8b3b90452ad3ebc6cfd7a8ac982",
+      "sourceSha256": "952031fa628dd623b54b52c6d5436e6d306ade3029d5942c9ffca179b9eaf807",
+      "archiveSha256": "952031fa628dd623b54b52c6d5436e6d306ade3029d5942c9ffca179b9eaf807",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/renderer-globals.js",
+      "bytes": 2441,
+      "mode": "100644",
+      "sourceBlob": "2c834d551820b20b3acc2039af19f24613544069",
+      "sourceSha256": "83f97d467ddebf2e9fca64a0c00de6945e7567147e0ebb89a523d6e743fc6a1b",
+      "archiveSha256": "83f97d467ddebf2e9fca64a0c00de6945e7567147e0ebb89a523d6e743fc6a1b",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/renderer-packages.js",
+      "bytes": 2640,
+      "mode": "100644",
+      "sourceBlob": "d8be2f192aa25279b1244ca7b042a7fa8d42a76e",
+      "sourceSha256": "03cc7081b89e9ce787d686f37b62d879166563c6969bdb31a2f0b423c757a656",
+      "archiveSha256": "03cc7081b89e9ce787d686f37b62d879166563c6969bdb31a2f0b423c757a656",
+      "transform": "identical"
+    },
+    {
+      "path": "dist/renderer-reach.js",
+      "bytes": 2212,
+      "mode": "100644",
+      "sourceBlob": "179d6420cea86cd4c277cb5a654076fa210d5677",
+      "sourceSha256": "3ad941930700d36d263e0b8d026f815d15f3d84d62bf88dd252b0b8c3dd49fed",
+      "archiveSha256": "3ad941930700d36d263e0b8d026f815d15f3d84d62bf88dd252b0b8c3dd49fed",
       "transform": "identical"
     },
     {
@@ -1218,11 +1281,11 @@
     },
     {
       "path": "package.json",
-      "bytes": 1200,
+      "bytes": 1201,
       "mode": "100644",
-      "sourceBlob": "16bfcc0223b40683b73a752954a9f5dcb7915a37",
-      "sourceSha256": "a342cefd3474fd69205b9c5f6b5b2d9831e29e288364eab49411423c592eeb92",
-      "archiveSha256": "a332194d1321addfe67f70d17958b89a546ce2cdc965183a3a2690fc4c69d4c1",
+      "sourceBlob": "719eeffa5dbb113b89595deced77e9cefd0757e9",
+      "sourceSha256": "65e4842d309c14b56ddf0cbde4f122247bea315f975c1634248178bbda43a3ba",
+      "archiveSha256": "adc363a9546e129cc465a6ca5f7893a600fb9a1598d27044bf2aaa1ef0bab2c2",
       "transform": "pnpm package.json normalization; packageManager omitted"
     }
   ]
