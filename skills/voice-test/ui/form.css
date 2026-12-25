@@ -33,7 +33,9 @@ select {
   padding: 6px 10px;
 }
 button,
-select {
+select,
+input[type="range"],
+input[type="search"] {
   min-height: var(--wbs-size-control-minimum);
 }
 :focus-visible {
