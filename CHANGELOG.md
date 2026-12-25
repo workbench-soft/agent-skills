@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **New sessions** agents start a session for follow-up work without a question or a card, in every repo.
 - **Design snapshot** moves to revision `45b9b1a4`, with the current component catalog and guides. The page looks the same.
 - **Voice page buttons** Play, Stop, All, None and the two retry buttons use the shared button.
   A disabled button keeps readable text, and Stop has a red border while it works.

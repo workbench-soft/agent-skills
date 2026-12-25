@@ -1,4 +1,4 @@
-// Lets agents clean up a merged worktree without a prompt: the allow rules of
+// Lets agents clean up a merged worktree and start a session without a prompt: the allow rules of
 // permissions.json go into a Claude Code settings.json and a Codex rules file.
 // --uninstall takes out only these rules. The person's own rules stay.
 // Usage: node install-permissions.mts <settings.json> <codex rules file> [--uninstall]
@@ -31,7 +31,7 @@ if (existsSync(dirname(settingsFile))) {
   if (!Object.keys(permissions).length) delete settings.permissions;
   if (JSON.stringify(settings) !== before)
     writeFileSync(settingsFile, JSON.stringify(settings, null, 2) + "\n");
-  console.log(`Cleanup rules ${uninstall ? "out of" : "in"} ${settingsFile}`);
+  console.log(`Allow rules ${uninstall ? "out of" : "in"} ${settingsFile}`);
 }
 
 // Codex reads each *.rules file in ~/.codex/rules, so this one file is ours alone.

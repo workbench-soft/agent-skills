@@ -161,6 +161,9 @@ hooks and tables stay:
   `git push origin --delete`, and Codex gets
   `~/.codex/rules/agent-skills.rules`. The script stops on a worktree with
   work that hasn't landed. Kimi Code has no such rules.
+- **New sessions** agents start a session for follow-up work without a card or
+  a prompt. `~/.claude/settings.json` allows `start_session` and
+  `hand_off_to_session` of the Claude desktop app.
 - **MCP copy** the user MCP servers of `~/.claude.json` go to
   `~/.codex/config.toml` and `~/.kimi-code/mcp.json`. Codex asks you to
   trust its hook once, in `/hooks`.
