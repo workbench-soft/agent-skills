@@ -25,7 +25,7 @@ The voice picker retains readable controls and usable names as its filters or pl
 - **Page** `skills/voice-test/ui/index.html` and `app.ts` remain the production interface. Tests stub voice and playback service responses without replacing its markup or styles.
 - **Browser tests** dedicated suites under `a11y/` use the shared browser matcher. Each interaction has its own `describe`, with its setup in `beforeEach` and one asynchronous `is accessible` test.
 - **Themes** `vitest.a11y.config.ts` runs each scenario in a `light` and a `dark` project.
-- **Dependencies** commit the official `accessibility-checks-v0.2.9` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
+- **Dependencies** commit the official `accessibility-checks-v0.2.11` archive and frozen lockfile after verifying its release digest and source inventory. Pin the scanner and browser tooling through pnpm and mise.
 - **Discovery** check the complete `skills/voice-test/ui` test directory and the browser-test directory. Existing server, installer and hook logic tests stay outside the rendered-UI requirement.
 - **CI** the repository's check workflow runs the directory gates and browser scans alongside its existing lint, skill, unit and installation checks.
 

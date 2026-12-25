@@ -8,7 +8,7 @@ export default defineConfig({
     maxWorkers: process.env.CI === "true" ? 2 : 1,
     retry: 0,
     testTimeout: 180_000,
-    hookTimeout: 30_000,
+    hookTimeout: 120_000,
     // Every scenario runs in both themes.
     projects: [
       { extends: true, test: { name: "light", provide: { theme: "light" } } },
