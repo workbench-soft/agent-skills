@@ -10,7 +10,9 @@
     "PowerShell(git worktree prune:*)",
     "PowerShell(git branch -d:*)",
     "PowerShell(git branch -D:*)",
-    "PowerShell(git push origin --delete:*)"
+    "PowerShell(git push origin --delete:*)",
+    "mcp__ccd_session__start_session",
+    "mcp__ccd_session__hand_off_to_session"
   ],
   "codex": [
     ["sh", "~/.agents/skills/git-worktrees/scripts/remove-merged.sh"],

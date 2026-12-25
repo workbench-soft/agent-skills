@@ -108,7 +108,8 @@ edits `settings.json` by hand.
 - **Limits** the app refuses a direct start on a turn that another session's
   message or an automated event began. The agent then leaves a card.
 - **Tasks**
-  - [ ] SS01: the rule, the permission, a test and the docs. Acceptance: the
-        install adds both rules once and keeps the person's own. State: planned.
+  - [x] SS01: the rule, the permission, a test and the docs. Acceptance: the
+        install adds both rules once and keeps the person's own. State:
+        implemented. Evidence: `tests/install-permissions.test.ts` passes.
 - **Docs** `README.md`, `docs/features.md`, `skills/git-worktrees/SKILL.md`,
   `CHANGELOG.md`.

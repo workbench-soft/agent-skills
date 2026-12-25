@@ -213,7 +213,9 @@ repository".
 
 - **Brief** it MUST tell the session to make its own worktree through this
   skill before the first edit, and to leave the main checkout as it is.
-- **Card** a proposal card can't set `cwd`, so its brief MAY move the session
+- **No question** the start MUST pass `initiation: "user_asked"`, per "New
+  sessions" of `workflow.instructions.md`.
+- **Card** a refused start leaves a card. It can't set `cwd`, so its brief MAY move the session
   once with `change_directory` before the first step.
 - **Failed start** the agent MUST retry once at once, with the same settings.
   Only a second failure MAY go to the person, through `person-steps`.
