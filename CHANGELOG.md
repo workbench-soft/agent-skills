@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Voice page targets** the Pitch slider and the voice search are at least 44 px high. They were 16 and 41 px.
 - **New sessions** agents start a session for follow-up work without a question or a card, in every repo.
 - **Design snapshot** moves to revision `45b9b1a4`, with the current component catalog and guides. The page looks the same.
 - **Voice page buttons** Play, Stop, All, None and the two retry buttons use the shared button.

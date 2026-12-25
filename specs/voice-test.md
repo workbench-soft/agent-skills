@@ -214,3 +214,12 @@
   - [x] DF06.4-agent-skills-03 move the pin.
 - **Checks** the snapshot and raw-color checks, a second codemod pass with no change, and the accessibility suite.
 - **Docs** `CHANGELOG.md`.
+
+### 2026-12-25 full height for the slider and the search
+
+- **Why** a check of the whole page found 2 controls under the 44 px target: the Pitch slider at 16 px and the voice search at 41 px.
+- **Changes** both take the shared minimum height that the buttons and the language list use. Colors and fonts stay.
+- **Tasks**
+  - [x] DF06.4-AGENTSKILLS-06 rendered check of the voice page.
+- **Checks** 96 cases: idle, playing, busy, 2 errors and the open voice panel, at 4 widths, 100% and 200% text, both themes. They measure target sizes, sideways overflow, the focus ring, Tab order, Escape and axe. `a11y/voice-target-size.test.ts` keeps the 2 heights.
+- **Docs** `CHANGELOG.md`.
