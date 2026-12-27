@@ -75,10 +75,12 @@ ls .github/workflows; grep -rn 'apk\|release' .github/workflows | head -20
 
 ### Download
 
-- **Header** during the APK download, every main screen header MUST show
-  `↓ 42% · 12.3/29.0 MB` with a thin progress bar below and a cross that
-  cancels. An app with no header MUST show a banner on the home screen
-  instead.
+- **Always visible** during the APK download, each active app window MUST show
+  `↓ 42% · 12.3/29.0 MB`, a thin progress bar and a cross that cancels.
+  Mount the indicator in the persistent app shell outside scrolling and routed
+  content, including headerless screens. Respect safe areas and keep content
+  usable. In-app windows and sheets MUST retain the indicator; a home-only or
+  Settings-only banner does not qualify.
 - **Settings** the button MUST become "Cancel the download" and show the same
   bar with a longer line: "Downloading the update: 12.3 of 29.0 MB (42%)".
 - **Unknown size** the bar MUST sweep back and forth instead of filling, and
@@ -86,8 +88,7 @@ ls .github/workflows; grep -rn 'apk\|release' .github/workflows | head -20
 - **Redraw** the progress store SHOULD notify its readers once per whole
   percent or 0.1 MB, rather than once per chunk.
 - **Cancel** the download MUST stop right away, the partial file MUST be
-  deleted and the installer MUST stay shut. The header MUST return to its
-  normal look.
+  deleted and the installer MUST stay shut. The persistent indicator MUST disappear.
 
 ### Ready
 
@@ -114,9 +115,9 @@ split:
 | `update/notify-update`  | the ready and up-to-date notifications, the tap handler |
 | `update/offer-update`   | the check on start and on return to the front           |
 | `ui/UpdateButton`       | the Settings button and its result line                 |
-| `ui/UpdateProgress`     | the header line, bar and cross                          |
+| `ui/UpdateProgress`     | persistent app-shell line, bar and cross                |
 
-- **One progress store** Settings and the header MUST read a single store, so
+- **One progress store** Settings and the persistent indicator MUST read a single store, so
   their numbers match and a cancel from either one stops the one download.
 - **One download** a tap during a running download MUST attach to it.
 - **Text** each string MUST pass through the repo's i18n, for every language
@@ -149,7 +150,7 @@ therefore follow these rules:
 - **No permission** `REQUEST_INSTALL_PACKAGES` and the update FileProvider
   MUST NOT appear in the Play manifest. The agent MAY strip them with
   `tools:node="remove"`, or declare them in the `github` manifest only.
-- **No UI** the Play build MUST ship without the Settings button, the header
+- **No UI** the Play build MUST ship without the Settings button, the persistent
   progress and the update notification channel.
 - **Same signing** the two builds MAY use one release key, so a Play install
   and a GitHub APK can still update each other.
@@ -182,8 +183,11 @@ The agent MUST take the split for each stack from `references/play-build.md`.
    again with the installed and the new version. It MUST pick Later, then
    Check for updates. The button MUST read
    "Checking for updates…", then the found line and the dialog MUST appear.
-4. It MUST pick Update and see percent, MB and the bar in the header. It MUST
-   cancel and see the header go back to normal.
+4. It MUST pick Update and see percent, MB and the persistent bar. It MUST
+   navigate to other screens, scroll to the end of each, and open an in-app
+   sheet or window while downloading. The same progress and cancel action
+   MUST remain visible without covering content. It MUST cancel from another
+   screen and see the indicator disappear.
 5. It MUST update once more and let it complete. The notification MUST
    appear and the installer MUST open. The agent MUST install it.
 6. It MUST run Check for updates again. The green line and the notification
