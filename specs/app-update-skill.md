@@ -58,3 +58,10 @@ An update check only on start missed most returns, and Google Play rejects self 
 
 - `CHANGELOG.md`
 - `README.md`
+
+### 2026-12-28 Keep download progress visible across the app
+
+- **Problem** the home-screen banner disappears when the person opens another screen or scrolls its container.
+- **UP-VIS-01** require one persistent app-shell progress surface per active window, outside scrolling content. Preserve the same download state, cancel action, safe areas and store-build exclusions.
+- **Acceptance** start a download, navigate through the app, scroll each screen, open an in-app sheet, and cancel. The latest progress and cancel action stay visible; content remains usable and the banner vanishes when idle.
+- **State** planned. Skill wording, device evidence and app migrations are separate checks.
