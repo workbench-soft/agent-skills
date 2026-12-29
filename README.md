@@ -445,6 +445,9 @@ the name, the store and ad policies and whether the feature is lawful in each
 market. Each risk lands in `docs/legal-risks.md` with its proof, severity and
 fix. The safe fixes ship in a PR, and the rest go to `TODO.md`.
 
+**`font-release`** builds fonts from lettering and checks the buyer archive.
+It covers seller registration and verifies each published listing.
+
 **`icon-styles`** draws 10 icons for the app in the repo, each in its own
 style. It reads the repo first and picks the styles that fit, such as neon for
 a hacker tool. A picker in the chat shows all 10 at 16 to 96 px. You click
