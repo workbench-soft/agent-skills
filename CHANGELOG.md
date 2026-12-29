@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Font release** guides agents from original lettering to a tested download and a public store listing.
+
 - **App updates** keep download progress and cancel visible on every screen, outside scrollable content.
 - **Accessibility checks** move to the shared package 0.2.16. The voice page tests stay the same.
 - **Voice page targets** the Pitch slider and the voice search are at least 44 px high. They were 16 and 41 px.
